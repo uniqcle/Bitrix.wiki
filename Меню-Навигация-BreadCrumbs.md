@@ -1,2 +1,2 @@
 ##### [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
-##### [Ajax подгрузка контента при прокрутке страницы Битрикс] (https://nikolaus.by/blog/programmirovanie/ajax-podgruzka-kontenta-pri-prokrutke-stranitsy-bitriks/)
+##### [ Ajax подгрузка контента при прокрутке страницы Битрикс ] (https://nikolaus.by/blog/programmirovanie/ajax-podgruzka-kontenta-pri-prokrutke-stranitsy-bitriks/)
