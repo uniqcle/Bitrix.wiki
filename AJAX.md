@@ -1,0 +1,1 @@
+* [Битрикс случайная статья и ajax обновление](http://forwww.com/bitrix-random-article/)
