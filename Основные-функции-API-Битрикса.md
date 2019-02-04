@@ -1,6 +1,6 @@
  
 
-###### CFile::ResizeImageGet Обработка превью "на лету"  #### 
+##### CFile::ResizeImageGet Обработка превью "на лету"  ##### 
 ```php
 //Блок элементов
 <div class="element_list">
