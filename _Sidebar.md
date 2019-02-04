@@ -7,6 +7,6 @@
 * Компонент Каталог
   - Карточка товара
 * Умный фильтр
-* AJAX
+* [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
 * Корзина	
 
