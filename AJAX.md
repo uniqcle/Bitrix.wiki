@@ -6,3 +6,8 @@
 ```php
 <?require_once($_SERVER['DOCUMENT_ROOT']. "/bitrix/modules/main/include/prolog_before.php");
 ```
+Загрузка в ноду. Передача методом GET
+```php
+var _obj = document.querySelector('.indicator span');
+BX.ajax.insertToNode( '/handlers/testajax.php', _obj);
+```
