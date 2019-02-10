@@ -1,1 +1,1 @@
-* [JavaScript](https://github.com/uniqcle/JavaScript/wiki)
+[JavaScript](https://github.com/uniqcle/JavaScript/wiki)       
