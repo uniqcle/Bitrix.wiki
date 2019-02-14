@@ -1,1 +1,1 @@
-В данном курсе собраны наиболее полезные материале о CMS Bitrix
+Welcome to the CMS Bitrix wiki!
