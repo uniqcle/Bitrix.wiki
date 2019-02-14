@@ -2,6 +2,6 @@
 |----------|---------|-----------|------------|
 |  HTML    |  PHP    |  MySQL    |  Linux     |
 |  CSS     |  Yii2   | PostgreSQL|   GitHub   |   
-| Bootstrap| | | | |
-| [JavaScript](https://github.com/uniqcle/JavaScript/wiki) | Bitrix | | |   
+| Bootstrap| Bitrix | | | |
+| [JavaScript](https://github.com/uniqcle/JavaScript/wiki) | | | |   
 | jQuery | | | |
