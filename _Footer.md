@@ -1,7 +1,7 @@
-| Frontend | Backend | DataBases | Additional |Environment |
+| Frontend | Backend | DataBases | Additional |Environment & Soft |
 |----------|---------|-----------|------------|-------- | 
-|  HTML    |  PHP    |  MySQL    | Soft | Linux     |
-|  CSS     |  Yii2   | PostgreSQL|   [GitHub](https://github.com/uniqcle/GIT/wiki)   |  | 
-| Bootstrap| [Bitrix](https://github.com/uniqcle/Bitrix/wiki) | |[RegularExpressions](https://github.com/uniqcle/RegularExpressions/wiki) | | |
-| [JavaScript](https://github.com/uniqcle/JavaScript/wiki) | | | Gulp|  | 
+|  HTML    |  PHP    |  MySQL    | [GitHub](https://github.com/uniqcle/GIT/wiki)| Linux     |
+|  CSS     |  Yii2   | PostgreSQL|   [RegularExpressions](https://github.com/uniqcle/RegularExpressions/wiki)   | Soft  | 
+| Bootstrap| [Bitrix](https://github.com/uniqcle/Bitrix/wiki) | |Gulp || |
+| [JavaScript](https://github.com/uniqcle/JavaScript/wiki) | | | |  | 
 | [jQuery](https://github.com/uniqcle/jQuery/wiki) | | | | |
