@@ -1,20 +1,11 @@
-```
+```php
 if(!empty( $arResult[PROPERTIES][FILES][VALUE] )){
-
-				 
-		$arrayPdf = []; 		 
-
-
+	$arrayPdf = []; 		 
  			foreach($arResult[PROPERTIES][FILES][VALUE] as $arItem): 
-
 				 $resItem = CFile::GetByID( $arItem ); 
-
 				 $result = $resItem->GetNext(); 
-
 				 $pathFile = CFile::GetPath( $result['ID'] ); 
-
 				 $ext = substr($pathFile, -3);
-
 
 				 if( $ext == 'htm'){
 
