@@ -2,6 +2,7 @@
   - Elements
   - Sections
   - Users
+  - Hiload Blocks
   - [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
   - [Useful functions](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
 
