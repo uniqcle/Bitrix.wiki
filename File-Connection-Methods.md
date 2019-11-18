@@ -1,12 +1,11 @@
 ```php
+<?php use \Bitrix\Main\Page\Asset; ?> 
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <title><?php $APPLICATION->ShowTitle(); ?></title>
     <?php
-      use \Bitrix\Main\Page\Asset;
-
       $APPLICATION->ShowHead();
 
       Asset::getInstance()->addCss( CUtil::GetAdditionalFileURL(SITE_TEMPLATE_PATH.'/css/application.css') );
