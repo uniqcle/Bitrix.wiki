@@ -1,10 +1,10 @@
 * Basic API
   - [Elements](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
-  - Sections
-  - Users
-  - [Hiload Blocks](https://github.com/uniqcle/Bitrix/wiki/Hiload-Blocks)
+  - [Highload Blocks](https://github.com/uniqcle/Bitrix/wiki/Hiload-Blocks)
   - [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
   - [Useful functions](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
+  - Sections
+  - Users
 
 * [Template](https://github.com/uniqcle/Bitrix/wiki/Template)
 
