@@ -1,6 +1,6 @@
 * Basic API
   - [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
-  - [Bitrix\Highloadblock\HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
+  - [Highloadblock](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
   - [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
   - [Useful functions](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
   - Sections
