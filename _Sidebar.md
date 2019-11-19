@@ -1,5 +1,5 @@
 * Basic API
-  - [Elements](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
+  - [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
   - [Highload Blocks](https://github.com/uniqcle/Bitrix/wiki/Hiload-Blocks)
   - [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
   - [Useful functions](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
