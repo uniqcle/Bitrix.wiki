@@ -9,6 +9,8 @@
 4. В ```Сайты-Список сайтов-s1``` подключаем шаблон по нужному условию
 
 ### Including Assets
+1. Переносим все файлы html ```img, css, js``` в шаблон
+2. Подключаем
 ```php
 <?php use \Bitrix\Main\Page\Asset; ?> 
 <!DOCTYPE html>
