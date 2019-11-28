@@ -1,3 +1,7 @@
+* [index.php](https://github.com/uniqcle/Yii2/wiki/Models#attributes)
+* [.description.php](https://github.com/uniqcle/Yii2/wiki/Models#upload-data-validation)
+* [.parameters.php](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
+* [.class](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
 
 ### index.php
 ```php
