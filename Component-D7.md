@@ -1,5 +1,5 @@
 > Компонент D7
-* [index.php](https://github.com/uniqcle/Yii2/wiki/Models#attributes)
+* [index.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#indexphp)
 * [.description.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
 * [.parameters.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
 * [.class](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
