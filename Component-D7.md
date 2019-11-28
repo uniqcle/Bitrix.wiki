@@ -1,4 +1,4 @@
-### Подключение компонента
+### index.php
 ```php
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("");?>
@@ -16,7 +16,7 @@ $APPLICATION->SetTitle("");?>
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php"); ?>
 ```
-### Описание компонента
+### .description.php
 ```php
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -33,7 +33,7 @@ $arComponentDescription = array(
     )
 );
 ```
-### Параметры компонента
+### .parameters.php
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
