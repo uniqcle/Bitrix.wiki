@@ -1,7 +1,8 @@
+> Компонент D7
 * [index.php](https://github.com/uniqcle/Yii2/wiki/Models#attributes)
-* [.description.php](https://github.com/uniqcle/Yii2/wiki/Models#upload-data-validation)
-* [.parameters.php](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
-* [.class](https://github.com/uniqcle/Yii2/wiki/Models#scenarios)
+* [.description.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
+* [.parameters.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
+* [.class](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
 
 ### index.php
 ```php
