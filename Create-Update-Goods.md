@@ -1,4 +1,6 @@
-### Create
+### GetList
+
+### Add
 ```php
 <!-- Подключение ядра без визуальной части -->
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
