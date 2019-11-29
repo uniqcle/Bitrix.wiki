@@ -1,4 +1,44 @@
 ### GetList
+```php
+    protected function doAction()
+    {
+
+        $this->arResult['ITEMS'] = [];
+
+        $rs = CIBlockElement::GetList(
+            ['CODE' => 'ASC'],                                               // Порядок
+            ['ACTIVE' => 'Y', 'IBLOCK_ID' => $this->arParams['IBLOCK_ID']], // Фильтрация
+            false,
+            ['nTopCount' => $this->arParams['COUNT']],                      // Кол-во на странице
+            ['IBLOCK_ID', 'ID', 'NAME', 'PREVIEW_TEXT', 'CODE']            // Выборка
+        );
+
+        $rs ->SelectedRowsCount();                                         // Кол-во записей, кот. вернулись
+
+        //GetNextElement() возвращает объект
+        // - Если используете GetNextElement то $arSelect не учитывается.
+        // - Когда используем свойства DETAIL PAGE URL
+        // - Когда выбираем св-ва с множественным типом
+        // - Когда используем расчетные поля SEO(meta, alt)
+        //Такой вариант выборки очень не оптимальный и если у вас много данных выборка будет очень долгая,
+        // лучший вариант это сделать выборку через Fetch и указать только нужные поля и свойства в $arSelect
+
+         while( $ob = $rs->GetNextElement() ){
+            $arFields = $ob->GetFields();// получаем поля инфоблока итерации
+            $arProp = $ob->GetProperties();// получаем свойства итерации
+
+            pre($arFields);
+        } 
+
+        // Fetch возвращает массив
+        while( $elem = $rs->Fetch() ){
+
+            $this->arResult['ITEMS'][$elem['ID']]  = $elem;
+
+        }
+
+    }
+```
 
 ### Add
 ```php
