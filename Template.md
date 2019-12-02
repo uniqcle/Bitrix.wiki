@@ -49,3 +49,7 @@
 $this->addExternalCss("/local/styles.css");
 $this->addExternalJS("/local/liba.js");
 ```
+в component_epilog.php
+```php
+$this->getTemplate()->addExternalCss("/local/addcss.css");
+```
