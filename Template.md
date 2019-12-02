@@ -46,8 +46,13 @@
 ### Подключение CSS и JS файлов в компоненте
 в template.php:
 ```php
-$this->addExternalCss("/local/styles.css");
-$this->addExternalJS("/local/liba.js");
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+  $templateFolder = $templateFolder.'/js/test.js';
+  $this->addExternalJS( $templateFolder );
+  $this->addExternalCss("/local/styles.css");
+  ?>
+
 ```
 в component_epilog.php
 ```php
