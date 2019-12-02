@@ -51,8 +51,8 @@
   $templateFolder = $templateFolder.'/js/test.js';
   $this->addExternalJS( $templateFolder );
   $this->addExternalCss("/local/styles.css");
-  ?>
 
+?>
 ```
 в component_epilog.php
 ```php
