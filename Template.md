@@ -43,3 +43,9 @@
 </div>
 ...
 ```
+### Подключение CSS и JS файлов в компоненте
+в template.php:
+```php
+$this->addExternalCss("/local/styles.css");
+$this->addExternalJS("/local/liba.js");
+```
