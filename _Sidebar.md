@@ -1,9 +1,10 @@
-* Basic API
+* [Template](https://github.com/uniqcle/Bitrix/wiki/Template)
+* API
   - [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
+  - [CFile]
   - [Highloadblock](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
   - [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
   - [Useful functions](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
-* [Template](https://github.com/uniqcle/Bitrix/wiki/Template)
 * Components
   - [Меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
   - [Component D7 Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
