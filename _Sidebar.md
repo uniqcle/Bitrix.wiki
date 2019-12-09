@@ -1,4 +1,3 @@
-Welcome to the CMS Bitrix wiki!
 ### Установка
 * [Скрипт bitrixsetup](https://www.1c-bitrix.ru/download/cms.php)
 * [Шаблон local Skillbox (архив)](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
