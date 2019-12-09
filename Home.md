@@ -1,5 +1,6 @@
 Welcome to the CMS Bitrix wiki!
 ### Установка
+* [Шаблон local Skillbox (архив)](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
 ### Шаблон
 ### Компонент D7
 * [Шаблон компонента D7]()
