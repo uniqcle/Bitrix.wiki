@@ -13,6 +13,7 @@ Welcome to the CMS Bitrix wiki!
 ### Методы API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
+* [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 ### Корзина
 ### Заказ
 ### Прочие полезные функции
