@@ -11,6 +11,8 @@ Welcome to the CMS Bitrix wiki!
 * [Структура компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 ### Методы API
+* [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
+* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 ### Корзина
 ### Заказ
 ### Прочие полезные функции
