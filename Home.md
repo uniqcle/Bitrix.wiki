@@ -4,6 +4,7 @@ Welcome to the CMS Bitrix wiki!
 ### Компонент D7
 * [Шаблон компонента D7]()
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
+### Методы API
 ### Корзина
 ### Заказ
 ### Прочие полезные функции
