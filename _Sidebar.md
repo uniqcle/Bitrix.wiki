@@ -1,4 +1,6 @@
-* [Template](https://github.com/uniqcle/Bitrix/wiki/Template)
+* Template
+  - [Site Template](https://github.com/uniqcle/Bitrix/wiki/Template)
+  - [Component Template](https://github.com/uniqcle/Bitrix/wiki/Assets-Component)
 * API
   - [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/Create-Update-Goods)
   - [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
