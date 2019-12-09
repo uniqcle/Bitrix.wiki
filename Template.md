@@ -1,5 +1,5 @@
 ### Adding New Template
-1. Добавляем папку ```local-templates-skillbox```
+1. Добавляем папку ```local->templates->skillbox```
 
 2. Добавляем файлы ```header.php``` и ```footer.php```
 
