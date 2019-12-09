@@ -4,7 +4,7 @@ Welcome to the CMS Bitrix wiki!
 * [Шаблон local Skillbox (архив)](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
 ### Шаблон
 ### Компонент D7
-* [Шаблон компонента D7]()
+* [Шаблон компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 ### Методы API
 ### Корзина
