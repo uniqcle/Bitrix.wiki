@@ -1,4 +1,5 @@
 > Компонент D7
+* [Шаблон компонента D7(Архив)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
 * [index.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#indexphp)
 * [.description.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
 * [.parameters.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
