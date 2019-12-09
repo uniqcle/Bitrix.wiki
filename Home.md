@@ -6,7 +6,8 @@ Welcome to the CMS Bitrix wiki!
 * [Добавление шаблона и подключение стилей](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [Подключение CSS и JS файлов в компоненте](https://github.com/uniqcle/Bitrix/wiki/Assets-Component)
 ### Компонент D7
-* [Шаблон компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
+* [Шаблон компонента D7 Skillbox(Архив)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
+* [Структура компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 ### Методы API
 ### Корзина
