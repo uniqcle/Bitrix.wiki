@@ -16,4 +16,6 @@ Welcome to the CMS Bitrix wiki!
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 ### Корзина
 ### Заказ
-### Прочие полезные функции
+### Прочее
+* [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
+* [Полезные функции](https://github.com/uniqcle/Bitrix/wiki/Useful-functions)
