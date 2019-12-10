@@ -4,5 +4,30 @@
 ```Контент->Инфоблоки->Фасетные индексы```
 
 ### Routing
+В файле urlrewrite.php создаем правило
+```php
+$arUrlRewrite=array (
+
+    9 =>
+        array (
+            'CONDITION' => '#^/catalog_new/([A-Za-z0-9_-]+)/item/([A-Za-z0-9_-]+)/[?]{0,1}(.*)#',
+            'RULE' => '',
+            'ID' => '',
+            'PATH' => '/catalog_new/detail.php',
+            'SORT' => 100,
+        ),
+
+    8 =>
+        array (
+            'CONDITION' => '#^/catalog_new/([A-Za-z0-9_-]+)/[?]{0,1}(.*)#',
+            'RULE' => '',
+            'ID' => '',
+            'PATH' => '/catalog_new/index.php',
+            'SORT' => 100,
+        ),
+...
+);
+```
+
 Проверка на сайте ```https://regex101.com/```
-> Не забываем экранировать \ символы /
+> Не забываем экранировать \ символы  ``` \/catalog_new\/([A-Za-z0-9_-]+)\/[?]{0,1}(.*) ```
