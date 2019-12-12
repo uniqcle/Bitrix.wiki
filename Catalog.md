@@ -195,3 +195,4 @@ $arFilter = [
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
 ```
+Копируем Умный фильтр в текущий шаблон компонента. 
