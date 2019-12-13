@@ -197,6 +197,11 @@ $arFilter = [
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
 ```
+> Обратить внимание на параметры!
+
+> "INCLUDE_SUBSECTIONS" => "Y",
+
+> "SECTION_CODE" => $_REQUEST["SECTION_CODE"],
 ### Верстка и шаблон
 
 * Копируем шаблон компонента ```Умный фильтр``` в текущий шаблон сайта и подключаем его. 
