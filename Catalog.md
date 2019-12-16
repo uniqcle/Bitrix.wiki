@@ -31,6 +31,15 @@
 Проверка на сайте ```https://regex101.com/```
 > Не забываем экранировать \ символы  ``` \/catalog_new\/([A-Za-z0-9_-]+)\/[?]{0,1}(.*) ```
 
+**Настройки ИБ**
+ 
+```#SITE_DIR#/catalog_new/```                   URL страницы информационного блока
+
+```#SITE_DIR#/catalog_new/#SECTION_CODE#/```    URL страницы раздела
+
+```#SITE_DIR#/catalog_new/#SECTION_CODE_PATH#/item/#ELEMENT_CODE#/```  URL страницы детального просмотра
+ 
+
 Затем размещаем необходимые компоненты на страницх ```detail.php``` 
 ```php
 <?
