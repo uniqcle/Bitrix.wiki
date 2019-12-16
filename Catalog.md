@@ -6,8 +6,6 @@
 ### Routing
 В файле urlrewrite.php создаем правило
 ```php
-$arUrlRewrite=array (
-
     //Карточка товара
     9 =>
         array (
