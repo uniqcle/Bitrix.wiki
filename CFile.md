@@ -1,6 +1,7 @@
 ### CFile::GetPath($ID);
 путь от корня сайта к файлу без дополнительных параметров
 ### CFile::ResizeImageGet
+в классе
 ```php
     protected function doAction()
     {
@@ -36,6 +37,25 @@
             $this->AbortResultCache();
         }
     }
+```
+в ```result_modifier.php```
+
+```php
+// Обработка изображения для слайдера карточки товара
+foreach($arResult['PROPERTIES']['FILE']['VALUE'] as $arItem){
+
+    $file = CFile::ResizeImageGet(
+        $arItem,
+        ["width"=>550, "height"=>550],
+        BX_RESIZE_IMAGE_PROPORTIONAL,
+        false,
+        false,
+        false,
+        false
+    );
+
+   $arResult['PROPERTIES']['FILE']['FINAL_SRC'][$arItem] = $file['src'];
+}
 ```
 ### CFile::GetFileArray($ID);
 ```php
