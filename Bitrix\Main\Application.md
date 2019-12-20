@@ -4,3 +4,4 @@ use Bitrix\Main\Application,
     Bitrix\Main\Request, 
     Bitrix\Main\Server;
 ```
+### Bitrix\Main\Application
