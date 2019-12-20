@@ -62,7 +62,7 @@ $flag = $request->isHttps();            // true - HTTPS-запрос, иначе
 ```php
 $flag = $request->isAdminSection();            // true - находимся в админке, иначе false
 $requestUri = $request->getRequestUri();       // Запрошенный адрес (напр. "/catalog/category/?param=value") Аналог $APPLICATION->GetCurPageParam()
-$requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php")
+$requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php") Аналог $APPLICATION->GetCurPage()
 $rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category")
 ```
 ### Bitrix\Main\Server
