@@ -30,3 +30,4 @@ $server = $context->getServer();   // объект Server
 $siteId = $context->getSite();     // ID текущего сайта ("s1")
 $langId = $context->getLanguage(); // ID текущего языка ("ru")
 ```
+### Bitrix\Main\Request
