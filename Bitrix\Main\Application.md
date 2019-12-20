@@ -63,7 +63,7 @@ $flag = $request->isHttps();            // true - HTTPS-запрос, иначе
 $flag = $request->isAdminSection();            // true - находимся в админке, иначе false
 $requestUri = $request->getRequestUri();       // Запрошенный адрес (напр. "/catalog/category/?param=value") Аналог $APPLICATION->GetCurPageParam()
 $requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php") Аналог $APPLICATION->GetCurPage()
-$rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category")
+$rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category") Аналог $APPLICATION->GetCurDir()
 ```
 ### Bitrix\Main\Server
 Объект сервера позволяет получить информацию из суперглобального массива $_SERVER, а также некоторую другую информацию.
