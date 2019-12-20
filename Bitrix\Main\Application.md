@@ -73,6 +73,7 @@ $server = $context->getServer();
 $server = Context::getCurrent()->getServer();
 ```
 ```php
+$server->get('HTTP_ACCEPT');// Любое значение из $_SERVER
 $server->getDocumentRoot(); // DOCUMENT_ROOT
 $server->getPersonalRoot(); // BX_PERSONAL_ROOT ("/bitrix")
 $server->getHttpHost();     // HTTP_HOST 
@@ -83,5 +84,6 @@ $server->getRequestUri();   // REQUEST_URI
 $server->getRequestMethod();// REQUEST_METHOD 
 $server->getPhpSelf();      // PHP_SELF 
 $server->getScriptName();   // SCRIPT_NAME
-$server->get('HTTP_ACCEPT');// Любое значение из $_SERVER
+$request->getRemoteAddress() //аналог $_SERVER["REMOTE_ADDR"]
+$request->getUserAgent()     //аналог $_SERVER["HTTP_USER_AGENT"]
 ```
