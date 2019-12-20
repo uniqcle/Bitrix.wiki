@@ -7,6 +7,7 @@ use Bitrix\Main\Application,
 ### Bitrix\Main\Application
 ```php
 $application = \Bitrix\Main\Application::getInstance(); //Объект приложения
+
 $docRoot = \Bitrix\Main\Application::getDocumentRoot(); //Получить document_root
 $connection = \Bitrix\Main\Application::getConnection();  //соединение с БД
 ```
