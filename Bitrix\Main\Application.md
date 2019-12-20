@@ -37,3 +37,31 @@ $request = $context->getRequest();
 // Или более краткая форма:
 $request = Context::getCurrent()->getRequest();
 ```
+Параметры запроса:
+```php
+$value = $request->get("param");       // получение параметра GET или POST
+$value = $request["param"];            // получение параметра GET или POST
+$value = $request->getQuery("param");  // получение GET-параметра
+$values = $request->getQueryList();    // получение списка GET-параметров
+$value = $request->getPost("param");   // получение POST-параметра
+$values = $request->getPostList();     // получение списка POST-параметров
+$value = $request->getFile("param");   // получение загруженного файла
+$values = $request->getFileList();     // получение списка загруженных файлов
+$value = $request->getCookie("param"); // получение значения кука
+$values = $request->getCookieList();   // получение списка кукисов
+```
+Метод и протокол запроса:
+```php
+$method = $request->getRequestMethod(); // получение метода запроса
+$flag = $request->isGet();              // true - GET-запрос, иначе false
+$flag = $request->isPost();             // true - POST-запрос, иначе false
+$flag = $request->isAjaxRequest();      // true - AJAX-запрос, иначе false
+$flag = $request->isHttps();            // true - HTTPS-запрос, иначе false
+```
+Данные о запрошенной странице:
+```php
+$flag = $request->isAdminSection();            // true - находимся в админке, иначе false
+$requestUri = $request->getRequestUri();       // Запрошенный адрес (напр. "/catalog/category/?param=value")
+$requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php")
+$rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category")
+```
