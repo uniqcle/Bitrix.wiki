@@ -23,3 +23,10 @@ $context = Application::getInstance()->getContext();
 // Или более краткая форма:
 $context = Context::getCurrent();
 ```
+Контекст содержит много полезной информации о запросе, сервере, сайте, языке.
+```php
+$request = $context->getRequest(); // объект Request
+$server = $context->getServer();   // объект Server
+$siteId = $context->getSite();     // ID текущего сайта ("s1")
+$langId = $context->getLanguage(); // ID текущего языка ("ru")
+```
