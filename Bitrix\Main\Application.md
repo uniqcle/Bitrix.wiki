@@ -13,3 +13,13 @@ $docRoot = \Bitrix\Main\Application::getDocumentRoot(); //Получить docum
 $connection = \Bitrix\Main\Application::getConnection();  //соединение с БД
 ```
 ### Bitrix\Main\Context
+При инициализации приложения создаётся контекст:
+
+Контекст - это объект, отвечающий за конкретный хит. Он содержит запрос текущего хита, ответ ему, а также серверные параметры текущего хита. То есть это изменяемая часть, зависящая от текущего хита.
+
+Чтобы получить контекст текущего хита нужно выполнить
+```php
+$context = Application::getInstance()->getContext();
+// Или более краткая форма:
+$context = Context::getCurrent();
+```
