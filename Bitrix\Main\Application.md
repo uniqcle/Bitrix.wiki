@@ -65,3 +65,23 @@ $requestUri = $request->getRequestUri();       // Запрошенный адр�
 $requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php")
 $rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category")
 ```
+### Bitrix\Main\Server
+Объект сервера позволяет получить информацию из суперглобального массива $_SERVER, а также некоторую другую информацию.
+```php
+$server = $context->getServer();
+// Или более краткая форма:
+$server = Context::getCurrent()->getServer();
+```
+```php
+$server->getDocumentRoot(); // DOCUMENT_ROOT
+$server->getPersonalRoot(); // BX_PERSONAL_ROOT ("/bitrix")
+$server->getHttpHost();     // HTTP_HOST 
+$server->getServerName();   // SERVER_NAME 
+$server->getServerAddr();   // SERVER_ADDR 
+$server->getServerPort();   // SERVER_PORT 
+$server->getRequestUri();   // REQUEST_URI 
+$server->getRequestMethod();// REQUEST_METHOD 
+$server->getPhpSelf();      // PHP_SELF 
+$server->getScriptName();   // SCRIPT_NAME
+$server->get('HTTP_ACCEPT');// Любое значение из $_SERVER
+```
