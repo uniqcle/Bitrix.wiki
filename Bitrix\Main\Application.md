@@ -1,0 +1,1 @@
+Bitrix\Main\Application
