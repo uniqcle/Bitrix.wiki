@@ -32,3 +32,8 @@ $langId = $context->getLanguage(); // ID текущего языка ("ru")
 ```
 ### Bitrix\Main\Request
 Объект запроса позволяет получить данные о текущем запросе: метод и протокол, запрошенный URL, переданные параметры и т.п.
+```php
+$request = $context->getRequest();
+// Или более краткая форма:
+$request = Context::getCurrent()->getRequest();
+```
