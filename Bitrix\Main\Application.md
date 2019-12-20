@@ -61,7 +61,7 @@ $flag = $request->isHttps();            // true - HTTPS-запрос, иначе
 Данные о запрошенной странице:
 ```php
 $flag = $request->isAdminSection();            // true - находимся в админке, иначе false
-$requestUri = $request->getRequestUri();       // Запрошенный адрес (напр. "/catalog/category/?param=value")
+$requestUri = $request->getRequestUri();       // Запрошенный адрес (напр. "/catalog/category/?param=value") Аналог $APPLICATION->GetCurPageParam()
 $requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php")
 $rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category")
 ```
