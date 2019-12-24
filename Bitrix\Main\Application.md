@@ -70,8 +70,8 @@ $rDir  = $request->getRequestedPageDirectory();// Директория запр�
 <?php
 $request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest()->getQueryList();
 
-echo $request->get('SORT');
-echo $request->get('TEST'); 
+echo $paramSort = $request->get('SORT_BY'); // Получение конкретного параметра
+echo $paramTest = $request->get('TEST');
 ?>
 ```
 ### Bitrix\Main\Server
