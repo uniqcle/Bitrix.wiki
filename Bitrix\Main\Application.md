@@ -65,6 +65,15 @@ $requestUri = $request->getRequestUri();       // Запрошенный адр�
 $requestPage = $request->getRequestedPage();   // Запрошенная страница (напр. "/catalog/category/index.php") Аналог $APPLICATION->GetCurPage()
 $rDir  = $request->getRequestedPageDirectory();// Директория запрошенной страницы (напр. "/catalog/category") Аналог $APPLICATION->GetCurDir()
 ```
+**Пример:**
+```php
+<?php
+$request = \Bitrix\Main\Application::getInstance()->getContext()->getRequest()->getQueryList();
+
+echo $request->get('SORT');
+echo $request->get('TEST'); 
+?>
+```
 ### Bitrix\Main\Server
 Объект сервера позволяет получить информацию из суперглобального массива $_SERVER, а также некоторую другую информацию.
 ```php
