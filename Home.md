@@ -18,6 +18,7 @@ Welcome to the CMS Bitrix wiki!
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [Объекты Application и Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication) 
+* [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 ### Прочее
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
