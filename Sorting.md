@@ -79,7 +79,6 @@ use Bitrix\Main\Application,
 $request = Application::getInstance()->getContext()->getRequest();
 $uriString = $request->getRequestUri();
 $uri = new Uri($uriString);                    // Получаем объект
-echo $uri;
 ?>
 
 <section class="catalog-list">
