@@ -1,3 +1,4 @@
+### GetList
 ```result_modifier.php``` в компоненте ```catalog.section```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -38,8 +39,8 @@ foreach($arResult['ITEMS'] as &$arItem){
     }
 }
 ```
+Для торговых предложений
 
-### GetList
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die(); ?>
 <?php
