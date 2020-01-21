@@ -13,6 +13,10 @@
 - На папке ```system.pagenavigation``` нажимаем ```Download from here``` (загружаем только этот компонент)
 - На папке ```bitrix``` нажимаем ```Exclude Path``` (обратно исключаем папки от отслеживание)
 
+**Копируем в свой шаблон**
+- Создаем папку ```systemp.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
+
+
 
 
 ### AdditionallLinks
