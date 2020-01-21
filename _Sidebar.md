@@ -11,6 +11,7 @@
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Сортировка](https://github.com/uniqcle/Bitrix/wiki/Sorting)
+* [Постраничная навигация](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
 
 ### Методы API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
