@@ -32,8 +32,13 @@
 
 **Модифицируем**
 - Выводим ```arResult``` в шаблоне ```catalog.section```
-- Все что содержит ```NAV``` может понадобиться
-
+- Все что содержит ```NAV``` может понадобиться, в частности ```$arResult['NAV_STRING']``` содержит html-код
+- В параметрах ```catalog.section```
+```php
+...
+"PAGE_ELEMENT_COUNT" => "18",	// Количество элементов на странице
+...
+```
 
 ### AdditionallLinks
 * [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
