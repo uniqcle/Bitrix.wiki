@@ -39,6 +39,9 @@
 "PAGE_ELEMENT_COUNT" => "18",	// Количество элементов на странице
 ...
 ```
+- Переносим верстку в шаблон ```system.pagenavigation```
+
+
 
 ### AdditionallLinks
 * [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
