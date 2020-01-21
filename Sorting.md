@@ -45,6 +45,7 @@ $sortOrder2 = 'desc';
 	"bitrix:catalog.section",
 	"skillbox_section",
         ...
+        "PRICE_CODE" => array('BASE'),	         // Тип цены
         "ELEMENT_SORT_FIELD" => $sortField1,     // Поле сортировки
 	"ELEMENT_SORT_FIELD2" => $sortField2,
 	"ELEMENT_SORT_ORDER" => $sortOrder1,    // SORT_ORDER Направление сортировки
