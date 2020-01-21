@@ -1,0 +1,1 @@
+```/bitrix/components/bitrix/system.pagenavigation/```
