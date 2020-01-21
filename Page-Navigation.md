@@ -1,8 +1,12 @@
-```/bitrix/components/bitrix/system.pagenavigation/```
+Компонент ```/bitrix/components/bitrix/system.pagenavigation/``` 
+
 * Добавляем компонент на тестовую страницу
 * Копируем компонент в свой шаблон
 * Модифицируем
 * Далее подключаем его к ```catalog.section```
+
+Добавляем компонент 
+
 
 
 ### AdditionallLinks
