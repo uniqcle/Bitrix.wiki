@@ -14,7 +14,7 @@
 - На папке ```bitrix``` нажимаем ```Exclude Path``` (обратно исключаем папки от отслеживание)
 
 **Копируем в свой шаблон**
-- Создаем папку ```systemp.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
+- Создаем папку ```system.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
 
 
 
