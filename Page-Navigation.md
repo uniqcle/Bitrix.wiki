@@ -42,7 +42,9 @@
 - Переносим верстку в шаблон ```system.pagenavigation```
 
 ```php
-NavRecordCount //Общее кол-во записей
+[NavRecordCount] => 12  // Общее кол-во записей
+[NavPageCount] => 6     // Кол-во страниц
+[NavPageNomer] => 1     // Номер активной страницы
 ```
 
 
