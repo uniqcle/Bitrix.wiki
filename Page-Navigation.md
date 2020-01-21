@@ -4,8 +4,9 @@
 
 * Добавляем компонент на тестовую страницу
 * Копируем компонент в свой шаблон
-* Модифицируем
 * Далее подключаем его к ```catalog.section```
+* Модифицируем
+
 
 **Добавляем компонент**
 
@@ -20,7 +21,14 @@
 - Копируем шаблон ```.default```
 - Удаляем ```/bitrix/components/bitrix/system.pagenavigation``` на локалке
 
-
+**Подключаем его к ```catalog.section```**
+- Называем шаблон. Например, ```skillbox```
+- В параметрах ```catalog.section``` подключаем
+```php
+...
+"PAGER_TEMPLATE" => "skillbox",	// Шаблон постраничной навигации
+...
+```
 
 ### AdditionallLinks
 * [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
