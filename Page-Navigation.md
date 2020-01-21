@@ -9,13 +9,16 @@
 
 **Добавляем компонент**
 
+Копируем в ```/bitrix/components/bitrix/``` на локалку
+
 - В PhpStorm ```Remove Path From Excluded``` на папке ```bitrix```
 - На папке ```system.pagenavigation``` нажимаем ```Download from here``` (загружаем только этот компонент)
 - На папке ```bitrix``` нажимаем ```Exclude Path``` (обратно исключаем папки от отслеживание)
 
 **Копируем в свой шаблон**
 - Создаем папку ```system.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
-
+- Копируем шаблон ```.default```
+- Удаляем ```/bitrix/components/bitrix/system.pagenavigation``` на локалке
 
 
 
