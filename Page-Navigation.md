@@ -41,6 +41,9 @@
 ```
 - Переносим верстку в шаблон ```system.pagenavigation```
 
+```php
+NavRecordCount //Общее кол-во записей
+```
 
 
 ### AdditionallLinks
