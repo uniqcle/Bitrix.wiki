@@ -1,6 +1,6 @@
 Компонент ```/bitrix/components/bitrix/system.pagenavigation/``` 
 
-**Шаги**
+### Шаги 
 
 * Добавляем компонент на тестовую страницу
 * Копируем компонент в свой шаблон
@@ -29,6 +29,11 @@
 "PAGER_TEMPLATE" => "skillbox",	// Шаблон постраничной навигации
 ...
 ```
+
+**Модифицируем**
+- Выводим ```arResult``` в шаблоне ```catalog.section```
+- Все что содержит ```NAV``` может понадобиться
+
 
 ### AdditionallLinks
 * [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
