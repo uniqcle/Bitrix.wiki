@@ -30,7 +30,8 @@ if(empty($paramElemCount)){
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
 ```
 Шаблон ```/local/templates/skillbox/components/bitrix/catalog.section/skillbox_section/template.php```
-```html
+```php
+...
 <label>Показать</label>
         <select class="sort js_count_event">
                 <?php foreach($arParams['PARAM_ELEMENT_COUNT'] as $keyElem => $itemElem ): ?>
@@ -42,4 +43,21 @@ if(empty($paramElemCount)){
                 <option value="<?=$redirect;?>" <?php if($keyElem == $arParams['COUNT_DEFAULT']) echo "selected = selected"; ?>><?=$itemElem;?> на странице</option>
                 <?php endforeach; ?>
         </select>
+```
+```script.js```
+```js
+$(function(){
+	$('.js_sort_event').on('change', function(e){
+		e.preventDefault();
+		window.location.href = $(this).val();
+		return false;
+	});
+
+
+	$('.js_count_event').on('change', function(e){
+		e.preventDefault();
+		window.location.href = $(this).val();
+		return false;
+	});
+});
 ```
