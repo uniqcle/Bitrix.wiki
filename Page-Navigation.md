@@ -160,7 +160,12 @@ $strNavQueryStringFull = ($arResult["NavQueryString"] != "" ? "?".$arResult["Nav
 </noindex>
 <?endif?>
 ```
-
+В шаблоне ```catalog.section``` выводим пагинацию 
+```php
+    <?php
+    echo $arResult['NAV_STRING'];
+    ?>
+```
 ### AdditionallLinks
 * [Механизм "Показать еще" в Битрикс ](https://ydmitry.ru/blog/mekhanizm-pokazat-eshche-v-bitriks/)
 * [ Ajax подгрузка контента при прокрутке страницы Битрикс ](https://nikolaus.by/blog/programmirovanie/ajax-podgruzka-kontenta-pri-prokrutke-stranitsy-bitriks/)
