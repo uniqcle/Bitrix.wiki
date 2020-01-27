@@ -65,7 +65,7 @@ function getXmlToScreen($rootToFile){
 
 }
 ```
-Парсинг файлов и папок
+Создание xml-файла из папок и файлов
 ```php
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
 
