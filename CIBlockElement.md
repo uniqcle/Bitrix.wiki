@@ -1,4 +1,4 @@
-- GetList
+- [GetList](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
 - Add
 - Update
 - SetPropertyValuesEx
