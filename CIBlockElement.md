@@ -1,5 +1,5 @@
 - [GetList](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
-- Add
+- [Add](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#add)
 - Update
 - SetPropertyValuesEx
 
