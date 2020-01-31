@@ -1,3 +1,8 @@
+- GetList
+- Add
+- Update
+- SetPropertyValuesEx
+
 ### GetList
 ```php
     protected function doAction()
@@ -227,5 +232,59 @@ if ( $sID ) {
 else {
 	// добавляем
 	CCatalogStoreProduct::Add($arFields);
+}
+```
+
+### SetPropertyValuesEx
+```php
+<!-- Подключение ядра без визуальной части -->
+<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
+
+$urlRoot = $_SERVER['DOCUMENT_ROOT'].'/local/dev/sibagro/generatexml/pdf.xml';
+
+$xmlObj = simplexml_load_file($urlRoot);
+
+$elemObj = new CIBlockElement;
+
+foreach($xmlObj->PRODUCT as $key => $product) {
+
+    $product = xml2array($product);
+    //Выборка по свойству КОД
+    $res = CIBlockElement::GetList(
+        ['CODED' => 'ASC'],
+        ['ACTIVE' => 'Y', "PROPERTY_CODED" => $product['CODED']],
+        false,
+        false,
+        ['IBLOCK_ID', 'ID', 'NAME', 'PROPERTY_*']
+    );
+
+
+
+    while($elem = $res->Fetch()){
+
+        $arPdf = [];
+
+        if($elem['ID']){
+
+            foreach ($product['PDF']['OPTION'] as $pdf) {
+                $arPdf[] = array("VALUE" => CFile::MakeFileArray($pdf),"DESCRIPTION"=>"");
+            }
+
+            //Добавление, без удаления старых
+            //CIBlockElement::SetPropertyValueCode($elem['ID'], "PDF", $arPdf );
+
+            //Обновление, обновление без удаления старых
+            CIBlockElement::SetPropertyValuesEx($elem['ID'], 4, array("PDF" => $arPdf));
+
+            //Удаление
+            // $arPdf["del"] = "Y";
+            //CIBlockElement::SetPropertyValueCode($elem['ID'], "PDF", Array ("38" => Array("VALUE"=>$arPdf) ) );
+
+             unset($arPdf);
+
+        }
+
+    }
+    echo '<hr>';
 }
 ```
