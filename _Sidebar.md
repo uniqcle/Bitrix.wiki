@@ -14,6 +14,7 @@
 * [Кол-во эл-в на странице](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
 * [Постраничная навигация](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
 * [Карточка товара](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
+* [Оформление заказа]()
 
 ### Методы API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
