@@ -12,4 +12,5 @@
 
 **Свойства заказа** ```/bitrix/admin/sale_order_props.php``` привязываются к типу плательщика, которого необходимо предварительно создать ```/bitrix/admin/sale_person_type.php```. 
 
-25
+### Компонент корзины
+```sale.order.ajax```
