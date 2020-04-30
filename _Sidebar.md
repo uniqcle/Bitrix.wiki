@@ -23,6 +23,7 @@
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [Объекты Application и Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
+* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 
 ### Прочее
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
