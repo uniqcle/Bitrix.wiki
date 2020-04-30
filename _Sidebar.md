@@ -19,6 +19,7 @@
 ### Методы API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
+* [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [Объекты Application и Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
