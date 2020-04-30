@@ -1,0 +1,1 @@
+https://blog.budagov.ru/proverit-prinadlezhnost-polzovatelya-k-gruppe/#cut
