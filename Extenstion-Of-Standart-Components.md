@@ -54,5 +54,44 @@ $arUser = $rsUser->Fetch();
 $arResult['AUTHOR']['NAME'] = $arUser['NAME'];
 ```
 
+</details>
+
+<details> 
+<summary>  Работа с component_epilog.php даже с учетом отключ. кэша </summary> 
+
+Различие ```arResult``` между ```template``` и ```component_epilog``` в том, что в ```template``` получаем из кэша. 
+В логике компонента есть метод ```$this->setResultCacheKeys```, куда попадают все свойства которые кэшируются. 
+Если нам необходимо получить в ```component_epilog``` получить данные из кэша, то в ```result_modifier.php``` эти свойства. 
+
+```result_modifier.php```
+```php
+<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
+
+$cp = $this->__component; // Объект компонента
+
+// Сделаем проверку на наличие привязки к пользователю
+if( $arResult['PROPERTIES']['AUTHOR']['VALUE'] ) {
+    $rsUser = CUser::GetByID($arResult['PROPERTIES']['AUTHOR']['VALUE']);
+    $arUser = $rsUser->Fetch();
+
+    $arResult['AUTHOR']['NAME'] = $arUser['NAME'];
+    // Кэшируем AUTHOR
+    $cp->setResultCacheKeys( array("AUTHOR") );
+}
+// Создаем новое обрезанное название
+$arResult["NAME_10"] = substr( $arResult["NAME"], 0, 10).">>>";
+
+$cp->setResultCacheKeys( array("NAME_10") ); // Закешируем новую переменную
+```
+
+```component_epilog```
+```php
+<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
+// pre($arResult);
+$str = $arResult["NAME"] . ' , '. $arResult["NAME_10"];
+
+// Создаем закешированное мета-описание
+$APPLICATION->SetPageProperty("description", $str);
+```
 
 </details>
