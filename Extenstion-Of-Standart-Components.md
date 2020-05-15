@@ -1,8 +1,8 @@
 Возможно расширить возможности стандартного компонента
 ```php
-result_modifier.php
-component_epilog.php
-.parameters.php
+result_modifier.php   // Используется для дополнения $arResult. Кэшируется также как и шаблон.
+component_epilog.php  // Используется для расширения ф-ий компонента. Не кэшируется. 
+.parameters.php       // Дополняет визуальные параметры компонента. 
 ```
 <details> 
 <summary>  Модификация изображений через result_modifier.php </summary> 
