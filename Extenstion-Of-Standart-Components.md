@@ -60,7 +60,9 @@ $arResult['AUTHOR']['NAME'] = $arUser['NAME'];
 <summary>  Работа с component_epilog.php даже с учетом отключ. кэша </summary> 
 
 Различие ```arResult``` между ```template``` и ```component_epilog``` в том, что в ```template``` получаем из кэша. 
+
 В логике компонента есть метод ```$this->setResultCacheKeys```, куда попадают все свойства которые кэшируются. 
+
 Если нам необходимо получить в ```component_epilog``` получить данные из кэша, то в ```result_modifier.php``` эти свойства. 
 
 ```result_modifier.php```
