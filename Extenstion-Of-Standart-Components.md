@@ -95,3 +95,10 @@ $APPLICATION->SetPageProperty("description", $str);
 ```
 
 </details>
+
+Особенности
+- $arResult в ```component_epilog``` содержит меньше данных, чем в шаблоне и ```result_modifier.php```. 
+- Для дополнения $arResult, доступного в ```component_epilog``` используется API ф-ия ```SetResultCacheKeys()``` в ```result_modifier.php```.
+```SetResultCacheKeys()``` ограничивает ключи массива, которые передаются в кэш. 
+- ```component_epilog``` подключается после исполнения шаблона, после него могут следовать вызовы API. 
+- ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
