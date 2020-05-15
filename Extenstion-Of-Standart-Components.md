@@ -42,3 +42,17 @@ foreach($arResult["ITEMS"] as $ID => $Item){
 
 
 </details>
+
+<details> 
+<summary>  Получение доп.данных для отображения в шаблоне через result_modifier.php </summary> 
+
+Привязываем к статье автора. В шаблоне компонента ```news.detail``` создаем ```result_modifier.php```
+```php
+$rsUser = CUser::GetByID( $arResult['PROPERTIES']['AUTHOR']['VALUE'] );
+$arUser = $rsUser->Fetch();
+
+$arResult['AUTHOR']['NAME'] = $arUser['NAME'];
+```
+
+
+</details>
