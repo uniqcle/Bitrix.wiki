@@ -114,3 +114,8 @@ $APPLICATION->SetPageProperty("description", $str);
 PROPERTY_LINK_GOOD.NAME
 PROPERTY_LINK_GOOD.PROPERTY_ARTNUMBER
 ```
+
+#### Сложный вариант
+- Если поля не попадают в список доступных для получения GetList
+- Старые версии Bitrix Framework
+- Необходимость модификации данных
