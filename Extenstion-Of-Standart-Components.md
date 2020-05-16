@@ -108,6 +108,7 @@ $APPLICATION->SetPageProperty("description", $str);
 ## Get Linked Elements
 #### Простой вариант
 В настройках инфоблока добавляем свойство, тип ```Привязка к элементам```
+
 В настройках компонента добавляем
 ```php
 PROPERTY_LINK_GOOD.NAME
