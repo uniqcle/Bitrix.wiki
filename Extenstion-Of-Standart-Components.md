@@ -119,3 +119,42 @@ PROPERTY_LINK_GOOD.PROPERTY_ARTNUMBER
 - Если поля не попадают в список доступных для получения GetList
 - Старые версии Bitrix Framework
 - Необходимость модификации данных
+
+<details> 
+<summary>  Модификация через result_modifier.php </summary> 
+
+```php
+$arArtNumberID = [];
+// Собираем ID's необходимых привязанных свойств
+// Будем использовать при фильтрации
+foreach($arResult["ITEMS"] as $Item){
+    $arArtNumberID[] = $Item["PROPERTIES"]["LINK_GOOD"]["VALUE"];
+}
+
+// Запрос
+$arOrder = false;
+$arFilter = array(
+    "IBLOCK_ID" => 2,
+    "ACTIVE" => "Y",
+    "ID" => $arArtNumberID
+);
+$arGroupBy = false;
+$arNavStartParams = array("nTopCount" => 50);
+$arSelect = array("ID", "NAME", "PROPERTY_ARTNUMBER");
+
+$dbResult = CIBlockElement::GetList(
+    $arOrder,
+    $arFilter,
+    $arGroupBy,
+    $arNavStartParams,
+    $arSelect
+);
+
+$arResult["GOOD_ELEM"] = array();
+while($arRes = $dbResult->GetNext()){
+    $arResult["GOOD_ELEM"][$arRes["ID"]] = $arRes;
+}
+pre($arResult["GOOD_ELEM"]);
+```
+
+</details>
