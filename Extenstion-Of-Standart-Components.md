@@ -1,4 +1,4 @@
-# Modifying ```result_modifier``` & ```component_epilog```
+## Modifying ```result_modifier``` & ```component_epilog```
 
 Возможно расширить возможности стандартного компонента
 ```php
@@ -105,7 +105,7 @@ $APPLICATION->SetPageProperty("description", $str);
 - ```component_epilog``` подключается после исполнения шаблона, после него могут следовать вызовы API. 
 - ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
 
-# Get Linked Elements
+## Get Linked Elements
 #### Простой вариант
 В настройках инфоблока добавляем свойство, тип ```Привязка к элементам```
 В настройках компонента добавляем
