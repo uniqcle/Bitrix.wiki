@@ -1,3 +1,5 @@
+# Modifying ```result_modifier``` & ```component_epilog```
+
 Возможно расширить возможности стандартного компонента
 ```php
 result_modifier.php // Используется для дополнения $arResult. Кэшируется также как и шаблон.
@@ -102,3 +104,12 @@ $APPLICATION->SetPageProperty("description", $str);
 ```SetResultCacheKeys()``` ограничивает ключи массива, которые передаются в кэш. 
 - ```component_epilog``` подключается после исполнения шаблона, после него могут следовать вызовы API. 
 - ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
+
+# Get Linked Elements
+#### Простой вариант
+В настройках инфоблока добавляем свойство, тип ```Привязка к элементам```
+В настройках компонента добавляем
+```php
+PROPERTY_LINK_GOOD.NAME
+PROPERTY_LINK_GOOD.PROPERTY_ARTNUMBER
+```
