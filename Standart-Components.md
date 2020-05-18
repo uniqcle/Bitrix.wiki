@@ -160,3 +160,16 @@ pre($arResult["GOOD_ELEM"]);
 </details>
 
 ## Module Parameters
+Настройки модулей хранятся в спец. таблице. Для получения/установки значений используется класс ```COption```
+```
+GetOptionString()
+SetOptionString()
+GetOptionInt()
+SetOptionInt()
+```
+```php
+$email = COption::GetOptionString("main", "email_from");
+echo $email;
+
+COption::SetOptionString("main", "MY_PARAM", "Y");
+```
