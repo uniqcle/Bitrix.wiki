@@ -158,3 +158,5 @@ pre($arResult["GOOD_ELEM"]);
 ```
 
 </details>
+
+## Module Parameters
