@@ -173,3 +173,6 @@ echo $email;
 
 COption::SetOptionString("main", "MY_PARAM", "Y");
 ```
+
+## Example
+Проверка товаров в каталоге без цен, запись в журнал и отправка письма администратору
