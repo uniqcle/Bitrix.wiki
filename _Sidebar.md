@@ -19,8 +19,8 @@
 ### D7 Component
 * [Шаблон компонента D7 Skillbox(Архив)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
 * [Структура компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
-* [Expanding Standart Components](https://github.com/uniqcle/Bitrix/wiki/Standart-Components)
-* [Menu Component](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
+* [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Standart-Components)
+* [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting)
 * [Кол-во эл-в на странице](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
