@@ -23,7 +23,7 @@
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting)
-* [Кол-во эл-в на странице](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
+* [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
 * [Page Navigation](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
 * [Card Product](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
 * [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
