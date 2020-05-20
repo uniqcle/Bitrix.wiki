@@ -42,3 +42,35 @@ $eventManager->addEventHandlerCompatible("main", "OnAfterUserLogin", function(&$
 ```
 
 > RegisterModuleDependences производит регистрацию в БД, а AddEventHandler в файле init.php. То есть использование первой функции приводит к дополнительной нагрузке на БД. Её лучше использовать в ситуациях, когда выполняемые действия должны быть зафиксированы раз и навсегда и именно в БД.
+
+## Example
+<details> 
+<summary>  Повлиять на изминение ИБ через добавление через Админку  </summary> 
+
+```php
+/*
+Очистка поля от лишних символов
+Подойдут обработчики
+- Перед созданием нов. эл-та в каталоге OnBeforeIBlockElementAdd
+- Перед редактирование эл-та в каталоге OnBeforeIBlockElementUpdate
+*/
+AddEventHandler("iblock", "OnBeforeIBlockElementUpdate", Array("IBlockHandler", "OnBeforeIBlockElementUpdateHandler"));
+
+class IBlockHandler
+{
+    // создаем обработчик события "OnBeforeIBlockElementUpdate"
+    function OnBeforeIBlockElementUpdateHandler(&$arFields)
+    {
+        $db_props = CIBlockElement::GetProperty($arFields['IBLOCK_ID'], $arFields['ID'], array("sort" => "asc"), Array("CODE"=>"ARTNUMBER"));
+        if($ar_props = $db_props->Fetch()){
+
+            if(strlen( $arFields['PROPERTY_VALUES'][$ar_props["ID"]][$ar_props["PROPERTY_VALUE_ID"]]['VALUE'] > 0 )){
+                $arFields['PROPERTY_VALUES'][$ar_props["ID"]][$ar_props["PROPERTY_VALUE_ID"]]['VALUE'] = preg_replace("/[^\d]/","",$arFields['PROPERTY_VALUES'][$ar_props["ID"]][$ar_props["PROPERTY_VALUE_ID"]]['VALUE']);
+            }
+        }
+        //file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export( $arFields['PROPERTY_VALUES'][$ar_props["ID"]][$ar_props["PROPERTY_VALUE_ID"]]['VALUE'], true)."\n\r", FILE_APPEND );
+    }
+}
+```
+
+</details> 
