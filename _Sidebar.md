@@ -19,14 +19,14 @@
 ### D7 Component
 * [Шаблон компонента D7 Skillbox(Архив)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
 * [Структура компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
-* [Расширение возможностей компонентов](https://github.com/uniqcle/Bitrix/wiki/Standart-Components)
-* [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
+* [Expanding Standart Components](https://github.com/uniqcle/Bitrix/wiki/Standart-Components)
+* [Menu Component](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting)
 * [Кол-во эл-в на странице](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
-* [Постраничная навигация](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
+* [Page Navigation](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
 * [Card Product](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
-* [Оформление заказа](https://github.com/uniqcle/Bitrix/wiki/checkout)
+* [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
 
 ## Additional 
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
