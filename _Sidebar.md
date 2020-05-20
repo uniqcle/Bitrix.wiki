@@ -29,7 +29,7 @@
 * [Карточка товара](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
 * [Оформление заказа](https://github.com/uniqcle/Bitrix/wiki/checkout)
 
- 
+## Additional 
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
 * [1C Интеграция](https://github.com/uniqcle/Bitrix/wiki/1%D0%A1-Integration)
