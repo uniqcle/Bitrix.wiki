@@ -16,6 +16,20 @@ function MyOnBeforeUserLoginHandler($arFields)
    }
 }
 ```
+с классом
+```php
+AddEventHandler("iblock", "OnBeforeIBlockElementUpdate", Array("IBlockHandler", "OnBeforeIBlockElementUpdateHandler"));
+
+class IBlockHandler
+{
+    // создаем обработчик события "OnBeforeIBlockElementUpdate"
+    function OnBeforeIBlockElementUpdateHandler(&$arFields)
+    {
+
+    // file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($arFields, true)."\n\r", FILE_APPEND );
+    }
+}
+```
 Анонимные функции хорошо подходят для "решить быстро и безболезненно". Чтобы не засорять код именными функциями или классами делаю так:
 ```php
 use Bitrix\Main\EventManager;
