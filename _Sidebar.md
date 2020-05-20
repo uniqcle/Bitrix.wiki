@@ -1,5 +1,4 @@
 ### Installing
-* [Скрипт bitrixsetup](https://www.1c-bitrix.ru/download/cms.php)
 * [Шаблон local Skillbox](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
 * [Шаблон local Uniqcle](https://github.com/uniqcle/Bitrix/blob/master/local_updated.rar)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
