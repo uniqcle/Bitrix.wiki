@@ -12,7 +12,7 @@ function MyOnBeforeUserLoginHandler($arFields)
    if(strtolower($arFields["LOGIN"])=="guest")
    {
        global $APPLICATION;
-       $APPLICATION->throwException("Пользователь с именем входа Guest не может быть авторизован.");
+       $APPLICATION->throwException("Пользователь Guest не может быть авторизован.");
        return false;
    }
 }
