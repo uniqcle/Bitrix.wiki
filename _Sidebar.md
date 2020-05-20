@@ -18,7 +18,7 @@
 
 ### D7 Component
 * [D7 Skillbox Template Component (archive)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
-* [D7 Structure Component](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
+* [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
