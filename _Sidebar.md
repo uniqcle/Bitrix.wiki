@@ -25,7 +25,7 @@
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
-* [Объекты Application и Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
+* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 
