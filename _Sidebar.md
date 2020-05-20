@@ -1,7 +1,7 @@
 ### Installing
 * [Скрипт bitrixsetup](https://www.1c-bitrix.ru/download/cms.php)
 * [Шаблон local Skillbox (архив)](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
-* [Шаблон local с компонентами и шаблоном Uniqcle (архив)](https://github.com/uniqcle/Bitrix/blob/master/local_updated.rar)
+* [Шаблон local Uniqcle (архив)](https://github.com/uniqcle/Bitrix/blob/master/local_updated.rar)
 * [Добавление шаблона и подключение стилей](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [Подключение CSS и JS файлов в компоненте](https://github.com/uniqcle/Bitrix/wiki/Assets-Component)
 
