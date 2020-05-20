@@ -10,6 +10,7 @@
 * [Структура компонента D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Расширение возможностей компонентов](https://github.com/uniqcle/Bitrix/wiki/Standart-Components)
 * [Agents, CEventLog, CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
+* [Events](https://github.com/uniqcle/Bitrix/wiki/Events)
 * [Компонент меню](https://github.com/uniqcle/Bitrix/wiki/%D0%9C%D0%B5%D0%BD%D1%8E)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Сортировка](https://github.com/uniqcle/Bitrix/wiki/Sorting)
