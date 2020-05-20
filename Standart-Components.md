@@ -198,7 +198,9 @@ COption::SetOptionString("main", "MY_PARAM", "Y");
 ## Example
 <details> 
 <summary>  Проверка товаров в каталоге без цен, запись в журнал и отправка письма администратору </summary> 
+
 ```init.php```
+
 ```php
 define('CONST_CATALOG_IBLOCK', 4);
 
