@@ -2,8 +2,7 @@
 * [Скрипт bitrixsetup](https://www.1c-bitrix.ru/download/cms.php)
 * [Шаблон local Skillbox](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
 * [Шаблон local Uniqcle](https://github.com/uniqcle/Bitrix/blob/master/local_updated.rar)
-* [Добавление шаблона и подключение стилей](https://github.com/uniqcle/Bitrix/wiki/Template)
-* [Подключение CSS и JS файлов в компоненте](https://github.com/uniqcle/Bitrix/wiki/Assets-Component)
+* [Add Template/Including CSS](https://github.com/uniqcle/Bitrix/wiki/Template)
 
 ### API Methods
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
