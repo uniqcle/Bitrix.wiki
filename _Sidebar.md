@@ -25,7 +25,7 @@
 * [Сортировка](https://github.com/uniqcle/Bitrix/wiki/Sorting)
 * [Кол-во эл-в на странице](https://github.com/uniqcle/Bitrix/wiki/Page-Element-Count)
 * [Постраничная навигация](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
-* [Карточка товара](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
+* [Card Product](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
 * [Оформление заказа](https://github.com/uniqcle/Bitrix/wiki/checkout)
 
 ## Additional 
