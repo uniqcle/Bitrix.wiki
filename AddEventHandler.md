@@ -5,7 +5,6 @@
 Например, если событие нужно обработать на всех страницах, где оно возникает, то функцию можно вызвать в ```/bitrix/php_interface/init.php```.
 
 ```php
-// регистрация обработчика в /bitrix/php_interface/init.php
 AddEventHandler("main", "OnBeforeUserLogin", "MyOnBeforeUserLoginHandler");
 function MyOnBeforeUserLoginHandler($arFields)
 {
