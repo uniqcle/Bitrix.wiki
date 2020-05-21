@@ -55,6 +55,10 @@ Bitrix\Main\Diag\Helper::getBackTrace($limit = 0, $options = null);
 </details>
 
 ## Courses
+
+<details> 
+<summary> List </summary> 
+
 * [Академия 1С-Битрикс](https://academy.1c-bitrix.ru/training/course/)
 * [WebForMySelf](https://webformyself.com/bitrix/)
 * [КурсДремина](https://www.youtube.com/watch?v=JioES6mkKQU&list=PLKwWIWQrJ6ZoJ2mu2vJxrssHjDqOmp06_)
@@ -67,3 +71,5 @@ Bitrix\Main\Diag\Helper::getBackTrace($limit = 0, $options = null);
 * [KatrinaNeva](https://www.youtube.com/watch?v=RrfOj3XXIrU&list=PLL7XEpvijjxji2NgdC-ZyUhuJJRvpa3Nz)
 * [Dimos](https://www.youtube.com/watch?v=rPUb-thW3eA&list=PLloc5hlT7wzyBwD_YeWFyrG7KDhS5kE4U)
 * [Открытая школа разработчиков 1С-Битрикс](https://www.youtube.com/watch?v=UPgTFZCulLQ&index=1&list=PLJBMJxtVVkSHE7TMEPQ35GFnA5nxHJaUa)
+
+</details>
