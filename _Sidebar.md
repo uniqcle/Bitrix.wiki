@@ -7,13 +7,13 @@
 
 ### API Methods
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
-* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
+* [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
+* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
-* [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
