@@ -1,0 +1,1 @@
+https://nesbit.xyz/blog/bitrix-d7/zakaz-v-bitriks-d7/
