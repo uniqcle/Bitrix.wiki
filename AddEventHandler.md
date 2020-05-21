@@ -103,3 +103,34 @@ class IBlockHandler
 ```
 
 </details> 
+
+
+<details> 
+<summary>  Добавление сообщения в ИБ через форму обратной связи  </summary> 
+
+```php
+AddEventHandler("main", "OnBeforeEventAdd", array("MyHandlers", "OnBeforeEventAddHandler"));
+class MyHandlers
+{
+    function OnBeforeEventAddHandler(&$event, &$lid, &$arFields)
+    {
+        if($event == 'FEEDBACK_FORM'){
+            if(CModule::IncludeModule("iblock")){
+
+                $elem = new CIBlockElement();
+                $arParams = array(
+                    "IBLOCK_ID" => 7,
+                    "NAME" => "Сообщение от ".$arFields['AUTHOR'],
+                    "PREVIEW_TEXT" => $arFields['TEXT'],
+                    "DATE_ACTIVE_FROM" =>ConvertTimeStamp(false,"FULL"),
+
+                );
+                $elem->Add($arParams);
+            }
+        }
+
+    }
+}
+```
+
+</details>
