@@ -106,7 +106,7 @@ class MyHandlers
 </details>
 
 <details> 
-<summary>  Повлиять на изминение ИБ через добавление через Админку  </summary> 
+<summary>  Отмена регистрации если имя и фамилия совпадают  </summary> 
 
 ```php
 AddEventHandler("main", "OnBeforeEventAdd", array("MyHandlers", "OnBeforeEventAddHandler"));
@@ -118,7 +118,6 @@ class MyHandlers
     {
         //...
     }
-    //Отмена регистрации если имя и фамилия совпадают
     function OnBeforeUserAddHandler(&$arFields){
              if($arFields["LAST_NAME"] == $arFields["NAME"])
             {
