@@ -105,6 +105,33 @@ class MyHandlers
 
 </details>
 
+<details> 
+<summary>  Повлиять на изминение ИБ через добавление через Админку  </summary> 
+
+```php
+AddEventHandler("main", "OnBeforeEventAdd", array("MyHandlers", "OnBeforeEventAddHandler"));
+AddEventHandler("main", "OnBeforeUserAdd", Array("MyHandlers", "OnBeforeUserAddHandler"));
+
+class MyHandlers
+{
+    function OnBeforeEventAddHandler(&$event, &$lid, &$arFields)
+    {
+        //...
+    }
+    //Отмена регистрации если имя и фамилия совпадают
+    function OnBeforeUserAddHandler(&$arFields){
+             if($arFields["LAST_NAME"] == $arFields["NAME"])
+            {
+                global $APPLICATION;
+                $APPLICATION->throwException("Имя и Фамилия одинаковы!");
+                return false;
+            }
+    }
+}
+```
+
+</detail>
+
 ## D7
 ```php
 use Bitrix\Main;
