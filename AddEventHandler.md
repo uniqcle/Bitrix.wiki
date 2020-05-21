@@ -105,31 +105,6 @@ class MyHandlers
 
 </details>
 
-<details> 
-<summary>  Отмена регистрации если имя и фамилия совпадают  </summary> 
-
-```php
-AddEventHandler("main", "OnBeforeEventAdd", array("MyHandlers", "OnBeforeEventAddHandler"));
-AddEventHandler("main", "OnBeforeUserAdd", Array("MyHandlers", "OnBeforeUserAddHandler"));
-
-class MyHandlers
-{
-    function OnBeforeEventAddHandler(&$event, &$lid, &$arFields)
-    {
-        //...
-    }
-    function OnBeforeUserAddHandler(&$arFields){
-             if($arFields["LAST_NAME"] == $arFields["NAME"])
-            {
-                global $APPLICATION;
-                $APPLICATION->throwException("Имя и Фамилия одинаковы!");
-                return false;
-            }
-    }
-}
-```
-
-</detail>
 
 ## D7
 
