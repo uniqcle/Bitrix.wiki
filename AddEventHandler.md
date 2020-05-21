@@ -132,6 +132,7 @@ class MyHandlers
 </detail>
 
 ## D7
+
 ```php
 use Bitrix\Main;
 use Bitrix\Main\Entity;
