@@ -1,6 +1,4 @@
-Иногда бывает необходимо повлиять на ход выполнения какой-нибудь API функции. Но если ее изменить, то эти изменения будут утеряны при очередном обновлении. Для таких случаев и разработана система событий. В ходе выполнения некоторых API функций, в определённых точках установлены вызовы определённых функций, так называемых обработчиков события.
-
-```AddEventHandler``` - функция предназначена для регистрации произвольных обработчиков, которые не расположены в модулях. Ее необходимо вызывать до возникновения события на тех страницах, где требуется его обработать. 
+```AddEventHandler``` необходимо вызывать до возникновения события на тех страницах, где требуется его обработать. 
 
 Например, если событие нужно обработать на всех страницах, где оно возникает, то функцию можно вызвать в ```/bitrix/php_interface/init.php```.
 
@@ -42,6 +40,37 @@ $eventManager->addEventHandlerCompatible("main", "OnAfterUserLogin", function(&$
 ```
 
 > RegisterModuleDependences производит регистрацию в БД, а AddEventHandler в файле init.php. То есть использование первой функции приводит к дополнительной нагрузке на БД. Её лучше использовать в ситуациях, когда выполняемые действия должны быть зафиксированы раз и навсегда и именно в БД.
+
+## D7
+```php
+use Bitrix\Main;
+use Bitrix\Main\Entity;
+
+Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderBeforeSaved', "OnOrderUpdateHandler");
+
+function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
+
+    $parameters = $event->getParameters();
+    $order = $parameters['ENTITY'];
+
+    $id_user = $order->getUserId();
+
+    $arGroups = \Bitrix\Main\UserTable::getUserGroupIds( $id_user );
+
+
+    $arGroupAvalaible = array(8); // массив групп, которые в которых нужно проверить доступность пользователя
+    $result_intersect = array_intersect($arGroupAvalaible, $arGroups); // далее проверяем, если пользователь вошёл хотя бы в одну из групп
+    if(!empty($result_intersect)){
+        $typePrice = 'Крупнооптовая';
+    } else $typePrice = 'Оптовая';
+
+    $properties = $order->getPropertyCollection();
+    $priceType = $properties->getItemByOrderPropertyId(20);
+    $priceType->setValue($typePrice);
+
+    file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/StatusChange_order.log", var_export($arGroups, true) . "\n\r", FILE_APPEND);
+}
+```
 
 ## Example
 <details> 
