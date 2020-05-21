@@ -3,7 +3,7 @@
 * [https://github.com/sidigi/bitrix-info/wiki](https://github.com/sidigi/bitrix-info/wiki)
 
 ## Useful Functions
-
+Работа с объектами
 ```php
 //Преобразует объект в массив
 function xml2array($xmlObject, $out = []){
@@ -13,6 +13,7 @@ function xml2array($xmlObject, $out = []){
     return $out;
 }
 ```
+Время
 ```php
 //Время в формате сайта
 ConvertTimeStamp(false,"FULL");
