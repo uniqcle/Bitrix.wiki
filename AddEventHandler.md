@@ -113,26 +113,7 @@ use Bitrix\Main\Entity;
 Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderBeforeSaved', "OnOrderUpdateHandler");
 
 function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
-
-    $parameters = $event->getParameters();
-    $order = $parameters['ENTITY'];
-
-    $id_user = $order->getUserId();
-
-    $arGroups = \Bitrix\Main\UserTable::getUserGroupIds( $id_user );
-
-
-    $arGroupAvalaible = array(8); // массив групп, которые в которых нужно проверить доступность пользователя
-    $result_intersect = array_intersect($arGroupAvalaible, $arGroups); // далее проверяем, если пользователь вошёл хотя бы в одну из групп
-    if(!empty($result_intersect)){
-        $typePrice = 'Крупнооптовая';
-    } else $typePrice = 'Оптовая';
-
-    $properties = $order->getPropertyCollection();
-    $priceType = $properties->getItemByOrderPropertyId(20);
-    $priceType->setValue($typePrice);
-
-    file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/StatusChange_order.log", var_export($arGroups, true) . "\n\r", FILE_APPEND);
+// код...
 }
 ```
 
