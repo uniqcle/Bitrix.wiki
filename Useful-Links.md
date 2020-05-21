@@ -3,7 +3,10 @@
 * [https://github.com/sidigi/bitrix-info/wiki](https://github.com/sidigi/bitrix-info/wiki)
 
 ## Useful Functions
-Работа с объектами
+
+<details> 
+<summary> Работа с объектами  </summary> 
+
 ```php
 //Преобразует объект в массив
 function xml2array($xmlObject, $out = []){
@@ -13,12 +16,22 @@ function xml2array($xmlObject, $out = []){
     return $out;
 }
 ```
-Время
+
+</details>
+
+<details> 
+<summary> Время  </summary> 
+
 ```php
 //Время в формате сайта
 ConvertTimeStamp(false,"FULL");
 ```
-Debug Functions
+
+</details>
+
+<details> 
+<summary> Debug Functions </summary> 
+
 ```php
 // Запись отладочной информации в файл
 Bitrix\Main\Diag\Debug::writeToFile(array('ID' => $id, 'fields'=>$fields ),"","/bitrix/tmp/logname.log");
@@ -38,6 +51,8 @@ Bitrix\Main\Diag\Helper::getCurrentMicrotime();
 // Получение стека вызова функций
 Bitrix\Main\Diag\Helper::getBackTrace($limit = 0, $options = null);
 ```
+
+</details>
 
 ## Courses
 * [Академия 1С-Битрикс](https://academy.1c-bitrix.ru/training/course/)
