@@ -120,7 +120,7 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 ## Example
 
 <details> 
-<summary>  Повлиять на изминение ИБ через добавление через Админку  </summary> 
+<summary>  Редактирование свойства заказа перед добавлением  </summary> 
 
 ```php
 use Bitrix\Main;
