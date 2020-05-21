@@ -143,6 +143,8 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 }
 ```
 
+</details>
+
 ## Example
 
 <details> 
