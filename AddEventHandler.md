@@ -180,3 +180,6 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 ```
 
 </details>
+
+## Reading
+* [События в CMS 1С-Битрикс](https://bxnotes.ru/conspect/lib/bitrix/rasshireniye-tipovykh-vozmozhnostey/sobytiya-v-cms-1s-bitriks/)
