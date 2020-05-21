@@ -3,14 +3,19 @@
 * [https://github.com/sidigi/bitrix-info/wiki](https://github.com/sidigi/bitrix-info/wiki)
 
 ## Useful Functions
-Преобразует объект в массив
+
 ```php
+//Преобразует объект в массив
 function xml2array($xmlObject, $out = []){
     foreach( (array)$xmlObject as $index => $node){
         $out[$index] = (is_object($node)) ? xml2array($node) : $node;
     }
     return $out;
 }
+```
+```php
+//Время в формате сайта
+ConvertTimeStamp(false,"FULL");
 ```
 Debug Functions
 ```php
