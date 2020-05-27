@@ -30,7 +30,9 @@ echo $content;
 ```
 </details>
 
-Буферизация в Битриксе. 1 вариант
+<details> 
+<summary>  Буферизация в Битриксе </summary> 
+
 ```php 
 ob_start(); 
 //Запись в буффер
@@ -44,6 +46,7 @@ echo '111';
 //Вывод переменной буфера
 echo $APPLICATION->ShowViewContent('seven_variable'); 
 ```
+
 Буфферизация в Битрикс. 2 вариант. 
 ```php
 //Помещяем в буффер
@@ -57,5 +60,7 @@ echo '2222';
 $APPLICATION->ShowViewContent('TESTED'); 
 ```
 
-#### Задачи
+</details>
+
+## Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
