@@ -62,5 +62,5 @@ $APPLICATION->ShowViewContent('TESTED');
 
 </details>
 
-## Examples
+### Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
