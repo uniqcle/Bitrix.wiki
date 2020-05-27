@@ -1,3 +1,4 @@
+## Buffering
 <details> 
 <summary>  Буферизация в PHP </summary> 
 
@@ -62,5 +63,7 @@ $APPLICATION->ShowViewContent('TESTED');
 
 </details>
 
-### Examples
+## Отложенные функции. AddBufferContent
+
+## Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
