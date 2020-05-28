@@ -60,6 +60,8 @@ function OnEndBufferContentHandler (&$content) {
 
 ## Deferred Functions
 
+Отложенная функция просто ставит "метку" в  HTML, которая дальше по коду может быть заменена на нужное значение.
+
 Установка и получение
 ```php
 CMain::SetTitle("value");                // Работает в #WORK_AREA# и в footer
