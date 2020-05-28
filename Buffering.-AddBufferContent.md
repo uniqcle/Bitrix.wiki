@@ -103,6 +103,28 @@ $params = 'text';
 $APPLICATION->AddBufferContent(Array('Buffering', "myFunc"), $params);
 ```
 
+Без использования класса
+
+```php
+// В init.php
+function componentHeader($text)
+{
+	global $APPLICATION;
+	$arParams = $APPLICATION->GetPageProperty('PARAMS');
+	if(is_array($arParams))
+	{
+		ob_start();
+			$APPLICATION->IncludeComponent('demo:test', '', $arParams);
+			$contentTime = ob_get_contents();
+		ob_end_clean();
+		return $contentTime;
+	}
+}
+
+// В header
+$APPLICATION->AddBufferContent(«componentHeader»);
+```
+
 ## AddViewContent/ShowViewContent
 
 ShowViewContent
