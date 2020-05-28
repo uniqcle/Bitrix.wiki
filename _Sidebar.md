@@ -17,7 +17,7 @@
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
-* [AddBufferContent](https://github.com/uniqcle/Bitrix/wiki/Buffering.-AddBufferContent)
+* [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 
 ### Developing
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
