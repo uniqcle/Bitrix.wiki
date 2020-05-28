@@ -116,6 +116,12 @@ $APPLICATION->ShowViewContent('mycontent');
 <div class="test">test</div> 
 <?$this->EndViewTarget();//конец буферизации?>
 ```
+Для того, чтобы воспользоваться конструкцией ```$this->SetViewTarget``` из файла ```component_epilog.php```, воспользоваться просто переменной ```$this``` не удастся, т.к. в данном файле это уже объект класса ```CBitrixComponent``` (а не ```CBitrixComponentTemplate```, как в файле ```template.php```). В таком случае нужно использовать конструкцию вида:
+```php
+<?$this->__template->SetViewTarget('mdf_title');?>
+    same text here ...
+<?$this->__template->EndViewTarget();?>
+```
 
 AddViewContent
 
