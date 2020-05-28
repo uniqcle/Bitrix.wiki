@@ -65,7 +65,7 @@ $APPLICATION->ShowViewContent('TESTED');
 
 ## Событие OnEndBufferContent
 
-Код можно размещать как init.php так и в component_epilog.php
+Вызывается при выводе буферизированного контента. Код можно размещать как init.php так и в component_epilog.php
 
 ```php
 AddEventHandler("main", "OnEndBufferContent", array("MyHandlers", "OnEndBufferContentHandler"));
