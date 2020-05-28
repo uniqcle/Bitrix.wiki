@@ -91,5 +91,46 @@ function OnEndBufferContentHandler (&$content) {
 
 ## Отложенные функции. AddBufferContent
 
+Установка и получение
+```php
+CMain::SetTitle("value");                // Работает в #WORK_AREA# и в footer
+CMain::ShowProperty("prop");             //Ничего не возвращает, ставит метку в html
+CMain::SetPageProperty("prop", "value"); // Говорит системе, что поставить вместо метки
+CMain::GetProperty("prop");              // Возвращает значение, установленное Set
+```
+ 
+Пример
+```php
+    $APPLICATION->SetPageProperty("title", "Мой заголовок");
+
+    <meta name = "mymeta" content = "<?php $APPLICATION->ShowProperty("mymeta_prop"); ?>">
+    ...
+    $APPLICATION->SetPageProperty("mymeta_prop", "Мой текст");
+
+    $prop = $APPLICATION->GetProperty("mymeta_prop");
+    echo $prop;
+```
+AddBufferContent
+```php
+//В init.php
+class Buffering{
+
+    public function myFunc($params){
+
+        if($params) {
+            echo 'function myFunc, class myClass. params - '.$params;
+        }
+        else {
+            return; //это первый вызов на странице с false
+        }
+
+    }
+}
+// В шаблоне
+$params = 'text';
+$APPLICATION->AddBufferContent(Array('Buffering', "myFunc"), $params);
+```
+
+
 ## Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
