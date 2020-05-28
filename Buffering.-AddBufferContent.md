@@ -73,11 +73,13 @@ CMain::GetProperty("prop");              // Возвращает значени�
 Пример
 ```php
     $APPLICATION->SetPageProperty("title", "Мой заголовок");
-
+```
+```php
     <meta name = "mymeta" content = "<?php $APPLICATION->ShowProperty("mymeta_prop"); ?>">
     ...
     $APPLICATION->SetPageProperty("mymeta_prop", "Мой текст");
-
+```
+```php
     $prop = $APPLICATION->GetProperty("mymeta_prop");
     echo $prop;
 ```
