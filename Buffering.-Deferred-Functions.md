@@ -31,8 +31,6 @@ echo $content;
 ```
 </details>
 
- 
- 
 
 ## Событие OnEndBufferContent
 
@@ -60,7 +58,7 @@ function OnEndBufferContentHandler (&$content) {
 }
 ```
 
-## Deferred functions
+## Deferred Functions
 
 Установка и получение
 ```php
