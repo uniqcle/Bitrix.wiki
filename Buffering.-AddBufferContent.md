@@ -89,7 +89,7 @@ function OnEndBufferContentHandler (&$content) {
 }
 ```
 
-## Отложенные функции. AddBufferContent
+## Deferred functions
 
 Установка и получение
 ```php
@@ -110,7 +110,8 @@ CMain::GetProperty("prop");              // Возвращает значени�
     $prop = $APPLICATION->GetProperty("mymeta_prop");
     echo $prop;
 ```
-AddBufferContent
+## AddBufferContent
+
 ```php
 //В init.php
 class Buffering{
@@ -131,6 +132,16 @@ $params = 'text';
 $APPLICATION->AddBufferContent(Array('Buffering', "myFunc"), $params);
 ```
 
+## ShowViewContent
+```php
+//Где нужно вывести
+$APPLICATION->ShowViewContent('mycontent');
+
+// В шаблоне
+<?$this->SetViewTarget("mycontent"); //дальше контент который буферизируется ?> 
+<div class="test">test</div> 
+<?$this->EndViewTarget();//конец буферизации?>
+```
 
 ## Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
