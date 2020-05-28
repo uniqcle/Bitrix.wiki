@@ -48,19 +48,6 @@ echo '111';
 echo $APPLICATION->ShowViewContent('seven_variable'); 
 ```
 
-Буфферизация в Битрикс. 2 вариант. 
-```php
-//Помещяем в буффер
-$this->SetViewTarget('TESTED');
-echo '1111'; 
-$this->EndViewTarget();
-
-echo '2222'; 
-
-//Вызов из буффера
-$APPLICATION->ShowViewContent('TESTED'); 
-```
-
 </details>
 
 ## Событие OnEndBufferContent
