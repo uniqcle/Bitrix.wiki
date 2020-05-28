@@ -31,24 +31,8 @@ echo $content;
 ```
 </details>
 
-<details> 
-<summary>  Буферизация в Битриксе </summary> 
-
-```php 
-ob_start(); 
-//Запись в буффер
-echo '777'; 
-
-$content = ob_get_clean();
-//Запись в переменную
-$APPLICATION->AddViewContent('seven_variable', $content);
-
-echo '111'; 
-//Вывод переменной буфера
-echo $APPLICATION->ShowViewContent('seven_variable'); 
-```
-
-</details>
+ 
+ 
 
 ## Событие OnEndBufferContent
 
@@ -119,7 +103,10 @@ $params = 'text';
 $APPLICATION->AddBufferContent(Array('Buffering', "myFunc"), $params);
 ```
 
-## ShowViewContent
+## AddViewContent/ShowViewContent
+
+ShowViewContent
+
 ```php
 //Где нужно вывести
 $APPLICATION->ShowViewContent('mycontent');
@@ -129,6 +116,24 @@ $APPLICATION->ShowViewContent('mycontent');
 <div class="test">test</div> 
 <?$this->EndViewTarget();//конец буферизации?>
 ```
+```php
+
+AddViewContent
+
+```php 
+ob_start(); 
+//Запись в буффер
+echo '777'; 
+
+$content = ob_get_clean();
+//Запись в переменную
+$APPLICATION->AddViewContent('seven_variable', $content);
+
+echo '111'; 
+//Вывод переменной буфера
+echo $APPLICATION->ShowViewContent('seven_variable'); 
+```
+
 
 ## Examples
 * [Как узнать что находимся в карточке товара компонента ](https://toster.ru/q/527797)
