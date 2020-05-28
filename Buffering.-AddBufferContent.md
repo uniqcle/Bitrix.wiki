@@ -83,6 +83,8 @@ CMain::GetProperty("prop");              // Возвращает значени�
     $prop = $APPLICATION->GetProperty("mymeta_prop");
     echo $prop;
 ```
+> Отложенные функции нельзя использовать в файлах шаблона компонента: ```template.php``` и ```result_modifier.php``` (т.к результаты их выполнения кешируются).
+
 ## AddBufferContent
 
 ```php
