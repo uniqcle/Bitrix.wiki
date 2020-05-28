@@ -116,7 +116,6 @@ $APPLICATION->ShowViewContent('mycontent');
 <div class="test">test</div> 
 <?$this->EndViewTarget();//конец буферизации?>
 ```
-```php
 
 AddViewContent
 
