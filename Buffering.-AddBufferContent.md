@@ -62,6 +62,27 @@ $APPLICATION->ShowViewContent('TESTED');
 ```
 
 </details>
+## Событие OnEndBufferContent
+Код можно размещать как init.php так и в component_epilog.php
+```php
+AddEventHandler("main", "OnEndBufferContent", array("MyHandlers", "OnEndBufferContentHandler"));
+
+class MyHandlers
+{
+    ...
+    function OnEndBufferContentHandler(&$content){
+        $content = str_replace("Тренды сезона", "Интернет магазин", $content);
+    }
+}
+```
+D7
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler("main", "OnEndBufferContent", "OnEndBufferContentHandler");
+
+function OnEndBufferContentHandler (&$content) {
+    $content = str_replace("Тренды сезона", "Интернет магазин D7", $content);
+}
+```
 
 ## Отложенные функции. AddBufferContent
 
