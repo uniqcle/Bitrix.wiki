@@ -16,8 +16,8 @@
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
-* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
+* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 
 ### Developing
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
