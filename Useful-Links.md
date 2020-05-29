@@ -50,6 +50,10 @@ Bitrix\Main\Diag\Helper::getCurrentMicrotime();
 
 // Получение стека вызова функций
 Bitrix\Main\Diag\Helper::getBackTrace($limit = 0, $options = null);
+
+// Вывод для админа
+global $USER;
+if ($USER->IsAdmin())  debug($arResult['ITEMS']);
 ```
 
 </details>
