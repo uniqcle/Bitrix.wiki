@@ -42,6 +42,11 @@ $APPLICATION->SetPageProperty("description", $str);
  
 > Если кэшируем в классе компонента, то ```$this->setResultCacheKeys();```, согласно [доступным переменным](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2499&LESSON_PATH=3913.4565.2499#cbitrixcomponent)
 
+- ```CBitrixComponentTemplate::getComponent```(или обращение к ```$this->__component```), позволяет получить объект компонента в ```template.php```, ```result_modifier.php``` и с помощью ```SetResultCacheKeys``` доложить данные в кэш.
+- ```templateData```, специальная переменная для передачи даных из ```template.php``` в ```component_epilog.php``` с поддержкой кэширования. 
+
+> Добирать данные в ```component_epilog.php``` - не верно, он не кешируется, вы будете нагружать сервер на каждом хите. 
+
 **Особенности**
 - $arResult в ```component_epilog``` содержит меньше данных, чем в шаблоне и ```result_modifier.php```. 
 - Для дополнения $arResult, доступного в ```component_epilog``` используется API ф-ия ```SetResultCacheKeys()``` в ```result_modifier.php```.
