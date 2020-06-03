@@ -3,7 +3,7 @@
 - [Update](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#update)
 - [SetPropertyValuesEx](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#setpropertyvaluesex)
 
-### GetList
+## GetList
 ```php
     protected function doAction()
     {
