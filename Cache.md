@@ -3,8 +3,7 @@
 > Когда проектируем свой компонент - сохраняем в кэш только те данные, которые будем использовать в некешируемой части. 
 Сохранять ITEMS с данными всех элементов явно нет смысла. 
 
-<details> 
-<summary>  Работа с component_epilog.php даже с учетом отключ. кэша </summary> 
+##  Работа с component_epilog.php даже с учетом отключ. кэша  
 
 Различие ```arResult``` между ```template``` и ```component_epilog``` в том, что в ```template``` получаем из кэша. 
 В логике компонента есть метод ```$this->setResultCacheKeys```, куда попадают все свойства которые кэшируются. 
@@ -40,9 +39,7 @@ $str = $arResult["NAME"] . ' , '. $arResult["NAME_10"];
 // Создаем закешированное мета-описание
 $APPLICATION->SetPageProperty("description", $str);
 ```
-
-</details>
-
+ 
 > Если кэшируем в классе компонента, то ```$this->setResultCacheKeys();```, согласно [доступным переменным](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2499&LESSON_PATH=3913.4565.2499#cbitrixcomponent)
 
 **Особенности**
