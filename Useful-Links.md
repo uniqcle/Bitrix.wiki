@@ -58,6 +58,10 @@ if ($USER->IsAdmin())  debug($arResult['ITEMS']);
 file_put_contents($_SERVER["DOCUMENT_ROOT"]."/UserFields.log", var_export($arEl, true)."\n\r", FILE_APPEND | LOCK_EX);
 file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusEXTERNAL.log", var_export($UserXml, true)."\n\r", FILE_APPEND | LOCK_EX);
 
+$begin = microtime(true);
+// какой-то код, который по вашему времени может выполняться долго
+echo microtime(true) - $begin;
+
 ```
 
 </details>
