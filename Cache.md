@@ -43,6 +43,8 @@ $APPLICATION->SetPageProperty("description", $str);
 
 </details>
 
+> Если кэшируем в классе компонента, то ```$this->setResultCacheKeys();```, согласно [доступным переменным](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2499&LESSON_PATH=3913.4565.2499#cbitrixcomponent)
+
 **Особенности**
 - $arResult в ```component_epilog``` содержит меньше данных, чем в шаблоне и ```result_modifier.php```. 
 - Для дополнения $arResult, доступного в ```component_epilog``` используется API ф-ия ```SetResultCacheKeys()``` в ```result_modifier.php```.
