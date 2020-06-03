@@ -14,6 +14,7 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 
 $cp = $this->__component; // Объект компонента
+// или так $cp = $this->getComponent();
 
 // Сделаем проверку на наличие привязки к пользователю
 if( $arResult['PROPERTIES']['AUTHOR']['VALUE'] ) {
