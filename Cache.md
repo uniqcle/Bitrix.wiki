@@ -38,7 +38,7 @@ $APPLICATION->SetPageProperty("description", $str);
 
 </details>
 
-Особенности
+**Особенности**
 - $arResult в ```component_epilog``` содержит меньше данных, чем в шаблоне и ```result_modifier.php```. 
 - Для дополнения $arResult, доступного в ```component_epilog``` используется API ф-ия ```SetResultCacheKeys()``` в ```result_modifier.php```.
 ```SetResultCacheKeys()``` ограничивает ключи массива, которые передаются в кэш. 
