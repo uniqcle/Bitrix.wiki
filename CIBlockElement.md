@@ -4,12 +4,14 @@
 * [SetPropertyValuesEx](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#setpropertyvaluesex)
 
 ## GetList
+
+<details> 
+<summary>  Выборка элементов CIBlockElement::GetList  </summary> 
+
 ```php
     protected function doAction()
     {
-
         $this->arResult['ITEMS'] = [];
-
         $rs = CIBlockElement::GetList(
             ['CODE' => 'ASC'],                                               // Порядок
             ['ACTIVE' => 'Y', 'IBLOCK_ID' => $this->arParams['IBLOCK_ID']], // Фильтрация
@@ -36,15 +38,18 @@
 
         // Fetch возвращает массив
         while( $elem = $rs->Fetch() ){
-
             $this->arResult['ITEMS'][$elem['ID']]  = $elem;
-
         }
-
     }
 ```
 
-### Add
+</details>
+
+## Add
+
+<details> 
+<summary>  Добавление элементов Add D7 </summary> 
+
 ```php
 <!-- Подключение ядра без визуальной части -->
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
@@ -57,7 +62,6 @@ $elemObj = new CIBlockElement;
 
 $countProduct = 0;
 $countOffer = 0;
-
 
 foreach($xmlObj->product as $product) {
     //Для удобства работы переводим объект в массив
@@ -101,7 +105,6 @@ foreach($xmlObj->product as $product) {
 
         $offerElem = new CIBlockElement();
 
-
         //Обработка торговых предложений
         foreach ($product['OFFERS']['OFFER'] as $offer) {
 
@@ -121,7 +124,6 @@ foreach($xmlObj->product as $product) {
                 $offer['SIZE_FIELD'],
                 $offer['QTY_LEGS']
             ]);
-
 
             $arFields = [
                 'NAME'            => $nameOffer,
@@ -160,26 +162,25 @@ foreach($xmlObj->product as $product) {
                     "AMOUNT"     => $rest,
                 );
                 CCatalogStoreProduct::Add($arFields);
-
                 $countOffer++;
-
             } else {
-
                 echo $elemOfferID->LAST_ERROR;
-
             }
-
             $countProduct++;
-
         }
-
     }
 }
-
 echo 'Товаров добавлено '.$countProduct. '</br>';
 echo 'Торговых предложений добавлено '.$countOffer. '</br>';
 ```
+
+</details>
+
 ### Update
+
+<details> 
+<summary>  Изменение Update D7  </summary> 
+
 К примеру изменим описание для анонса.
 ```php
 // создаем объект класса для работы
@@ -191,7 +192,9 @@ $obElement->Update($ID, Array("PREVIEW_TEXT"=>$text));
 ```php
 CCatalogProduct::Update($ID, array('QUANTITY_RESERVED' => $reserv));
 ```
+
 Изменение цены. Тут нужно отметить, что при работе с ценами и другими подобными параметрами товаров мы работаем не с товаром, а , в данном случае, с ценовым предложением, которое связано с товаром, но является совершенно отдельной сущностью. Обновим цену с ID 1.
+
 ```php
 // получаем ID ценового предложения
 $ppID = false;
@@ -213,7 +216,9 @@ else {
 	CPrice::Add( $arFields );
 }
 ```
+
 Проделаем то же самое для склада с ID 2. При этом все пояснения по ценовому предложению актуальны и здесь.
+
 ```php
 // получаем ID остатка товара на складе
 $sID = false;
@@ -235,7 +240,13 @@ else {
 }
 ```
 
+</details>
+
 ### SetPropertyValuesEx
+
+<details> 
+<summary>  Обновление свойств  </summary> 
+
 ```php
 <!-- Подключение ядра без визуальной части -->
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
@@ -257,13 +268,9 @@ foreach($xmlObj->PRODUCT as $key => $product) {
         false,
         ['IBLOCK_ID', 'ID', 'NAME', 'PROPERTY_*']
     );
-
-
-
     while($elem = $res->Fetch()){
 
         $arPdf = [];
-
         if($elem['ID']){
 
             foreach ($product['PDF']['OPTION'] as $pdf) {
@@ -288,5 +295,8 @@ foreach($xmlObj->PRODUCT as $key => $product) {
     echo '<hr>';
 }
 ```
-#### Additional: 
+
+</details>
+
+## Additional: 
 [Примеры работы с множественными свойствами](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=5534)
