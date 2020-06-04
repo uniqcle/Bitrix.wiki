@@ -1,7 +1,18 @@
-* Cache Type
+* API Caching
 * Adding Variables in Cache
 
-## Cache Type
+## API Caching
+**Классы API**
+
+`CPHPCache` - основной класс для кеширования PHP и HTML
+
+`CPageCache` - класс для кеширования HTML
+
+`CBitrixComponent` - класс компонента, содержащий оптимизированные методы кеширования (StartResultCache)
+
+`CCacheManager` - класс управления кешем
+
+**Cache Type**
 ```
                      CACHE_TYPE   CACHE_TIME
 Неуправляемое кэш-е      Y            V    // По времени
