@@ -76,6 +76,183 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 }
 ```
 
+<details> 
+<summary>  Простой компонент с кешированием  </summary> 
+
+> Единственное не работает подгрузка стилей. Нужно вставлять в сам шаблон
+```.parameters.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\Main\Loader;
+
+if (!Loader::includeModule('iblock'))
+    return;
+
+$arTypes = CIBlockParameters::GetIBlockTypes(['-' => ' ']);
+
+$arIBlocks = [];
+if (
+    isset($arCurrentValues['IBLOCK_TYPE'])
+    && trim($arCurrentValues['IBLOCK_TYPE'])
+    && trim($arCurrentValues['IBLOCK_TYPE']) != '-'
+) {
+    $rsIBlocks = CIBlock::GetList(
+        ['SORT' => 'ASC'],
+        ['SITE_ID' => $_REQUEST['site'], 'TYPE' => trim($arCurrentValues['IBLOCK_TYPE'])]
+    );
+    while ($arIBlock = $rsIBlocks->Fetch()) {
+        $arIBlocks[$arIBlock['ID']] = '[' . $arIBlock['ID'] . '] ' . $arIBlock['NAME'];
+    }
+}
+
+$arSections = [];
+if (
+    isset($arCurrentValues['IBLOCK_ID'])
+    && intval($arCurrentValues['IBLOCK_ID']) > 0
+) {
+    $rsSections = CIBlockSection::GetList(
+        [],
+        ['IBLOCK_ID' => intval($arCurrentValues['IBLOCK_ID'])]
+    );
+    while ($arSection = $rsSections->Fetch()) {
+        $arSections[$arSection['ID']] = '[' . $arSection['ID'] . '] ' . $arSection['NAME'];
+    }
+}
+
+
+$arComponentParameters = [
+    'GROUPS' => [
+    ],
+    'PARAMETERS' => [
+        'CACHE_TIME' => [
+            'DEFAULT' => '36001'
+        ],
+        'IBLOCK_TYPE' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Тип инфоблока',
+            'TYPE' => 'LIST',
+            'VALUES' => $arTypes,
+            'DEFAULT' => 'offers',
+            'REFRESH' => 'Y'
+        ],
+        'IBLOCK_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Инфоблок',
+            'TYPE' => 'LIST',
+            'VALUES' => $arIBlocks,
+            'DEFAULT' => '',
+            'ADDITIONAL_VALUES' => 'Y',
+            'REFRESH' => 'Y'
+        ],
+        'SECTION_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Раздел инфоблока',
+            'TYPE' => 'LIST',
+            'VALUES' => $arSections,
+            'DEFAULT' => '',
+            'ADDITIONAL_VALUES' => 'Y',
+            'REFRESH' => 'Y'
+        ],
+        'ELEMENT_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'ID Статьи',
+            'TYPE' => 'STRING',
+            'DEFAULT' => ''
+        ],
+        'COUNT' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Кол-во элементов',
+            'TYPE' => 'STRING',
+            'DEFAULT' => '1'
+        ],
+    ]
+];
+```
+```component.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+//Проверяем входящие параметры в компоненте
+$arParams['IBLOCK_ID'] = intval($arParams['IBLOCK_ID']);
+if($arParams['IBLOCK_ID'] == 0)
+    return;
+
+$arParams['ELEMENT_ID'] = intval($arParams['ELEMENT_ID']);
+if($arParams['ELEMENT_ID'] == 0)
+    return;
+//Подключаем модуль инфоблоков
+CModule::IncludeModule('iblock');
+
+//Объект
+$obCache = new CPHPCache();
+//Время кеширования
+$cacheLifetime = $arParams['CACHE_TIME'];
+// Индентификатор кэша, уникальный
+$cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID'];
+// Директория кеша
+$cachePath = "/cache_test/";
+// Проверяем наличие актуального кеша
+if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
+    // Выводим данные из кеша в случае его наличия
+    $arVars = $obCache->GetVars();
+    $arResult = $arVars['arResult'];
+    $templateCachedData = $arVars['templateCachedData'];
+
+    // Передадим параметры шаблона (скрипты, стили) в кеш
+    $this->SetTemplateCachedData( $templateCachedData );
+    // Хранимый html выведем через Output
+    $obCache->Output();
+
+
+} elseif($obCache->StartDataCache()){
+
+    // Код, кот. должен быть закеширован
+    $rsDB = CIBlockElement::GetList(
+        ['ID' => 'ASC'],                                               // Порядок
+        ['ACTIVE' => 'Y', 'IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arParams['ELEMENT_ID'] ], // Фильтрация
+        false,
+        false,                       // Кол-во на странице
+        ['IBLOCK_ID', 'ID', 'NAME', 'PREVIEW_TEXT', 'CODE']            // Выборка
+    );
+
+
+    if($arElem = $rsDB -> GetNext() ){
+        $arResult = $arElem;
+    }
+
+    $this->IncludeComponentTemplate();
+    //Получим закешированные параметры шаблона (скрипты, стили) из шаблона
+    $templateCachedData = $this->GetTemplateCachedData();
+
+    $obCache->EndDataCache(
+        array(
+            "arResult" => $arResult,
+            "templateCachedData" => $templateCachedData
+        )
+    );
+}
+```
+
+```template.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
+
+<div class = "test">
+    <b><?=$arResult['NAME'];?></b>
+    <p><?=$arResult['PREVIEW_TEXT'];?></p>
+</div>
+```
+
+```style.css```
+```css
+.test{
+    color: #0a7ddd;
+}
+```
+
+</details>
+
 [Documentation](https://dev.1c-bitrix.ru/api_help/main/reference/cphpcache/index.php)
 
 
