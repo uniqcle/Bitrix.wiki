@@ -46,7 +46,7 @@ $obCache = new CPHPCache();                    //Объект
 
 $cacheLifetime = $arParams['CACHE_TIME'];     //Время кеширования
 
-$cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID']; // Индентификатор кэша, уникальный
+$cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID']; // Уник. ID кэша
 
 $cachePath = "/cache_test/";                  // Директория кеша
 // Проверяем наличие актуального кеша
