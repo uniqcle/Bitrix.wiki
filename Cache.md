@@ -49,11 +49,13 @@ $cacheLifetime = $arParams['CACHE_TIME'];     //Время кешировани�
 $cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID']; // Уник. ID кэша
 
 $cachePath = "/cache_test/";                  // Директория кеша
-// Проверяем наличие актуального кеша
-if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
-  // Выводим данные из кеша в случае его наличия
-    $arVars = $obCache->GetVars();
+
+if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Проверяем наличие актуального кеша
+  
+    $arVars = $obCache->GetVars();        // Выводим данные из кеша в случае его наличия
     $arResult = $arVars['arResult'];
+
+    $this->SetTemplateCachedData( $arVars['templateData'] ); // Передадим параметры шаблона (скрипты, стили)
     
     $obCache->Output();                      // Хранимый html выведем через Output
 } elseif($obCache->StartDataCache()){
