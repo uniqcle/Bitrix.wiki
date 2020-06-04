@@ -1,7 +1,7 @@
 * [API Caching](https://github.com/uniqcle/Bitrix/wiki/Cache#api-caching)
 * [CPHPCache](https://github.com/uniqcle/Bitrix/wiki/Cache#cphpcache)
 * [CBitrixComponent](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponent)
-* Adding Variables in Cache ```SetResultCacheKeys()```
+* [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
 **Классы API**
