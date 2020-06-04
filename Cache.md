@@ -80,6 +80,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 <summary>  Простой компонент с кешированием  </summary> 
 
 > Единственное не работает подгрузка стилей. Нужно вставлять в сам шаблон
+
 ```.parameters.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
