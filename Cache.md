@@ -1,4 +1,4 @@
-* API Caching
+* [API Caching](https://github.com/uniqcle/Bitrix/wiki/Cache#api-caching)
 * CPHPCache
 * CBitrixComponent
 * Adding Variables in Cache ```SetResultCacheKeys()```
