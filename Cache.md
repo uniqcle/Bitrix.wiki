@@ -57,10 +57,18 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
     
     $obCache->Output();                      // Хранимый html выведем через Output
 } elseif($obCache->StartDataCache()){
-    //Делаем выборку из базы, например
-    //после чего сохраняем результат выборки в кеш
+    //Делаем выборку из базы и сохраняем результат выборки в кеш
+    
+    $this->IncludeComponentTemplate();
+    
+    //Получим закешированные параметры шаблона (скрипты, стили) из шаблона
+    $templateData = $this->GetTemplateCachedData();
+
     $obCache->EndDataCache(
-        array("arResult" => $arResult)
+        array(
+            "arResult" => $arResult,
+            "templateData" => $templateData
+        )
     );
 }
 ```
