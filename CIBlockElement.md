@@ -1,7 +1,7 @@
-- [GetList](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
-- [Add](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#add)
-- [Update](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#update)
-- [SetPropertyValuesEx](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#setpropertyvaluesex)
+*[GetList](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
+*[Add](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#add)
+*[Update](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#update)
+*[SetPropertyValuesEx](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#setpropertyvaluesex)
 
 ## GetList
 ```php
