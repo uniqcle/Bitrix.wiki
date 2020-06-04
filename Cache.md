@@ -1,4 +1,5 @@
 * API Caching
+* CPHPCache
 * Adding Variables in Cache
 
 ## API Caching
@@ -21,6 +22,21 @@
 Кеш-е меню
   
 ```
+## CPHPCache
+
+**Methods**
+
+```InitCache``` - инициализация кеширования
+
+```StartDataCache``` - старт буферизации, вывод кеша
+
+`EndDataCache` - завершение буферизации, сохранение в файл кеша
+
+`GetVars` - возвращает php-переменные, сохраненные в кеше
+
+`Output` - вывод html содержимого файла кеша, если тот существует
+
+
 
 ```CBitrixComponent::SetResultCacheKeys``` - определяет ключи ```arResult```, которые будут сохранены в кеше. 
 
@@ -80,7 +96,7 @@ $APPLICATION->SetPageProperty("description", $str);
 - ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
 
 
-## Auto Cache 
+## CBitrixComponent
 ```php
 //Код, который должен быть закеширован, обернуть в блок
 if ($this->StartResultCache()){
