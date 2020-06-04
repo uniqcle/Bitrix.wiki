@@ -1,7 +1,7 @@
 * API Caching
 * CPHPCache
 * CBitrixComponent
-* Adding Variables in Cache CsetResultCacheKeys()
+* Adding Variables in Cache SetResultCacheKeys()
 
 ## API Caching
 **Классы API**
