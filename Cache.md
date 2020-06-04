@@ -27,15 +27,45 @@
 
 **Methods**
 
-```InitCache``` - инициализация кеширования
+Для избавления от лишней нагрузки, запросы записываем в кэш с помощью класса CPHPCache
 
-```StartDataCache``` - старт буферизации, вывод кеша
+Methods
+```InitCache``` - инициализация кеширования. Возвращает ```false``` если нет актуального файла кеша.
 
-`EndDataCache` - завершение буферизации, сохранение в файл кеша
+```StartDataCache``` - старт буферизации для последующего сохранения в файл, вывод кеша
 
-`GetVars` - возвращает php-переменные, сохраненные в кеше
+```EndDataCache``` - завершение буферизации, сохранение в файл кеша. Принимает массив параметров для сохранения в кеше. 
 
-`Output` - вывод html содержимого файла кеша, если тот существует
+```GetVars``` - возвращает php-переменные, сохраненные в кеше
+
+```Output``` - вывод html содержимого файла кеша, если тот существует
+
+```php
+
+$obCache = new CPHPCache();                    //Объект
+
+$cacheLifetime = $arParams['CACHE_TIME'];     //Время кеширования
+
+$cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID']; // Индентификатор кэша, уникальный
+
+$cachePath = "/cache_test/";                  // Директория кеша
+// Проверяем наличие актуального кеша
+if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
+  // Выводим данные из кеша в случае его наличия
+    $arVars = $obCache->GetVars();
+    $arResult = $arVars['arResult'];
+    
+    $obCache->Output();                      // Хранимый html выведем через Output
+} elseif($obCache->StartDataCache()){
+    //Делаем выборку из базы, например
+    //после чего сохраняем результат выборки в кеш
+    $obCache->EndDataCache(
+        array("arResult" => $arResult)
+    );
+}
+```
+
+[Documentation](https://dev.1c-bitrix.ru/api_help/main/reference/cphpcache/index.php)
 
 
 
