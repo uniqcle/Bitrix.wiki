@@ -54,8 +54,9 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
   
     $arVars = $obCache->GetVars();        // Выводим данные из кеша в случае его наличия
     $arResult = $arVars['arResult'];
+    $templateCachedData = $arVars['templateCachedData'];
 
-    $this->SetTemplateCachedData( $arVars['templateData'] ); // Передадим параметры шаблона (скрипты, стили)
+    $this->SetTemplateCachedData( $templateCachedData ); // Передадим параметры шаблона (скрипты, стили)
     
     $obCache->Output();                      // Хранимый html выведем через Output
 } elseif($obCache->StartDataCache()){
@@ -69,7 +70,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
     $obCache->EndDataCache(
         array(
             "arResult" => $arResult,
-            "templateData" => $templateData
+            "templateCachedData" => $templateCachedData
         )
     );
 }
