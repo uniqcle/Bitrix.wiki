@@ -101,7 +101,7 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
 - ```component_epilog``` подключается после исполнения шаблона, после него могут следовать вызовы API. 
 - ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
 
-##  Adding Variables in Cache CsetResultCacheKeys()
+##  Adding Variables in Cache ```SetResultCacheKeys()```
 
 ```CBitrixComponent::SetResultCacheKeys``` - определяет ключи ```arResult```, которые будут сохранены в кеше. 
 
