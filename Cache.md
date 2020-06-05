@@ -42,13 +42,9 @@ Methods
 ```Output``` - вывод html содержимого файла кеша, если тот существует
 
 ```php
-
 $obCache = new CPHPCache();                    //Объект
-
 $cacheLifetime = $arParams['CACHE_TIME'];     //Время кеширования
-
 $cacheID = $arParams['IBLOCK_ID'] . $arParams['ELEMENT_ID']; // Уник. ID кэша
-
 $cachePath = "/cache_test/";                  // Директория кеша
 
 if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Проверяем наличие актуального кеша
