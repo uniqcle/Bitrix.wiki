@@ -1,5 +1,6 @@
 * [API Caching](https://github.com/uniqcle/Bitrix/wiki/Cache#api-caching)
 * [CPHPCache](https://github.com/uniqcle/Bitrix/wiki/Cache#cphpcache)
+* Tag Cache
 * [CBitrixComponent](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponent)
 * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
@@ -75,6 +76,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
     );
 }
 ```
+При таком подходе, чтобы изминения приняли силу, необходимо либо сбросить кеш, либо пока не истечет время активного кеша. 
 
 <details> 
 <summary>  Простой компонент с кешированием  </summary> 
@@ -256,7 +258,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
 
 [Documentation](https://dev.1c-bitrix.ru/api_help/main/reference/cphpcache/index.php)
 
-
+## Tag Cache
 
 ## CBitrixComponent
 
