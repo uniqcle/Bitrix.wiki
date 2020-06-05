@@ -270,6 +270,27 @@ $CACHE_MANAGER->StartTagCache("/cache_tag/");
 
 $CACHE_MANAGER->EndTagCache();
 ```
+```php
+// Вложенный выдов методов StartTagCache и EndTagCache
+$CACHE_MANAGER->StartTagCache($cache_dir1);
+   $CACHE_MANAGER->StartTagCache($cache_dir2);
+ 	$CACHE_MANAGER->StartTagCache($cache_dir2);
+ 
+        $CACHE_MANAGER->EndTagCache();
+   $CACHE_MANAGER->EndTagCache();
+$CACHE_MANAGER->EndTagCache();
+```
+```php
+// Итоговая структура тегирования кеша
+$global $CACHE_MANAGER; 
+$CACHE_MANAGER->StartTagCache($cache_dir);
+  while($arElement=$rsElements->Fetch()){
+     $CACHE_MANAGER->RegisterTag("iblock_id_".$arElement["ID"]);
+     $arElements[]  = $arElement;
+  }
+  $CACHE_MANAGER->RegisterTag("iblock_id_new");
+$CACHE_MANAGER->EndTagCache();
+```
 
 ## CBitrixComponent
 
