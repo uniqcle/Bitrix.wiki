@@ -270,8 +270,11 @@ $CACHE_MANAGER->StartTagCache("/cache_tag/");
 
 $CACHE_MANAGER->EndTagCache();
 ```
+
+<details> 
+<summary>  Вложенный выдов методов StartTagCache и EndTagCache  </summary> 
+
 ```php
-// Вложенный выдов методов StartTagCache и EndTagCache
 $CACHE_MANAGER->StartTagCache($cache_dir1);
    $CACHE_MANAGER->StartTagCache($cache_dir2);
  	$CACHE_MANAGER->StartTagCache($cache_dir2);
@@ -280,8 +283,13 @@ $CACHE_MANAGER->StartTagCache($cache_dir1);
    $CACHE_MANAGER->EndTagCache();
 $CACHE_MANAGER->EndTagCache();
 ```
+
+</details>
+
+<details> 
+<summary>  Итоговая структура тегирования кеша  </summary> 
+
 ```php
-// Итоговая структура тегирования кеша
 $global $CACHE_MANAGER; 
 $CACHE_MANAGER->StartTagCache($cache_dir);
   while($arElement=$rsElements->Fetch()){
@@ -291,6 +299,8 @@ $CACHE_MANAGER->StartTagCache($cache_dir);
   $CACHE_MANAGER->RegisterTag("iblock_id_new");
 $CACHE_MANAGER->EndTagCache();
 ```
+
+</details>
 
 <details> 
 <summary> Очистка кэша по тегу, привязанного к ID инфоблока, на событии изменения эл-та  </summary> 
