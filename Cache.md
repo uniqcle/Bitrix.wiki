@@ -260,6 +260,17 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
 
 ## ```CCacheManager``` (Tagged Cache)
 
+```CCacheManager``` - класс управления кешем. 
+```php
+global $CACHE_MANAGER;       //Глоб. объект класса для обращения к методам 
+$CACHE_MANAGER->RegisterTag("my_tag"); // Регистрация тега
+
+//Тегирования в рамках StartTagCache и EndTagCache
+$CACHE_MANAGER->StartTagCache("/cache_tag/");
+
+$CACHE_MANAGER->EndTagCache();
+```
+
 ## CBitrixComponent
 
 ```php
