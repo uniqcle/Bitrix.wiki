@@ -1,7 +1,7 @@
 * [API Caching](https://github.com/uniqcle/Bitrix/wiki/Cache#api-caching)
-* [CPHPCache](https://github.com/uniqcle/Bitrix/wiki/Cache#cphpcache)
-* Tag Cache
-* [CBitrixComponent](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponent)
+* [```CPHPCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cphpcache)
+* ```CCacheManager``` (Tagged Cache)
+* [```CBitrixComponent```](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponent)
 * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
@@ -258,7 +258,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
 
 [Documentation](https://dev.1c-bitrix.ru/api_help/main/reference/cphpcache/index.php)
 
-## Tag Cache
+## ```CCacheManager``` (Tagged Cache)
 
 ## CBitrixComponent
 
