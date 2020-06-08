@@ -5,7 +5,9 @@
 * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
-**Классы API**
+
+<details> 
+<summary> Классы API </summary> 
 
 `CPHPCache` - основной класс для кеширования PHP и HTML
 
@@ -15,7 +17,11 @@
 
 `CCacheManager` - класс управления кешем
 
-**Cache Type**
+</details>
+
+<details> 
+<summary> Cache Type </summary> 
+
 ```
                      CACHE_TYPE   CACHE_TIME
 Неуправляемое кэш-е      Y            V    // По времени
@@ -24,6 +30,9 @@
 Кеш-е меню
   
 ```
+
+</details>
+
 ## CPHPCache
 
 Для избавления от лишней нагрузки, запросы записываем в кэш с помощью класса CPHPCache
