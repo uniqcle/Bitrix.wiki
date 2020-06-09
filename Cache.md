@@ -93,7 +93,22 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 
 <details> 
 <summary>  Компонент с кешированием  CPHPCache </summary> 
+```description.php```
+```php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
+$arComponentDescription = array(
+    'NAME' => 'CPHPCache',
+    'DESCRIPTION' => 'CPHPCache',
+    'ICON' => '',
+    'CACHE_PATH' => 'Y',
+    'SORT' => 10,
+    'PATH' => array(
+        'ID' => 'other',
+        'NAME' => 'Решения UNIQCLE'
+    )
+);
+```
 ```.parameters.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
