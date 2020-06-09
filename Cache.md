@@ -751,6 +751,8 @@ class CIBlockHandler{
 
 </details>
 
+## ```CPageCache```
+
 ## CBitrixComponent
 
 ```php
