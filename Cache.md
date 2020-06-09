@@ -897,6 +897,25 @@ if($obCache->StartDataCache($cacheTime, $cacheID, $cacheDir)){
 
 ## CBitrixComponent
 
+Оптимизированный механизм кеширования. Содержит механизм тегирования и встроенный метод сохранения параметров шаблона ```GetTemplateCachedData```.
+**При написании своих компонентов лучше использовать его. **
+
+<details> 
+<summary> Methods </summary> 
+
+```StartResultCache``` вывод содержимого кеша или инициализация кеширования. Параметр ```false``` - передача по-умолч. ```$arParams['CACHE_TIME']```.
+
+Если есть актуальный кеш - возвращает ```false```. Выводит его на экран и заполняет ```arResult``` данными из кеша. 
+
+Если нет актуального кеша - возвращает ```true```. Инициализирует процесс кеширования, который завершается подключением шаблона. 
+
+```AbortResultCache``` отмена кеширования. 
+```ClearResultCache``` очистка кеша.  
+
+</details>
+
+> По-умолч. кэш находится ```bitrix/cache/site_id/namespace/component/```
+
 ```php
 //Код, который должен быть закеширован, обернуть в блок
 if ($this->StartResultCache()){
@@ -925,15 +944,6 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() ))
 }
 ```
 
-В автоматический кеш компонента битрикс включить также и данные. Для этого нужно использовать метод SetResultCacheKeys(). Данный метод принимает на вход массив ключей, которые содержатся в $arResult. Если вы хотите сохранить в кеш компонента какую-то строку, например название товара (чтобы использовать его после выполнения компонента, например в component_epilog.php), который выводит компонент, то вам нужно использовать следующую конструкцию:
-```php
-global $USER; 
-if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
-	//Кешируемый код
-	$this->SetResultCacheKeys(array('NAME'));
-	$this->IncludeComponentTemplate();
-}
-```
 > Важно избегать кеширования ошибочных данных. Если в процессе работы есть шанс получить некорректные данные, то вы должны обрабатывать данную ситуацию и сбрасывать автокеширование. Иначе в кеш запишется некорректный набор данных + шаблон и в течение всего времени жизни кеша пользователь будет видеть неверные данные. 
 ```php
 // Для того чтобы сбросить кеш
@@ -959,10 +969,69 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
 
 ##  Adding Variables in Cache ```SetResultCacheKeys()```
 
-```CBitrixComponent::SetResultCacheKeys``` - определяет ключи ```arResult```, которые будут сохранены в кеше. 
-
+В автоматический кеш компонента битрикс включить также и данные. Для этого нужно использовать метод SetResultCacheKeys(). Данный метод принимает на вход массив ключей, которые содержатся в $arResult. Если вы хотите сохранить в кеш компонента какую-то строку, например название товара (чтобы использовать его после выполнения компонента, например в component_epilog.php), который выводит компонент, то вам нужно использовать следующую конструкцию:
+```php
+global $USER; 
+if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
+	//Кешируемый код
+	$this->SetResultCacheKeys(array('NAME'));
+	$this->IncludeComponentTemplate();
+}
+```
 > Когда проектируем свой компонент - сохраняем в кэш только те данные, которые будем использовать в некешируемой части. 
 Сохранять ITEMS с данными всех элементов явно нет смысла. 
+
+<details> 
+<summary> Adding Keys in component </summary> 
+
+```component.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+//Проверяем входящие параметры в компоненте
+$arParams['IBLOCK_ID'] = intval($arParams['IBLOCK_ID']);
+if($arParams['IBLOCK_ID'] == 0)
+    return;
+
+$arParams['ELEMENT_ID'] = intval($arParams['ELEMENT_ID']);
+if($arParams['ELEMENT_ID'] == 0)
+    return;
+//Подключаем модуль инфоблоков
+CModule::IncludeModule('iblock');
+
+$cacheID = $USER->GetUserGroupString();
+
+if($this->StartResultCache(false, $cacheID)){
+    //Код, кот. должен быть закеширован
+    $rsDB = CIBlockElement::GetList(
+        ['ID' => 'ASC'],                                                
+        ['ACTIVE' => 'Y', 'IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arParams['ELEMENT_ID'] ], // Фильтрация
+        false,
+        false,                       // Кол-во на странице
+        ['IBLOCK_ID', 'ID', 'NAME', 'PREVIEW_TEXT', 'CODE']
+    );
+
+    if($arElem = $rsDB -> GetNext() ){
+        $arResult = $arElem;
+    } else {
+        $this->AbortResultCache();
+    }
+
+    //Добавление определенных полей в кеш.
+    $this->SetResultCacheKeys(array(
+        'ID',
+        'NAME',
+        'PREVIEW_TEXT'
+    ));
+
+    $this->IncludeComponentTemplate();
+}
+```
+
+</details>
+
+<details> 
+<summary> Adding Keys in result_modifier </summary> 
 
 Различие ```arResult``` между ```template``` и ```component_epilog``` в том, что в ```template``` получаем из кэша. 
 В логике компонента есть метод ```$this->setResultCacheKeys```, куда попадают все свойства которые кэшируются. 
@@ -999,7 +1068,9 @@ $str = $arResult["NAME"] . ' , '. $arResult["NAME_10"];
 // Создаем закешированное мета-описание
 $APPLICATION->SetPageProperty("description", $str);
 ```
- 
+
+</details>
+
 > Если кэшируем в классе компонента, то ```$this->setResultCacheKeys();```, согласно [доступным переменным](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2499&LESSON_PATH=3913.4565.2499#cbitrixcomponent)
 
 - ```CBitrixComponentTemplate::getComponent```(или обращение к ```$this->__component```), позволяет получить объект компонента в ```template.php```, ```result_modifier.php``` и с помощью ```SetResultCacheKeys``` доложить данные в кэш.
