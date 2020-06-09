@@ -92,7 +92,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 При таком подходе, чтобы изминения приняли силу, необходимо либо сбросить кеш, либо пока не истечет время активного кеша. 
 
 <details> 
-<summary>  Простой компонент с кешированием  </summary> 
+<summary>  Простой компонент с кешированием  CPHPCache </summary> 
 
 ```.parameters.php```
 ```php
