@@ -94,8 +94,6 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 <details> 
 <summary>  Простой компонент с кешированием  </summary> 
 
-> Единственное не работает подгрузка стилей. Нужно вставлять в сам шаблон
-
 ```.parameters.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -267,7 +265,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
 }
 ```
 
-> Bug!  Стили лучше хранить в общем шаблоне, поскольку при кешировании они не подгружаются из компонента. 
+> Attantion!  Стили лучше хранить в общем шаблоне, поскольку при кешировании они не подгружаются из компонента. 
 
 </details>
 
