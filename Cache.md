@@ -753,6 +753,148 @@ class CIBlockHandler{
 
 ## ```CPageCache```
 
+Кеширование HTML результата выполнения скрипта.
+
+<details> 
+<summary> Компонент с HTML-кешем </summary> 
+
+```.description.php```
+```php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$arComponentDescription = array(
+    'NAME' => 'CPageCache',
+    'DESCRIPTION' => 'CPageCache',
+    'ICON' => '',
+    'CACHE_PATH' => 'Y',
+    'SORT' => 10,
+    'PATH' => array(
+        'ID' => 'other',
+        'NAME' => 'Решения UNIQCLE'
+    )
+);
+```
+```.parameters.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\Main\Loader;
+
+if (!Loader::includeModule('iblock'))
+    return;
+
+$arTypes = CIBlockParameters::GetIBlockTypes(['-' => ' ']);
+
+$arIBlocks = [];
+if (
+    isset($arCurrentValues['IBLOCK_TYPE'])
+    && trim($arCurrentValues['IBLOCK_TYPE'])
+    && trim($arCurrentValues['IBLOCK_TYPE']) != '-'
+) {
+    $rsIBlocks = CIBlock::GetList(
+        ['SORT' => 'ASC'],
+        ['SITE_ID' => $_REQUEST['site'], 'TYPE' => trim($arCurrentValues['IBLOCK_TYPE'])]
+    );
+    while ($arIBlock = $rsIBlocks->Fetch()) {
+        $arIBlocks[$arIBlock['ID']] = '[' . $arIBlock['ID'] . '] ' . $arIBlock['NAME'];
+    }
+}
+
+$arSections = [];
+if (
+    isset($arCurrentValues['IBLOCK_ID'])
+    && intval($arCurrentValues['IBLOCK_ID']) > 0
+) {
+    $rsSections = CIBlockSection::GetList(
+        [],
+        ['IBLOCK_ID' => intval($arCurrentValues['IBLOCK_ID'])]
+    );
+    while ($arSection = $rsSections->Fetch()) {
+        $arSections[$arSection['ID']] = '[' . $arSection['ID'] . '] ' . $arSection['NAME'];
+    }
+}
+
+
+$arComponentParameters = [
+    'GROUPS' => [
+    ],
+    'PARAMETERS' => [
+        'CACHE_TIME' => [
+            'DEFAULT' => '36001'
+        ],
+        'IBLOCK_TYPE' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Тип инфоблока',
+            'TYPE' => 'LIST',
+            'VALUES' => $arTypes,
+            'DEFAULT' => 'offers',
+            'REFRESH' => 'Y'
+        ],
+        'IBLOCK_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Инфоблок',
+            'TYPE' => 'LIST',
+            'VALUES' => $arIBlocks,
+            'DEFAULT' => '',
+            'ADDITIONAL_VALUES' => 'Y',
+            'REFRESH' => 'Y'
+        ],
+        'SECTION_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Раздел инфоблока',
+            'TYPE' => 'LIST',
+            'VALUES' => $arSections,
+            'DEFAULT' => '',
+            'ADDITIONAL_VALUES' => 'Y',
+            'REFRESH' => 'Y'
+        ],
+        'ELEMENT_ID' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'ID Статьи',
+            'TYPE' => 'STRING',
+            'DEFAULT' => ''
+        ],
+        'COUNT' => [
+            'PARENT' => 'BASE',
+            'NAME' => 'Кол-во элементов',
+            'TYPE' => 'STRING',
+            'DEFAULT' => '1'
+        ],
+    ]
+];
+```
+```component.php```
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$obCache = new CPageCache();
+$cacheTime = $arParams['CACHE_TIME'];
+$cacheID = 'weather_parse';
+$cacheDir = '/weather_cache/';
+
+if($obCache->StartDataCache($cacheTime, $cacheID, $cacheDir)){
+
+    $cityID = "23642"; //Москва
+    $urlRoot = "https://export.yandex.ru/bar/reginfo.xml?region={$cityID}.xml";
+
+    $data = simplexml_load_file($urlRoot);
+
+    $city= $data->region->title;
+    $temp = $data->weather->day->tomorrow->temperature;
+    $url = $data->weather->url;
+    ?>
+
+    Город: <a href = "<?=$url;?>"><?=$city;?></a> </br>
+    Температура: <b><?=$temp;?></b>
+
+<?php
+    $obCache->EndDataCache();
+}
+?>
+```
+
+</details>
+
 ## CBitrixComponent
 
 ```php
