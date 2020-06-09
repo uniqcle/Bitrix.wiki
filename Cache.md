@@ -93,7 +93,9 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){  // Прове�
 
 <details> 
 <summary>  Компонент с кешированием  CPHPCache </summary> 
+
 ```description.php```
+
 ```php
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -109,7 +111,9 @@ $arComponentDescription = array(
     )
 );
 ```
+
 ```.parameters.php```
+
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
