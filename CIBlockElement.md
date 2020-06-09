@@ -176,7 +176,7 @@ echo 'Торговых предложений добавлено '.$countOffer. 
 
 </details>
 
-### ```Update```
+## ```Update```
 
 <details> 
 <summary>  Изменение Update D7  </summary> 
@@ -242,7 +242,7 @@ else {
 
 </details>
 
-### ```SetPropertyValuesEx```
+## ```SetPropertyValuesEx```
 
 <details> 
 <summary>  Обновление свойств  </summary> 
