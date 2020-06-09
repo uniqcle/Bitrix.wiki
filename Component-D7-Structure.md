@@ -5,7 +5,8 @@
 * [.parameters.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
 * [.class](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
 
-### index.php
+## ```index.php```
+
 ```php
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("");?>
@@ -23,7 +24,7 @@ $APPLICATION->SetTitle("");?>
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php"); ?>
 ```
-### .description.php
+## ```.description.php```
 ```php
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -40,7 +41,7 @@ $arComponentDescription = array(
     )
 );
 ```
-### .parameters.php
+## ```.parameters.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -184,7 +185,7 @@ $arComponentParameters = [
     ]
 ];
 ```
-### class.php
+## ```class.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
