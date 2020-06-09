@@ -562,7 +562,9 @@ $CACHE_MANAGER->EndTagCache();
 </details>
 
 <details> 
-<summary> Очистка кэша по тегу, привязанного к ID инфоблока, на событии изменения эл-та  </summary> 
+<summary> Компонент с тегированным кешем </summary> 
+
+Очистка кэша по тегу, привязанного к ID инфоблока, на событии изменения эл-та
 
 ```.parameters.php```
 ```php
@@ -681,9 +683,9 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){ // Провер
 
     $arVars = $obCache->GetVars();                         // Выводим данные из кеша в случае его наличия
     $arResult = $arVars['arResult'];
-    $templateCachedData = $arVars['templateCachedData'];
 
-    $this->SetTemplateCachedData( $templateCachedData );   // Передадим параметры шаблона (скрипты, стили) в кеш
+    // $templateCachedData = $arVars['templateCachedData'];
+    // $this->SetTemplateCachedData( $templateCachedData );   // Передадим параметры шаблона (скрипты, стили) в кеш
 
     $obCache->Output();                                   // Хранимый html выведем через Output
 
@@ -697,7 +699,7 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){ // Провер
         ['IBLOCK_ID', 'ID', 'NAME', 'PREVIEW_TEXT', 'CODE']
     );
 
-    global $CACHE_MANAGER;             ///////////////
+    global $CACHE_MANAGER;             // Установка Тегированного Кэша
     $CACHE_MANAGER->StartTagCache($cachePath);
 
     if($arElem = $rsDB -> GetNext() ){
@@ -705,16 +707,18 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){ // Провер
         $arResult = $arElem;
     }
 
+    $CACHE_MANAGER->RegisterTag('cache_test_iblock_id'); // Рег-ия общего кэша
+
     $CACHE_MANAGER->EndTagCache();     ///////////////
 
     $this->IncludeComponentTemplate();
 
-    $templateCachedData = $this->GetTemplateCachedData();     //Получим закешированные параметры шаблона (скрипты, стили) из шаблона
+    //$templateCachedData = $this->GetTemplateCachedData();     //Получим закешированные параметры шаблона (скрипты, стили) из шаблона
 
     $obCache->EndDataCache(
         array(
             "arResult" => $arResult,
-            "templateCachedData" => $templateCachedData
+           // "templateCachedData" => $templateCachedData
         )
     );
 }
