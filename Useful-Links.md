@@ -83,5 +83,6 @@ echo microtime(true) - $begin;
 * [KatrinaNeva](https://www.youtube.com/watch?v=RrfOj3XXIrU&list=PLL7XEpvijjxji2NgdC-ZyUhuJJRvpa3Nz)
 * [Dimos](https://www.youtube.com/watch?v=rPUb-thW3eA&list=PLloc5hlT7wzyBwD_YeWFyrG7KDhS5kE4U)
 * [Открытая школа разработчиков 1С-Битрикс](https://www.youtube.com/watch?v=UPgTFZCulLQ&index=1&list=PLJBMJxtVVkSHE7TMEPQ35GFnA5nxHJaUa)
+* [Кастомизация Админки](https://www.youtube.com/watch?v=75qvKTSk0zU&list=PLqK-fUrCUss1un5pqM3aRxIp4O5y0A5gA)
 
 </details>
