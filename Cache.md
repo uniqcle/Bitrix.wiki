@@ -262,6 +262,8 @@ if($obCache->InitCache( $cacheLifetime, $cacheID, $cachePath )){
 }
 ```
 
+> Bug!  Стили лучше хранить в общем шаблоне, поскольку при кешировании они не подгружаются из компонента. 
+
 </details>
 
 [Documentation](https://dev.1c-bitrix.ru/api_help/main/reference/cphpcache/index.php)
