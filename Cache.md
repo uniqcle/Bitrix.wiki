@@ -895,7 +895,7 @@ if($obCache->StartDataCache($cacheTime, $cacheID, $cacheDir)){
 
 </details>
 
-## CBitrixComponent
+## CBitrixComponent::StartResultCache
 
 Оптимизированный механизм кеширования. Содержит механизм тегирования и встроенный метод сохранения параметров шаблона ```GetTemplateCachedData```.
 **При написании своих компонентов лучше использовать его. **
@@ -933,6 +933,8 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
 }
 ```
 
+**Cache & Template** 
+
 Автоматическое кеширование по умолчанию сохраняет только html вывод, который обрамлен блоком с вызовом метода ```StartResultCache()```. Соответственно, подключение шаблона также должно находиться внутри этого блока. 
 ```php
 // Для того, чтобы включить шаблон в кеш, нужно подключение шаблона загнать  внутрь нашего блока
@@ -943,6 +945,31 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() ))
 	$this->IncludeComponentTemplate();
 }
 ```
+
+<details> 
+<summary> Подключение других компонентов в шаблоне </summary>
+
+```php
+$cache_id = serialize(array($arParams, ($arParams['CACHE_GROUPS']==='N'? false: $USER->GetGroups())));
+$obCache = new CPHPCache;
+  if ($obCache->InitCache($arParams['CACHE_TIME'], $cache_id, '/'))
+     {
+      $vars = $obCache->GetVars();
+      $arResult = $vars['arResult'];
+     }
+  elseif ($obCache->StartDataCache())
+     {
+      // делаем то, что надо
+      $obCache->EndDataCache(array(
+                            'arResult' => $arResult,
+                            ));
+}
+// Подключение шаблона компонента
+ $this->IncludeComponentTemplate();
+```
+
+</details>
+
 Если в компоненте используется стандартное кэширование, но при этом не подключается шаблон (по причине ненадобности), нужно использовать:
 ```php
 if ($this->startResultCache())
@@ -951,6 +978,45 @@ if ($this->startResultCache())
     $this->endResultCache();
 }
 ```
+
+**Tagged Cache in ```StartResultCache```**
+
+<details> 
+<summary> Тегированный кеш </summary>
+
+```component.php```
+```php
+    if ($this->StartResultCache(......)) {
+          if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER']))  {
+              $GLOBALS['CACHE_MANAGER']->RegisterTag('my_custom_tag');
+          }
+    // do something
+    $this->IncludeComponentTemplate();
+    } else {
+      $this->AbortResultCache();
+    }
+```
+```result_modifier.php```
+```php
+<?
+if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
+if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])) {
+   $cp =& $this->__component;
+      if (strlen($cp->__cachePath)) {
+          $GLOBALS['CACHE_MANAGER']->RegisterTag('my_custom_tag');
+        }
+ }
+?>
+```
+```
+//Сбросить кэш по тегу, например в обработчике
+if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER']))
+ $GLOBALS['CACHE_MANAGER']->ClearByTag('my_custom_tag');
+```
+
+</details>
+
+**```AbortResultCache()```**
 
 > Важно избегать кеширования ошибочных данных. Если в процессе работы есть шанс получить некорректные данные, то вы должны обрабатывать данную ситуацию и сбрасывать автокеширование. Иначе в кеш запишется некорректный набор данных + шаблон и в течение всего времени жизни кеша пользователь будет видеть неверные данные. 
 ```php
