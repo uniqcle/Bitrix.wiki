@@ -2,7 +2,7 @@
 * [```CPHPCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cphpcache)
 * [```CCacheManager```](https://github.com/uniqcle/Bitrix/wiki/Cache#ccachemanager-tagged-cache) (Tagged Cache)
 * [```CPageCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cpagecache)
-* [```CBitrixComponent```](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponent)
+* [```StartResultCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponentstartresultcache)
 * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
