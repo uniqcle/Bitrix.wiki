@@ -20,7 +20,7 @@ function xml2array($xmlObject, $out = []){
 </details>
 
 <details> 
-<summary> Время  </summary> 
+<summary> Date/Time  </summary> 
 
 ```php
 //Время в формате сайта
