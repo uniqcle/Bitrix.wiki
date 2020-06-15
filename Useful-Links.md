@@ -35,6 +35,7 @@ while ($arItem = $rs->Fetch()) {
 ```
 
 [Работа с датой и временем D7](https://mrcappuccino.ru/blog/post/d7-work-with-datetime)
+
 [Функции для работы с датами, временем и календарем](https://dev.1c-bitrix.ru/api_help/main/functions/date/index.php)
 
 </details>
