@@ -25,7 +25,17 @@ function xml2array($xmlObject, $out = []){
 ```php
 //Время в формате сайта
 ConvertTimeStamp(false,"FULL");
+
+// Преобразует в опредленный формат
+...
+while ($arItem = $rs->Fetch()) {
+            $arItem['MYTIME'] = FormatDateFromDB($arItem["DATE_ACTIVE_FROM"], 'DD.MM.y');
+            $this->arResult['ITEMS'][] = $arItem;
+}
 ```
+
+[Работа с датой и временем D7](https://mrcappuccino.ru/blog/post/d7-work-with-datetime)
+[Функции для работы с датами, временем и календарем](https://dev.1c-bitrix.ru/api_help/main/functions/date/index.php)
 
 </details>
 
