@@ -984,6 +984,19 @@ if ($this->startResultCache())
 
 ### Tagged Cache in ```StartResultCache``` 
 
+В типовом механизме кеш-ия используется тегирование кеша с помощью методов ```StartTagCache``` и ```EndTagCache```, а также ```Registertag```.
+
+Есть возможность тегировать компонент по своему при использовании типового механизма ```StartResultCache```
+
+Можно тегировать кеш типовых компонентов в ```result_modifier.php``` не меняя логики и не копируя в собственное пространство имен. 
+
+```php
+if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])){
+  $GLOBALS['CACHE_MANAGER']->RegisterTag('my_custom_tag');
+}
+```
+> Тег в типовом механизме кеширования имеет вид ```iblock_id_#IBLOCK_ID#```. Сбрасывается в методах ```Add/Update/Delete``` элементов, разделов и инфоблоков. 
+
 <details> 
 <summary> Тегированный кеш </summary>
 
