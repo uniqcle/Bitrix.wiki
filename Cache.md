@@ -3,6 +3,9 @@
 * [```CCacheManager```](https://github.com/uniqcle/Bitrix/wiki/Cache#ccachemanager-tagged-cache) (Tagged Cache)
 * [```CPageCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cpagecache)
 * [```StartResultCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponentstartresultcache)
+  * [Cache & Template]()
+  * [Tagged Cache in ```StartResultCache```]()
+  * [Reset Cache ```AbortResultCache()```]()
   * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
@@ -933,7 +936,7 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
 }
 ```
 
-**Cache & Template** 
+### Cache & Template 
 
 Автоматическое кеширование по умолчанию сохраняет только html вывод, который обрамлен блоком с вызовом метода ```StartResultCache()```. Соответственно, подключение шаблона также должно находиться внутри этого блока. 
 ```php
@@ -979,7 +982,7 @@ if ($this->startResultCache())
 }
 ```
 
-**Tagged Cache in ```StartResultCache```**
+### Tagged Cache in ```StartResultCache``` 
 
 <details> 
 <summary> Тегированный кеш </summary>
@@ -1016,7 +1019,7 @@ if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER']))
 
 </details>
 
-**```AbortResultCache()```**
+### Reset Cache ```AbortResultCache()```
 
 > Важно избегать кеширования ошибочных данных. Если в процессе работы есть шанс получить некорректные данные, то вы должны обрабатывать данную ситуацию и сбрасывать автокеширование. Иначе в кеш запишется некорректный набор данных + шаблон и в течение всего времени жизни кеша пользователь будет видеть неверные данные. 
 ```php
@@ -1041,7 +1044,7 @@ if ($this->StartResultCache( false, $USER->GetUserGroupString() )){
 - ```component_epilog``` подключается после исполнения шаблона, после него могут следовать вызовы API. 
 - ```component_epilog``` выполняется на каждом хите, не стоит размещать в него "тяжелый код". 
 
-##  Adding Variables in Cache ```SetResultCacheKeys()```
+###  Adding Variables in Cache ```SetResultCacheKeys()```
 
 В автоматический кеш компонента битрикс включить также и данные. Для этого нужно использовать метод SetResultCacheKeys(). Данный метод принимает на вход массив ключей, которые содержатся в $arResult. Если вы хотите сохранить в кеш компонента какую-то строку, например название товара (чтобы использовать его после выполнения компонента, например в component_epilog.php), который выводит компонент, то вам нужно использовать следующую конструкцию:
 ```php
