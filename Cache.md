@@ -898,7 +898,7 @@ if($obCache->StartDataCache($cacheTime, $cacheID, $cacheDir)){
 
 </details>
 
-## CBitrixComponent::StartResultCache
+## CBitrixComponent::```StartResultCache```
 
 Оптимизированный механизм кеширования. Содержит механизм тегирования и встроенный метод сохранения параметров шаблона ```GetTemplateCachedData```.
 **При написании своих компонентов лучше использовать его. **
