@@ -34,9 +34,10 @@ while ($arItem = $rs->Fetch()) {
 }
 ```
 
-[Работа с датой и временем D7](https://mrcappuccino.ru/blog/post/d7-work-with-datetime)
-
-[Функции для работы с датами, временем и календарем](https://dev.1c-bitrix.ru/api_help/main/functions/date/index.php)
+* [Работа с датой и временем D7](https://mrcappuccino.ru/blog/post/d7-work-with-datetime)
+* [Функции для работы с датами, временем и календарем](https://dev.1c-bitrix.ru/api_help/main/functions/date/index.php)
+* [Класс для работы с датами](https://dev.1c-bitrix.ru/api_d7/bitrix/main/type/date/index.php)
+* [Класс для работы с датами и временем](https://dev.1c-bitrix.ru/api_d7/bitrix/main/type/datetime/index.php)
 
 </details>
 
