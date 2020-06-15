@@ -998,6 +998,13 @@ if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])){
 > Тег в типовом механизме кеширования имеет вид ```iblock_id_#IBLOCK_ID#```. Сбрасывается в методах ```Add/Update/Delete``` элементов, разделов и инфоблоков. 
 
 <details> 
+<summary> Изменение св-в элемента через метод SetPropertyValueCode </summary>
+
+**Задача:** товары привязаны к новостям. В списке новостей вывести значения к-л сво-ва всех товаров, привязанных к новости. 
+
+</details>
+
+<details> 
 <summary> Тегированный кеш </summary>
 
 ```component.php```
