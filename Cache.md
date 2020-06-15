@@ -5,7 +5,7 @@
 * [```StartResultCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#cbitrixcomponentstartresultcache)
   * [Cache & Template](https://github.com/uniqcle/Bitrix/wiki/Cache#cache--template)
   * [Tagged Cache in ```StartResultCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#tagged-cache-in-startresultcache)
-  * [Reset Cache ```AbortResultCache()```]()
+  * [Reset Cache ```AbortResultCache()```](https://github.com/uniqcle/Bitrix/wiki/Cache#reset-cache-abortresultcache)
   * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
 
 ## API Caching
