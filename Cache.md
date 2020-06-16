@@ -1000,6 +1000,8 @@ if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])){
 <details> 
 <summary> Изменение св-в элемента через метод SetPropertyValueCode </summary>
 
+При изминении только св-в элемента кеш не очищается. 
+
 **Задача:** товары привязаны к новостям. В списке новостей вывести значения к-л сво-ва всех товаров, привязанных к новости. 
 
 </details>
