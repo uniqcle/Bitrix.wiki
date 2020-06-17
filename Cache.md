@@ -1238,4 +1238,35 @@ $APPLICATION->SetPageProperty("description", $str);
 > Добирать данные в ```component_epilog.php``` - не верно, он не кешируется, вы будете нагружать сервер на каждом хите. 
 
 ## Memcached
+
+Подключение memcached осуществляется в файле ```dbconn.php```.
+
+Для эффективной работы системы настройки по умолчанию нужно изменить. Примеры:
+
+```
+// Мемкеш с объемом памяти 2ГБ 8 потоками и работой через tcp
+PORT="11211"
+USER="memcached"
+MAXCONN="10240"
+CACHESIZE="2048"
+OPTIONS="-t 8"
+
+// настройки в dbconn.php
+define("BX_CACHE_TYPE", "memcache");
+define("BX_CACHE_SID", $_SERVER["DOCUMENT_ROOT"]."#01");
+define("BX_MEMCACHE_HOST", "127.0.0.1");
+define("BX_MEMCACHE_PORT", "11211");
+// Мемкеш с объемом памяти 2ГБ 8 потоками и работой через сокет
+PORT="11211"
+USER="bitrix"
+MAXCONN="10240"
+CACHESIZE="2048"
+OPTIONS="-t 8 -s /tmp/memcached.sock"
+
+// настройки в dbconn.php
+define("BX_CACHE_TYPE", "memcache");
+define("BX_CACHE_SID", $_SERVER["DOCUMENT_ROOT"]."#01");
+define("BX_MEMCACHE_HOST", "unix:///tmp/memcached.sock");
+define("BX_MEMCACHE_PORT", "0");
+```
 [Youtube link](https://www.youtube.com/watch?v=plkhF_VXGYk&feature=emb_title)
