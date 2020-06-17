@@ -7,6 +7,7 @@
   * [Tagged Cache in ```StartResultCache```](https://github.com/uniqcle/Bitrix/wiki/Cache#tagged-cache-in-startresultcache)
   * [Reset Cache ```AbortResultCache()```](https://github.com/uniqcle/Bitrix/wiki/Cache#reset-cache-abortresultcache)
   * [Adding Variables in Cache ```SetResultCacheKeys()```](https://github.com/uniqcle/Bitrix/wiki/Cache#adding-variables-in-cache-setresultcachekeys)
+* [Memcached]()
 
 ## API Caching
 
@@ -1235,3 +1236,6 @@ $APPLICATION->SetPageProperty("description", $str);
 - ```templateData```, специальная переменная для передачи даных из ```template.php``` в ```component_epilog.php``` с поддержкой кэширования. 
 
 > Добирать данные в ```component_epilog.php``` - не верно, он не кешируется, вы будете нагружать сервер на каждом хите. 
+
+## Memcached
+[Youtube link](https://www.youtube.com/watch?v=plkhF_VXGYk&feature=emb_title)
