@@ -1004,6 +1004,65 @@ if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])){
 
 **Задача:** товары привязаны к новостям. В списке новостей вывести значения к-л сво-ва всех товаров, привязанных к новости. 
 
+- Для товаров добавляем св-во NEWS (привязанные новости), MATERIALS.
+- Для эл-в новостей добавляем txt св-во PRODUCT_MATERIALS (в него будут записываться измененные св-ва привязанных товаров).
+- Далее создаются обработчики события на изменения товара ```OnAfterIBlockElementAdd```, ```OnAfterIBlockElementUpdate```, ```OnAfterIBlockElementDelete```.
+- Получаем данные эл-в товаров, в частности привязки к новости NEWS, MATERIALS.  
+- Далее все сво-ва PRODUCT_MATERIALS данной новости. И если значения материала данного товара нет, то добавить материал к значениям данного св-ва. 
+
+```init.php```
+```php
+define('NEWS_IBLOCK_ID', 1);
+define('PRODUCT_IBLOCK_ID', 4);
+define('PRODUCT_NEWS_PROP_ID', 977 ); //ID св-ва привязки к новостям из ИБ товаров
+define('PRODUCT_MATERIAL_PROP_ID', 979 ); // ID сво-ва MATERIAL из ИБ товаров
+
+// Обработчик при обновлении элемента
+AddEventHandler("iblock", "OnAfterIBlockElementAdd", array("CIBlockHandler", "OnAfterIBlockElementUpdateHandler"));
+AddEventHandler("iblock", "OnAfterIBlockElementUpdate", array("CIBlockHandler", "OnAfterIBlockElementUpdateHandler"));
+AddEventHandler("iblock", "OnAfterIBlockElementDelete", array("CIBlockHandler", "OnAfterIBlockElementUpdateHandler"));
+
+
+class CIBlockHandler{
+    function OnAfterIBlockElementUpdateHandler(&$arFields){
+
+        //Если изменяемый эл-т принадлежит ИБ продукции
+        if($arFields['IBLOCK_ID'] == PRODUCT_IBLOCK_ID ){
+            $newsIblockID = NEWS_IBLOCK_ID; //ID инфоблока новостей
+
+            //Получаем значение св-в NEWS и MATERIAL из ИБ товара
+            //current(), если txt поле
+            $arProductNews = current($arFields['PROPERTY_VALUES'][PRODUCT_NEWS_PROP_ID]);
+            $arProductMaterial = current($arFields['PROPERTY_VALUES'][PRODUCT_MATERIAL_PROP_ID]);
+
+            // Запрашиваем все текущие св-ва PRODUCT_MATERIAL из ИБ новостей.
+            $rsNewsProperty = CIBlockElement::GetProperty($newsIblockID, $arProductNews['VALUE'], array("SORT" => "ASC"), array("CODE" => "PRODUCT_MATERIALS"));
+            while( $arProperty = $rsNewsProperty->GetNext() ){
+                $arRsProperty[] = $arProperty['VALUE'];
+            }
+
+            if(!in_array($arProductMaterial['VALUE'], $arRsProperty)){
+                $arRsProperty[] = $arProductMaterial['VALUE'];
+                CIBlockElement::SetPropertyValueCode($arProductNews['VALUE'], "PRODUCT_MATERIALS", $arRsProperty );
+
+                if(defined("BX_COMP_MANAGED_CACHE") && is_object($GLOBALS['CACHE_MANAGER'])){
+                    $GLOBALS['CACHE_MANAGER']->ClearByTag('news_list_tag');
+                }
+            }
+        }
+    }
+}
+```
+
+```result_modifier.php``` в компоненте ```news.list```
+```php
+...
+//Добавляем уник. тег к кешу списка новостей
+if (defined('BX_COMP_MANAGED_CACHE') && is_object($GLOBALS['CACHE_MANAGER'])){
+    $GLOBALS['CACHE_MANAGER']->RegisterTag('news_list_tag');
+}
+```
+
 </details>
 
 <details> 
