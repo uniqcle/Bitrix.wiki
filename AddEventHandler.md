@@ -182,4 +182,5 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 </details>
 
 ## Reading
+* [Event List](https://dev.1c-bitrix.ru/api_help/main/events/index.php)
 * [События в CMS 1С-Битрикс](https://bxnotes.ru/conspect/lib/bitrix/rasshireniye-tipovykh-vozmozhnostey/sobytiya-v-cms-1s-bitriks/)
