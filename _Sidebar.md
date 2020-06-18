@@ -5,7 +5,7 @@
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 
-### API Methods
+### API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
