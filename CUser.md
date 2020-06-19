@@ -1,4 +1,5 @@
 [CUser](https://dev.1c-bitrix.ru/api_help/main/reference/cuser/index.php) - класс для работы с пользователями.
+
 [User Events](https://dev.1c-bitrix.ru/api_help/main/events/index.php)
 
 <details> 
