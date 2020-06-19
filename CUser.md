@@ -78,7 +78,7 @@ Array()
 <details> 
 <summary>  Проверить принадлежность пользователя к группе </summary> 
 
-Одним методом $USER->GetUserGroupArray() получаем группы пользователя, а с помощью \Bitrix\Main\GroupTable::getList() достаем ID группы по её символьному коду
+Одним методом ```$USER->GetUserGroupArray()``` получаем группы пользователя, а с помощью ```\Bitrix\Main\GroupTable::getList()``` достаем ID группы по её символьному коду
 
 ```php
 global $USER;
