@@ -95,3 +95,5 @@ foreach($arResult['ITEMS'] as &$arItem){
 }
 ?>
 ```
+
+D7 https://blog.budagov.ru/dobavlenie-v-korzinu-na-d7/#cut  
