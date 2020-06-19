@@ -17,21 +17,21 @@ $USER->GetParam("EMAIL")
 </details>
 
 ```php
+// ВАЖНО! Данные текущего пользователя
+global $USER;
+
 // Получим массив групп пользователя ID=12
 $arGroups = CUser::GetUserGroup(12);
 pre($arGroups);
 
 // Получим массив групп текущего пользователя
-global $USER;
 $arGroups = $USER->GetUserGroupArray();
 pre($arGroups);
 
 // Авторизован ли пользователь
-global $USER;
 if ($USER->IsAuthorized()) echo "Вы авторизованы!";
 
 // Принудительно авторизуемся под админом:
-global $USER;
 $USER->Authorize(1);
 
 // Если пользователь админ
@@ -40,11 +40,7 @@ if ($USER->IsAdmin()){
 }
 
 // Принудительно разлогинемся
-global $USER;
 $USER->Logout();
-
-// Данные текущего пользователя
-global $USER;
 
 $USER->ChangePassword("admin", "WRD45GT", "123456", "123456"); //логин, контрольная строка, новый пароль, подтверждение
 
