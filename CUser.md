@@ -19,24 +19,6 @@ pre($arGroups);
 $arGroups = $USER->GetUserGroupArray();
 pre($arGroups);
 
-// Авторизован ли пользователь
-if ($USER->IsAuthorized()) echo "Вы авторизованы!";
-
-// Принудительно авторизуемся под админом:
-$USER->Authorize(1);
-
-// Если пользователь админ
-if ($USER->IsAdmin()){
-// действие
-}
-
-// Принудительно разлогинемся
-$USER->Logout();
-
-$USER->ChangePassword("admin", "WRD45GT", "123456", "123456"); //логин, контрольная строка, новый пароль, подтверждение
-
-if ($USER->IsAuthorized()) echo "Вы авторизованы!";
-
 // Все дополнительные поля
 // нет специального метода для получения таких полей как личная информация и рабочая информация, поэтому все через GetList:
 
@@ -65,6 +47,22 @@ $strError .= $user->LAST_ERROR;
  
 // Фото пользователя
 CFile::GetPath($arUser['PERSONAL_PHOTO'])
+
+// Авторизован ли пользователь
+if ($USER->IsAuthorized()) echo "Вы авторизованы!";
+
+// Принудительно авторизуемся под админом:
+$USER->Authorize(1);
+
+// Если пользователь админ
+if ($USER->IsAdmin()){
+// действие
+}
+
+// Принудительно разлогинемся
+$USER->Logout();
+
+$USER->ChangePassword("admin", "WRD45GT", "123456", "123456"); //логин, контрольная строка, новый пароль, подтверждение
 
 // Восстановление пароля
 <?$APPLICATION->IncludeComponent( "bitrix:system.auth.forgotpasswd",
