@@ -20,7 +20,7 @@
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 
 ### Developing
-* [Own Complex Component](https://github.com/uniqcle/Bitrix/wiki/Own-Complex-Component)
+* [Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component)
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
