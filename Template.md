@@ -62,3 +62,6 @@
 ```php
 $this->getTemplate()->addExternalCss("/local/addcss.css");
 ```
+
+### Additional
+* [Подключение своих скриптов на любых страницах](https://drozdoff.pro/blog/bitrix24/podklyuchenie-svoih-skriptov-na-stranicah-portala)
