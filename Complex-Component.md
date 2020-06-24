@@ -1,4 +1,5 @@
 ## Structure Complex Component
+```local-components-uniqcle```
 ```
 complex.component
   lang
