@@ -14,3 +14,4 @@ complex.component
   .parameters.php
   component.php
 ```
+## ```.parameters.php```
