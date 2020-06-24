@@ -1,3 +1,4 @@
+## Structure Complex Component
 ```
 complex.component
   lang
