@@ -15,3 +15,4 @@ complex.component
   component.php
 ```
 ## ```.parameters.php```
+для настройка простых компонентов и ЧПУ.
