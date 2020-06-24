@@ -139,3 +139,200 @@ $arComponentParameters = array(
 ```
 
 </details>
+
+<details> 
+<summary> .parameters.php </summary>
+
+```php
+<?php if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();
+
+if(!CModule::IncludeModule("iblock"))
+    return;
+
+$arIBlockType = CIBlockParameters::GetIBlockTypes();
+
+$arIBlock=array();
+$rsIBlock = CIBlock::GetList(Array("sort" => "asc"), Array("TYPE" => $arCurrentValues["IBLOCK_TYPE"], "ACTIVE"=>"Y"));
+while($arr=$rsIBlock->Fetch())
+{
+    $arIBlock[$arr["ID"]] = "[".$arr["ID"]."] ".$arr["NAME"];
+}
+
+$arUGroupsEx = Array();
+$dbUGroups = CGroup::GetList($by = "c_sort", $order = "asc");
+while($arUGroups = $dbUGroups -> Fetch())
+{
+    $arUGroupsEx[$arUGroups["ID"]] = $arUGroups["NAME"];
+}
+
+
+//формирование массива параметров
+$arComponentParameters = array(
+    "GROUPS" => array(
+        "LIST"    =>  array(
+            "NAME"  =>  "Мои личные списки",
+            "SORT"  =>  "300",
+        ),
+    ),
+    "PARAMETERS" => array(
+        "IBLOCK_TYPE" => array(
+            "PARENT" => "BASE",
+            "NAME" => 'IBLOCK TYPE',
+            "TYPE" => "LIST",
+            "VALUES" => $arIBlockType,
+            "REFRESH" => "Y",
+        ),
+        "IBLOCK_ID" => array(
+            "PARENT" => "BASE",
+            "NAME" => 'IBLOCK ID',
+            "TYPE" => "LIST",
+            "VALUES" => $arIBlock,
+            "REFRESH" => "Y",
+            "ADDITIONAL_VALUES" => "Y",
+        ),
+        "VARIABLE_ALIASES" => Array(
+            "ELEMENT_ID" => Array("NAME" => 'Название элемента'),
+        ),
+        "SEF_MODE" => Array(
+            "afisha" => array(
+                "NAME" => 'Название афиши',
+                "DEFAULT" => "",
+                "VARIABLES" => array(),
+            ),
+            "film" => array(
+                "NAME" => 'Название фильма',
+                "DEFAULT" => "#ELEMENT_ID#/",
+                "VARIABLES" => array("ELEMENT_ID"),
+            ),
+            "add_film" => array(
+                "NAME" => 'Добавление фильма',
+                "DEFAULT" => "add_film/",
+                "VARIABLES" => array(),
+            ),
+        ),
+        "AJAX_MODE" => array(),
+
+        "STRING"    =>  array(
+            "PARENT"    =>  "BASE",
+            "NAME"      =>  "Строка",
+            "TYPE"      =>  "STRING",
+            "DEFAULT"   =>  "Значение по умолчанию"
+        ),
+        "CHECKBOX"  =>  array(
+            "PARENT"    =>  "BASE",
+            "NAME"      =>  "Одиночный чекбокс",
+            "TYPE"      =>  "CHECKBOX",
+        ),
+        "LIST_SINGLE"   =>  array(
+            "PARENT"    =>  "LIST",
+            "NAME"      =>  "Список",
+            "TYPE"      =>  "LIST",
+            "VALUES"    =>  array(
+                "1" =>  "Первый",
+                "2" =>  "Второй",
+                "3" =>  "Третий",
+            ),
+            "MULTIPLE"  =>  "N",
+        ),
+        "USE_REVIEW" => Array(
+            "PARENT" => "REVIEW_SETTINGS",
+            "NAME" => 'Название обзоров',
+            "TYPE" => "CHECKBOX",
+            "DEFAULT" => "N",
+            "REFRESH" => "Y",
+        ),
+        "LIST_MULTIPLE" =>  array(
+            "PARENT"    =>  "LIST",
+            "NAME"      =>  "Множественный список",
+            "TYPE"      =>  "LIST",
+            "VALUES"    =>  array(
+                "1"     =>  "Первый",
+                "2"     =>  "Второй",
+                "3"     =>  "Третий",
+            ),
+            "MULTIPLE"  =>  "Y",
+        ),
+        "LIST_MULTIPLE_ADD" =>  array(
+            "PARENT"    =>  "LIST",
+            "NAME"      =>  "Множественный список",
+            "TYPE"      =>  "LIST",
+            "VALUES"    =>  array(
+                "1"     =>  "Первый",
+                "2"     =>  "Второй",
+                "3"     =>  "Третий",
+            ),
+            "MULTIPLE"  =>  "Y",
+            "ADDITIONAL_VALUES"    =>  "Y"
+        ),
+        "DATE_FORMAT" => CIBlockParameters::GetDateFormat("NTC", "LIST"),
+        "SET_TITLE" => Array(),
+
+
+        "ADD_GROUP_PERMISSIONS" => Array(
+            "PARENT" => "ADDITIONAL_SETTINGS",
+            "NAME" => GetMessage("T_IBLOCK_DESC_GROUP_PERMISSIONS"),
+            "TYPE" => "LIST",
+            "VALUES" => $arUGroupsEx,
+            "DEFAULT" => Array(1),
+            "MULTIPLE" => "Y",
+        ),
+        "CACHE_TIME"  =>  Array("DEFAULT"=>36000000),
+    ),
+);
+
+if(!IsModuleInstalled("forum"))
+{
+    unset($arComponentParameters["GROUPS"]["REVIEW_SETTINGS"]);
+    unset($arComponentParameters["PARAMETERS"]["USE_REVIEW"]);
+}
+elseif($arCurrentValues["USE_REVIEW"]=="Y")
+{
+    $arForumList = array();
+    if(CModule::IncludeModule("forum"))
+    {
+        $rsForum = CForumNew::GetList();
+        while($arForum=$rsForum->Fetch())
+            $arForumList[$arForum["ID"]]=$arForum["NAME"];
+    }
+    $arComponentParameters["PARAMETERS"]["MESSAGES_PER_PAGE"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => GetMessage("F_MESSAGES_PER_PAGE"),
+        "TYPE" => "STRING",
+        "DEFAULT" => intVal(COption::GetOptionString("forum", "MESSAGES_PER_PAGE", "10"))
+    );
+    $arComponentParameters["PARAMETERS"]["USE_CAPTCHA"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => GetMessage("F_USE_CAPTCHA"),
+        "TYPE" => "CHECKBOX",
+        "DEFAULT" => "Y"
+    );
+    $arComponentParameters["PARAMETERS"]["REVIEW_AJAX_POST"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => GetMessage("F_REVIEW_AJAX_POST"),
+        "TYPE" => "CHECKBOX",
+        "DEFAULT" => "Y"
+    );
+    $arComponentParameters["PARAMETERS"]["PATH_TO_SMILE"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => GetMessage("F_PATH_TO_SMILE"),
+        "TYPE" => "STRING",
+        "DEFAULT" => "/bitrix/images/forum/smile/",
+    );
+    $arComponentParameters["PARAMETERS"]["FORUM_ID"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => GetMessage("F_FORUM_ID"),
+        "TYPE" => "LIST",
+        "VALUES" => $arForumList,
+        "DEFAULT" => "",
+    );
+    $arComponentParameters["PARAMETERS"]["URL_TEMPLATES_READ"] = Array(
+        "PARENT" => "REVIEW_SETTINGS",
+        "NAME" => 'Прочитать шаблон',
+        "TYPE" => "STRING",
+        "DEFAULT" => "",
+    );
+}
+```
+
+
+</details>
