@@ -1,3 +1,8 @@
+<details> 
+<summary> Классы API </summary> 
+
+</details>
+
 ## Structure Complex Component
 ```local-components-uniqcle```
 ```
