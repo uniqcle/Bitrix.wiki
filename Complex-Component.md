@@ -1,5 +1,5 @@
 <details> 
-<summary> Классы API </summary> 
+<summary> GROUPS </summary> 
 
 </details>
 
@@ -35,6 +35,9 @@ $arComponentParameters = array(
     ...
 ```
 
+<details> 
+<summary> GROUPS </summary> 
+
 По умолчанию, в любом компоненте присутствуют следующие группы:
 * ```ADDITIONAL_SETTINGS``` - появляется при указании SET_TITLE;
 * ```CACHE_SETTINGS``` - настройки кэша, появляется при указании CACHE_TIME;
@@ -44,3 +47,6 @@ $arComponentParameters = array(
 * ```DATA_SOURCE``` - источник данных, ID и TYPE инфоблока;
 * ```BASE``` - основные параметры;
 * ```AJAX_SETTINGS``` - настройки AJAX.
+
+</details>
+
