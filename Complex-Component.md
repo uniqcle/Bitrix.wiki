@@ -1,6 +1,7 @@
 * [Structure Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#structure-complex-component)
 * [```.parameters.php```](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#parametersphp)
 * [lang](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#lang)
+* [```component.php```]()
 
 <details> 
 <summary> GROUPS </summary> 
@@ -466,3 +467,5 @@ $arTemplateParameters = array(
 ```php
 <?$MESS["CATALOG"] = "Торговый каталог";?>
 ```
+
+## ```component.php```
