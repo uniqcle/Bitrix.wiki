@@ -1,4 +1,4 @@
-* [Structure Complex Component]()
+* [Structure Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#structure-complex-component)
 * [```.parameters.php```]()
 * [lang](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#lang)
 
