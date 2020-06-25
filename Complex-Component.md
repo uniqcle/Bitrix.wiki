@@ -1,6 +1,6 @@
 * [Structure Complex Component]()
 * [```.parameters.php```]()
-* [lang]()
+* [lang](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#lang)
 
 <details> 
 <summary> GROUPS </summary> 
