@@ -1,3 +1,7 @@
+* [Structure Complex Component]()
+* [```.parameters.php```]()
+* [lang]()
+
 <details> 
 <summary> GROUPS </summary> 
 
@@ -448,4 +452,17 @@ $arTemplateParameters = array(
     ),
 
 );
+```
+## lang
+В файле template.php без локализации:
+```php
+<?echo "Торговый каталог";?>
+```
+В файле template.php с локализацией:
+```php
+<?echo GetMessage(“CATALOG”)?>
+```
+В этом случае в файле ```/lang/ru/template.php``` пишем:
+```php
+<?$MESS["CATALOG"] = "Торговый каталог";?>
 ```
