@@ -18,8 +18,11 @@ complex.component
       .parameters.php
   templates
     .default     
-      result-modifier.php
-      template.php
+       bitrx/
+       .parameters.php
+       news.php
+       section.php
+       detail.php
   .description.php
   .parameters.php
   component.php
