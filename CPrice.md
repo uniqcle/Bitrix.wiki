@@ -1,0 +1,1 @@
+https://forwww.com/bitrix-set-price-init-php/#comment-8191
