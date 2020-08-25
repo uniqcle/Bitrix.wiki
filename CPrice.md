@@ -9,7 +9,7 @@ $price = \Bitrix\Catalog\PriceTable::query()
     ->setSelect(['*'])
     ->setFilter([
         '=PRODUCT_ID' => 123456,
-        '=CATALOG_GROUP_ID' => 7,
+        '=CATALOG_GROUP_ID' => $rsGr,
     ])
     ->exec()
     ->fetch();
