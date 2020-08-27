@@ -7,6 +7,7 @@
 
 ### API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
+* [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
 * [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
