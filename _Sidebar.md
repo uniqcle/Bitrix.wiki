@@ -34,4 +34,4 @@
 * [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
-* [Useful](https://github.com/uniqcle/Bitrix/wiki/Useful-Links)
+* [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
