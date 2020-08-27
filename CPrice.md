@@ -34,7 +34,7 @@ if( CSite::InGroup (array( OPT_GROUP_USERS ) ) ){
 	$rsGr = OPT_PRICE_TYPE_BEFORE_SALE;
 }
 ```
-
+</details> 
 
 ### ```CPrice::Add()```
 ```php
