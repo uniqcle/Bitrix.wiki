@@ -242,7 +242,7 @@ else {
 
 </details>
 
-## ```SetPropertyValuesEx```
+### ```SetPropertyValuesEx```
 
 <details> 
 <summary>  Обновление свойств  </summary> 
