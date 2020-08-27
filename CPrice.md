@@ -1,9 +1,14 @@
 https://forwww.com/bitrix-set-price-init-php/#comment-8191
 https://forwww.com/bitrix-optimal-price/
 
-## Получение цены для отдельной группы пользователей
-для группы пользователей "Оптовики" заведен отдельный тип цен, поэтому вы можете получить цену например так:
+## 
+
+<details> 
+<summary>  Получение цены для отдельной группы пользователей  </summary> 
+
 ```php
+// Для группы пользователей "Оптовики" заведен отдельный тип цен, 
+// поэтому вы можете получить цену например так:
 \Bitrix\Main\Loader::includeModule('catalog');
 
 $price = \Bitrix\Catalog\PriceTable::query()
@@ -29,3 +34,5 @@ if( CSite::InGroup (array( OPT_GROUP_USERS ) ) ){
 	$rsGr = OPT_PRICE_TYPE_BEFORE_SALE;
 }
 ```
+
+
