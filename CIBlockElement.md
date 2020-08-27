@@ -3,7 +3,7 @@
 * [Update](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#update)
 * [SetPropertyValuesEx](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#setpropertyvaluesex)
 
-## ```GetList```
+### ```GetList```
 
 <details> 
 <summary>  Выборка элементов CIBlockElement::GetList  </summary> 
@@ -45,7 +45,7 @@
 
 </details>
 
-## ```Add```
+### ```Add```
 
 <details> 
 <summary>  Добавление элементов Add D7 </summary> 
@@ -176,7 +176,7 @@ echo 'Торговых предложений добавлено '.$countOffer. 
 
 </details>
 
-## ```Update```
+### ```Update```
 
 <details> 
 <summary>  Изменение Update D7  </summary> 
@@ -298,5 +298,5 @@ foreach($xmlObj->PRODUCT as $key => $product) {
 
 </details>
 
-## Additional: 
+### Additional: 
 [Примеры работы с множественными свойствами](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=5534)
