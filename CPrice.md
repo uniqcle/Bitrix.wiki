@@ -1,7 +1,7 @@
 https://forwww.com/bitrix-set-price-init-php/#comment-8191
 https://forwww.com/bitrix-optimal-price/
 
-## 
+### D7 ```\Bitrix\Catalog\PriceTable::query()```
 
 <details> 
 <summary>  Получение цены для отдельной группы пользователей  </summary> 
