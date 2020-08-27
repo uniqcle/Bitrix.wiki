@@ -9,6 +9,7 @@
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
 * [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
+* [CCatalogStoreProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogStoreProduct)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
 * [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
