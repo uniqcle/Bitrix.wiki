@@ -38,14 +38,14 @@ if( CSite::InGroup (array( OPT_GROUP_USERS ) ) ){
 
 ### ```CPrice::Add()```
 ```php
-                // добавляем цены нашему товару
-                // собираем массив
-                $arFields = Array(
-                    "CURRENCY"         => "RUB",       // валюта
-                    "PRICE"            => $price,      // значение цены
-                    "CATALOG_GROUP_ID" => 1,           // ID типа цены
-                    "PRODUCT_ID"       => $elemOfferID,  // ID товара (элемента инфоблока)
-                );
-                // добавляем цену
-                CPrice::Add( $arFields );
+// добавляем цены нашему товару
+// собираем массив
+$arFields = Array(
+  "CURRENCY"         => "RUB",       // валюта
+  "PRICE"            => $price,      // значение цены
+  "CATALOG_GROUP_ID" => 1,           // ID типа цены
+  "PRODUCT_ID"       => $elemOfferID,  // ID товара (элемента инфоблока)
+);
+// добавляем цену
+CPrice::Add( $arFields );
 ```
