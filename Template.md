@@ -11,6 +11,9 @@
 ### Including Assets
 1. Переносим все файлы html ```img, css, js``` в шаблон
 2. Подключаем header
+
+```CUtil::GetAdditionalFileURL для того чтобы правильно работало облачное кеширование ```
+
 ```php
 <?php use \Bitrix\Main\Page\Asset; ?>
 <!DOCTYPE html>
