@@ -1,5 +1,5 @@
 <details> 
-<summary> Работа с объектами  </summary> 
+<summary> Renewal Demo </summary> 
 
 ### 1. Способ.
 
