@@ -52,6 +52,8 @@
 
 ## Useful Functions
 
+* [CMain Functions](https://dev.1c-bitrix.ru/api_help/main/functions/index.php)
+
 <details> 
 <summary> Работа с объектами  </summary> 
 
