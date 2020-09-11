@@ -472,3 +472,12 @@ $arTemplateParameters = array(
 ```
 
 ## ```component.php```
+
+```
+http://academy.1c-bitrix.ru/education/index.php?COURSE_ID=66&LESSON_ID=5890&LESSON_PATH=5863.5890
+https://bxnotes.ru/conspect/lib/bitrix/rasshireniye-tipovykh-vozmozhnostey/komponenty/
+https://dev.1c-bitrix.ru/api_help/main/reference/ccomponentengine/makecomponenturltemplates.php
+https://tokmakov.msk.ru/blog/item/193
+https://tokmakov.msk.ru/blog/item/195
+https://qna.habr.com/q/544093
+```
