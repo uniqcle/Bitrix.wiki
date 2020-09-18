@@ -18,7 +18,6 @@
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
-* [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
