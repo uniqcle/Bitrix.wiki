@@ -21,6 +21,7 @@
 * [Uri](https://github.com/uniqcle/Bitrix/wiki/Uri) 
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
+* [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 
 ### Developing
 * [Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component)
@@ -32,7 +33,6 @@
 * [Page Navigation](https://github.com/uniqcle/Bitrix/wiki/Page-Navigation)
 * [Card Product](https://github.com/uniqcle/Bitrix/wiki/Card-Product)
 * [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
-* [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
 * [Access/Security](https://github.com/uniqcle/Bitrix/wiki/Access-Security)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
