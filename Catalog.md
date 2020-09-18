@@ -239,6 +239,14 @@ $arFilter = [
 > "INCLUDE_SUBSECTIONS" => "Y",
 
 > "SECTION_CODE" => $_REQUEST["SECTION_CODE"],
+
+```Не забыть отредактировать пути!
+#SITE_DIR#/skillbox/catalog_new/
+#SITE_DIR#/skillbox/catalog_new/#SECTION_CODE#/
+#SITE_DIR#/skillbox/catalog_new/#SECTION_CODE#/item/#ELEMENT_CODE#/
+```
+
+
 ### Верстка и шаблон
 
 * Копируем шаблон компонента ```Умный фильтр``` в текущий шаблон сайта и подключаем его. 
