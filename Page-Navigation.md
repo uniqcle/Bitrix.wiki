@@ -16,7 +16,7 @@
 
 **Копируем в свой шаблон**
 - Создаем папку ```system.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
-- Копируем шаблон ```.default``` в ```local/templates/skillbox/components/bitrix/templates``` и заменяем его на ```skillbox```
+- Копируем шаблон ```.default``` в ```local/templates/skillbox/components/bitrix/system.pagenavigation``` и заменяем его на ```skillbox```
 - Удаляем ```/bitrix/components/bitrix/system.pagenavigation``` на локалке
 
 **Подключаем его к ```catalog.section```**
