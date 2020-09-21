@@ -1,4 +1,4 @@
-* [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting#sorting)
+* [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#sorting)
 * [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#page-element-count)
 
 ### Sorting
