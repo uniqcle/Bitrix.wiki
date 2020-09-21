@@ -46,6 +46,10 @@
 ```
 
 ```local/templates/skillbox/components/bitrix/system.pagenavigation/skillbox/template.php```
+
+<details> 
+<summary> Шаблон template  </summary> 
+
 ```php
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 /** @var array $arParams */
@@ -158,6 +162,9 @@ $strNavQueryStringFull = ($arResult["NavQueryString"] != "" ? "?".$arResult["Nav
 </noindex>
 <?endif?>
 ```
+
+</details>
+
 В шаблоне ```catalog.section``` выводим пагинацию 
 ```php
     <?php
