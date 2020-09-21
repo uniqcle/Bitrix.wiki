@@ -1,4 +1,4 @@
-* [Sorting](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
+* [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting#sorting)
 * [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#add)
 
 ### Sorting
