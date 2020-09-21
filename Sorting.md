@@ -1,4 +1,7 @@
-## Sorting
+* [Sorting](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#getlist)
+* [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement#add)
+
+### Sorting
 
 **Логика:** При смене события на "select" идет редирект на страницу с учетом сортировки. 
 
@@ -130,7 +133,8 @@ $(function(){
     });
 });
 ```
-## Page Element Count
+
+### Page Element Count
 ```catalog_tech/index.php```
 
 ```php
