@@ -31,10 +31,12 @@
 
 > Бывает не дает "включить" шаблон. Тогда копированием ```local/templates/skillbox/components/bitrix/sale.order.ajax``` Копируем на локалку. 
 
-**Копируем в ```/bitrix/components/bitrix/``` на локалку**
+
+<details> 
+<summary> Копируем в компонент sale.order.ajax на локалку  </summary> 
 
 - В PhpStorm ```Remove Path From Excluded``` на папке ```bitrix```
-- На папке ```system.pagenavigation``` нажимаем ```Download from here``` (загружаем только этот компонент)
+- На папке ```sale.order.ajax``` нажимаем ```Download from here``` (загружаем только этот компонент)
 - На папке ```bitrix``` нажимаем ```Exclude Path``` (обратно исключаем папки от отслеживание)
 
 **Копируем в свой шаблон**
@@ -42,6 +44,7 @@
 - Копируем шаблон ```.default``` в ```local/templates/skillbox/components/bitrix/sale.order.ajax``` и заменяем его на ```skillbox```
 - Удаляем ```/bitrix/components/bitrix/sale.order.ajax``` на локалке
 
+</details>
 
 
 Создаем ```order/index.php``` и устанавливаем туда компонент. 
