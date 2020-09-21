@@ -2,15 +2,13 @@
 
 ### Шаги 
 
-* Добавляем компонент на тестовую страницу
+* Копируем компонент на локалку
 * Копируем компонент в свой шаблон
 * Далее подключаем его к ```catalog.section```
 * Модифицируем
 
 
-**Добавляем компонент**
-
-Копируем в ```/bitrix/components/bitrix/``` на локалку
+**Копируем в ```/bitrix/components/bitrix/``` на локалку**
 
 - В PhpStorm ```Remove Path From Excluded``` на папке ```bitrix```
 - На папке ```system.pagenavigation``` нажимаем ```Download from here``` (загружаем только этот компонент)
@@ -18,7 +16,7 @@
 
 **Копируем в свой шаблон**
 - Создаем папку ```system.pagenavigation``` в ```local/templates/skillbox/components/bitrix/```
-- Копируем шаблон ```.default```
+- Копируем шаблон ```.default``` в ```local/templates/skillbox/components/bitrix/templates``` и заменяем его на ```skillbox```
 - Удаляем ```/bitrix/components/bitrix/system.pagenavigation``` на локалке
 
 **Подключаем его к ```catalog.section```**
