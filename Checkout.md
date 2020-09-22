@@ -70,7 +70,7 @@ $APPLICATION->SetTitle("test");
         "ADDITIONAL_PICT_PROP_2" => "-",
         "ADDITIONAL_PICT_PROP_3" => "-",
         "ALLOW_APPEND_ORDER" => "Y",
-        "ALLOW_AUTO_REGISTER" => "N",
+        "ALLOW_AUTO_REGISTER" => "N",   // Автоматически регистрация пользователя
         "ALLOW_NEW_PROFILE" => "N",
         "ALLOW_USER_PROFILES" => "N",
         "BASKET_IMAGES_SCALING" => "adaptive",
@@ -175,6 +175,9 @@ via_ajax: Y
 SITE_ID: s1
 signedParamsString:
 ```
+
+Для удобства можно сделать еще один шаблон ```skillbox_v2``` удаляем там все кроме ```template```. 
+
 
 <details>
  <summary>Script.js Template</summary>
