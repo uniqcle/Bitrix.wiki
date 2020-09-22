@@ -140,10 +140,44 @@ $APPLICATION->SetTitle("test");
 
 </details>
 
-### Script Template
+### Refactor Component
+
+При изминении настроек компонента смотрим Google Inspector->Headers. 
+
+Запрос отправляется на ```Request URL: http://shop-bx.uniqcle.ru/bitrix/components/bitrix/sale.order.ajax/ajax.php```
+
+В секции Form Data нужно реализовать метод ```order[soa-action]: saveOrderAjax```
+
+Т.е "правильно" отправляем запрос (с определенными полями) на стандартный компонент битрикса, который будет поддерживать всегда все фичи, которые там могут появиться. 
+
+```
+order[sessid]: cbb1923491afcc461a4a0ed189fb9eae
+order[soa-action]: saveOrderAjax
+order[location_type]: code
+order[BUYER_STORE]: 0
+order[DELIVERY_ID]: 3
+order[PERSON_TYPE]: 1
+order[PERSON_TYPE_OLD]: 1
+order[PROFILE_ID]: 1
+order[ORDER_PROP_6]: 0000073738
+order[RECENT_DELIVERY_VALUE]: 0000073738
+order[ORDER_PROP_5]: Москва
+order[ORDER_PROP_4]: 101000
+order[ZIP_PROPERTY_CHANGED]: Y
+order[PAY_SYSTEM_ID]: 1
+order[ORDER_PROP_1]: Андрей Анучкин
+order[ORDER_PROP_2]: uniqcle@yandex.ru
+order[ORDER_PROP_3]: 
+order[ORDER_PROP_7]: 
+order[ORDER_DESCRIPTION]: 
+sessid: cbb1923491afcc461a4a0ed189fb9eae
+via_ajax: Y
+SITE_ID: s1
+signedParamsString:
+```
 
 <details>
- <summary>script.js</summary>
+ <summary>Script.js Template</summary>
 
 ```js
 function declOfNum(number, titles) {
