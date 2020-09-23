@@ -213,6 +213,19 @@ signedParamsString:
 
 </details>
 
+Дорабатываем шаблон компонента и js скрипт. 
+```
+// Для того чтобы сериализовалась форма необходимо полям добавить ID's, имена
+DELIVERY_ID   // Назначаем названия полям доставки
+PAY_SYSTEM_ID // Названия полям платежным системам
+#orderForm    // ID для формы
+// На странице /personal/order/make/ можно посмотреть названия полей
+ORDER_PROP_1  // Поле ФИО
+ORDER_PROP_2  // email
+ORDER_PROP_3  // телефон
+...
+```
+
 
 <details>
  <summary>Script.js Template</summary>
