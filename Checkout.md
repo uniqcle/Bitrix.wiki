@@ -224,6 +224,8 @@ ORDER_PROP_1  // Поле ФИО
 ORDER_PROP_2  // email
 ORDER_PROP_3  // телефон
 ...
+arRequest.push({name: 'soa-action', value: 'saveOrderAjax'});  // Проверить
+
 ```
 
 
