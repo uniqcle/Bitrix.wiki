@@ -178,6 +178,41 @@ signedParamsString:
 
 Для удобства можно сделать еще один шаблон ```skillbox_v2``` удаляем там все кроме ```template```. 
 
+### Настройки местоположения
+
+```
+Магазин->Настройки->Местоположения //Настраивается выбор доставки
+Настройки->Интернет магазин->Адрес магазина
+```
+
+На странице оформления встраивается стандартный компонент: ```Привязка к местоположению(строка поиска/списком)```
+
+<details>
+ <summary>bitrix:sale.location.selector.search</summary>
+
+```php
+<?$APPLICATION->IncludeComponent(
+	"bitrix:sale.location.selector.search",
+	"",
+	Array(
+		"CACHE_TIME" => "36000000",
+		"CACHE_TYPE" => "A",
+		"CODE" => "",
+		"FILTER_BY_SITE" => "N",
+		"ID" => "",
+		"INITIALIZE_BY_GLOBAL_EVENT" => "",
+		"INPUT_NAME" => "LOCATION",
+		"JS_CALLBACK" => "",
+		"JS_CONTROL_GLOBAL_ID" => "",
+		"PROVIDE_LINK_BY" => "id",
+		"SHOW_DEFAULT_LOCATIONS" => "N",
+		"SUPPRESS_ERRORS" => "N"
+	)
+);?>
+```
+
+</details>
+
 
 <details>
  <summary>Script.js Template</summary>
