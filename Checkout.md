@@ -228,6 +228,7 @@ arRequest.push({name: 'soa-action', value: 'saveOrderAjax'});  // Провери
 
 ```
 
+### Скрипты компонента
 
 <details>
  <summary>Script.js Template</summary>
