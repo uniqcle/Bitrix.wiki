@@ -48,6 +48,17 @@
 <details> 
 <summary> Core Removing </summary> 
 
+- Архивируем папку битрикс, 
+
+- переносим на локалку, 
+
+- удаляем ```backup```, ```cache```, ```managed_cache```, ```stack_cache```, ```wizards```.
+
+Далее оставшиеся части скармливаем PhpStorm. Создаем папку где-нибудь ```core_bitrix``` (как внешняя библиотека). 
+
+```External Libraries```->```Configure PHP Include Path```->```+```
+ 
+
 </details>
 
 ## GitHub
