@@ -143,7 +143,10 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 // код...
 }
 ```
-со своим классом
+
+<details> 
+<summary>  со своим классом  </summary>
+
 Добавляем свой класс в ```autoloadProjectClass.php```
 ```php
 use Bitrix\Main\Loader;
@@ -180,6 +183,7 @@ class User
 }
 ```
 
+</details>
 
 ## Example
 
