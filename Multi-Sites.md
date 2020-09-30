@@ -1,6 +1,6 @@
 - создать поддомен в панели хостинга
-- перенести файлы (установить), 
-- пробросил симлинки на общие папки bitrix и upload
+- перенести файлы (установить) для 2го сайта, 
+- пробросить симлинки на общие папки bitrix и upload 1-го сайта
 ```
 ln -s /var/www/sibagrot/data/www/sibagrotrade.com/bitrix /var/www/sibagrot/data/www/kras.sibagrotrade.com
 ln -s /var/www/sibagrot/data/www/sibagrotrade.com/upload /var/www/sibagrot/data/www/kras.sibagrotrade.com
