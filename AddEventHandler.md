@@ -143,6 +143,43 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 // код...
 }
 ```
+со своим классом
+Добавляем свой класс в ```autoloadProjectClass.php```
+```php
+use Bitrix\Main\Loader;
+
+Loader::registerAutoLoadClasses(null, [
+	#Класс с NAMESPACE -> файл с классом
+	'\Skillbox\Catalog' => '/local/php_interface/skillbox/class/Catalog.php',
+        '\Skillbox\User' => '/local/php_interface/skillbox/class/User.php',
+]);
+```
+Добавляем свой обработчик
+```php
+use Bitrix\Main\EventManager;
+
+$handler = EventManager::getInstance();
+
+$handler->addEventHandler("main","OnBeforeUserUpdate",
+      array(
+          "Skillbox\\User",
+          "OnBeforeUserUpdateHandler"
+       )
+);
+```
+свой класс
+```php
+namespace Skillbox;
+
+class User
+{
+    public function OnBeforeUserUpdateHandler(&$arFields){
+
+        file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($arFields, true)."\n\r", FILE_APPEND );
+    }
+}
+```
+
 
 ## Example
 
