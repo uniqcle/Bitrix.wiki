@@ -110,6 +110,8 @@ while ($arItem = $rs->Fetch()) {
 <details> 
 <summary> Debug Settings </summary> 
 
+```.settings.php```
+
 ```php
   'exception_handling' => array (
     'value' => array (
