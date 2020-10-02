@@ -83,6 +83,54 @@ CMain::FinalActions();
 ```
 /usr/bin/php -f /www/uniqcle.ru/shop-bx/bitrix/php_interface/cron_events.php
 ```
+```
+*/5 – минуты
+* - часы
+* - дни месяцев
+* - месяцы
+* - дни недели
+```
+Частота запуска CRON должна быть не чаще, чем 1 раз в 3-5 минут во избежании зависания процессов.
+
+<details> 
+<summary> Примеры команд запуска агентов (скриптов) по крону для разных версий PHP: </summary> 
+
+```
+PHP 5.3
+/opt/php53/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 5.4
+/opt/php54/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 5.5
+/opt/php55/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 5.6
+/opt/php56/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 7.0
+/opt/php70/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 7.1
+/opt/php71/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 7.2
+/opt/php72/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+
+PHP 7.3
+/opt/php73/bin/php -f /var/www/ваш_логин/data/www/ваш_сайт/bitrix/modules/main/tools/cron_events.php
+```
+
+</details>
+
+> Не забудьте увеличить количество обрабатываемых за раз событий
+
+Если этого не сделать, то будет образовываться очередь из неотправленных сообщений. В командой строке php
+
+```
+COption::SetOptionString("main", "mail_event_bulk", "20");
+echo COption::GetOptionString("main", "mail_event_bulk", "5");
+```
 
 </details>
 
