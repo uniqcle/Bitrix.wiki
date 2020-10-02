@@ -13,6 +13,79 @@ Php ф-ии, которые запускаются с заданной пери�
 - В агентах не доступна переменная $USER - ее необходимо создавать в агенте. 
 - Запуск агентов можно перенести с хитов на cron. Это ускорит сайт. 
 
+<details> 
+<summary> Перевод агентов на crone </summary> 
+
+Для начала полностью отключим выполнение агентов на хите. Для этого выполним следующую команду в php консоли.
+```Настройки```->```Инструменты```
+
+```
+COption::SetOptionString("main", "agents_use_crontab", "N"); 
+echo COption::GetOptionString("main", "agents_use_crontab", "N"); 
+
+COption::SetOptionString("main", "check_agents", "N"); 
+echo COption::GetOptionString("main", "check_agents", "Y");
+```
+
+В результате выполнения должно быть "```NN```".
+
+После этого убираем из файла ```/bitrix/php_interface/dbconn.php``` определение следующих констант:
+
+```
+BX_CRONTABD
+BX_CRONTAB_SUPPORT
+NO_AGENT_CHECK
+DisableEventsCheck
+```
+
+И добавляем
+```php
+if(!(defined("CHK_EVENT") && CHK_EVENT===true))
+   define("BX_CRONTAB_SUPPORT", true);
+```
+
+Создаем файл проверки агентов и рассылки системных сообщений ```/bitrix/php_interface/cron_events.php```
+
+```php
+<?php
+$_SERVER["DOCUMENT_ROOT"] = realpath(dirname(__FILE__)."/../..");
+$DOCUMENT_ROOT = $_SERVER["DOCUMENT_ROOT"];
+
+define("NO_KEEP_STATISTIC", true);
+define("NOT_CHECK_PERMISSIONS",true);
+define('BX_NO_ACCELERATOR_RESET', true);
+define('CHK_EVENT', true);
+define('BX_WITH_ON_AFTER_EPILOG', true);
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+@set_time_limit(0);
+@ignore_user_abort(true);
+
+CAgent::CheckAgents();
+define("BX_CRONTAB_SUPPORT", true);
+define("BX_CRONTAB", true);
+CEvent::CheckEvents();
+
+if(CModule::IncludeModule('sender'))
+{
+    \Bitrix\Sender\MailingManager::checkPeriod(false);
+    \Bitrix\Sender\MailingManager::checkSend();
+}
+
+require($_SERVER['DOCUMENT_ROOT']."/bitrix/modules/main/tools/backup.php");
+CMain::FinalActions();
+?>
+```
+
+В планировщик если через панель ```ISPManager```
+
+```
+/usr/bin/php -f /www/uniqcle.ru/shop-bx/bitrix/php_interface/cron_events.php
+```
+
+</details>
+
 ## Log
 Регистрирует различные события для последующего анализа. 
 ```CEventLog::Add()```
