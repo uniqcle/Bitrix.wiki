@@ -81,7 +81,7 @@ CMain::FinalActions();
 В планировщик если через панель ```ISPManager```
 
 ```
-/usr/bin/php -f /www/uniqcle.ru/shop-bx/bitrix/php_interface/cron_events.php
+/usr/bin/php -f /var/www/uniqcler/data/www/uniqcle.ru/shop-bx/bitrix/php_interface/cron_events.php
 ```
 ```
 */5 – минуты
