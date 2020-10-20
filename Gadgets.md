@@ -5,4 +5,4 @@ https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=4861&L
 ## Create Gadget
 ```test.php```->```Компонент Desctop (Сервисы->Desctop)```
 ### Structure 
-```bitrix/gadget/uniqcle```
+namespace ```bitrix/gadget/uniqcle```
