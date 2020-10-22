@@ -4,6 +4,7 @@
 * [D7 Skillbox Template Component (archive)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
+* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
 
 ### API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
