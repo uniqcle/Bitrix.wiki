@@ -1,11 +1,8 @@
 ### Installing
-* [Шаблон local Skillbox](https://github.com/uniqcle/Bitrix/blob/master/local.rar)
-* [Шаблон local Uniqcle](https://github.com/uniqcle/Bitrix/blob/master/local_updated.rar)
-* [D7 Skillbox Template Component (archive)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
-
-* [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+* [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
+* [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
 
 ### API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
