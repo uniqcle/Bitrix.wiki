@@ -8,6 +8,30 @@
 
 ## Stucture
 
+### Simple Component D7
+
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+class testComponent extends CBitrixComponent{
+
+    function var1() {
+        $arResult['var1']  = 'Переменная var1 класса test';
+
+        return $arResult;
+    }
+
+    public function executeComponent(){
+        $this->arResult = array_merge($this->arResult, $this->var1());
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+### Inheritance
+
+
 ## Example
 
 <details> 
