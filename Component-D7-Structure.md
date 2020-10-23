@@ -5,7 +5,7 @@
   * Simple Component D7
   * Inheritance
 * Example
-  * [```index.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#indexphp)
+  * [```index.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure#indexphp)
   * [```.description.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
   * [```.parameters.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
   * [```.class```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
