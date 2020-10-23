@@ -30,7 +30,28 @@ class testComponent extends CBitrixComponent{
 ```
 
 ### Inheritance
+```php
+<? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
+//Вызываем метод и класс, от которого будем наследоваться
+CBitrixComponent::includeComponentClass('uniqcle:small_test_component');
+
+class classComponentExtends extends testComponent{
+
+    function var2(){
+        $arResult['var2'] = 'Переменная var2 класса component.extends';
+
+        return $arResult;
+    }
+
+    public function executeComponent()
+    {
+        $this->arResult = array_merge($this->arResult, $this->var2());
+
+        parent::executeComponent();
+    }
+}
+```
 
 ## Example
 
