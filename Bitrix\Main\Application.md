@@ -26,9 +26,13 @@ $context = Context::getCurrent();
 Контекст содержит много полезной информации о запросе, сервере, сайте, языке.
 ```php
 $request = $context->getRequest(); // объект Request
-$server = $context->getServer();   // объект Server
 $siteId = $context->getSite();     // ID текущего сайта ("s1")
 $langId = $context->getLanguage(); // ID текущего языка ("ru")
+
+$server = $context->getServer();   // объект Server
+$server->getDocumentRoot();        //Путь до корня сайта 
+$server->getServerName();          //SERVER_NAME
+$server->get('HTTP_X_REAL_IP');    //$_SERVER['HTTP_X_REAL_IP']
 ```
 ### Bitrix\Main\Request
 Объект запроса позволяет получить данные о текущем запросе: метод и протокол, запрошенный URL, переданные параметры и т.п.
