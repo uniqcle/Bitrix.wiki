@@ -13,6 +13,7 @@
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
+* [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 
 ### Developing
