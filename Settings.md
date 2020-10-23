@@ -17,7 +17,7 @@ class main {
 
 > Использование синонимов.  
 
-```
+```php
 //Вместо
 \Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_DESC"); 
 \Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_ASC");
