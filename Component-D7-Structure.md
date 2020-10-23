@@ -2,7 +2,7 @@
 
 * [Template D7(Archive)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
 * Structure
-  * Simple Component D7
+  * [Simple Component D7](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure#simple-component-d7)
   * Inheritance
 * Example ```index.php```, ```.description.php```, ```.parameters.php```, ```.class```
 
