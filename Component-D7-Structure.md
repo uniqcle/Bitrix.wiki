@@ -4,11 +4,7 @@
 * Structure
   * Simple Component D7
   * Inheritance
-* Example
-  * [```index.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure#indexphp)
-  * [```.description.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
-  * [```.parameters.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
-  * [```.class```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
+* Example ```index.php```, ```.description.php```, ```.parameters.php```, ```.class```
 
 ## Stucture
 
