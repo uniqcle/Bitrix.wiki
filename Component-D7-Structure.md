@@ -8,7 +8,7 @@
 
 ## Stucture
 
-### ```index.php``` 
+### ```Example``` 
 
 <details> 
 <summary> index.php </summary> 
