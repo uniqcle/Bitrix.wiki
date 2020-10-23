@@ -1,9 +1,3 @@
-### Installing
-* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
-* [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
-* [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
-* [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
-
 ### API
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
@@ -22,6 +16,10 @@
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 
 ### Developing
+* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+* [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
+* [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
+* [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
 * [Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component)
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
