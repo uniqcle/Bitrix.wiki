@@ -1,11 +1,21 @@
 > Компонент D7
-* [Шаблон компонента D7(Архив)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
-* [index.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#indexphp)
-* [.description.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
-* [.parameters.php](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
-* [.class](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
 
-## ```index.php```
+* [Template D7(Archive)](https://github.com/uniqcle/Bitrix/blob/master/_D7_EXAMPLE.rar)
+* Structure
+  * Simple Component D7
+  * Inheritance
+* Example
+  * [```index.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#indexphp)
+  * [```.description.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#descriptionphp)
+  * [```.parameters.php```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#parametersphp)
+  * [```.class```](https://github.com/uniqcle/Bitrix/wiki/Component-D7#classphp)
+
+## Stucture
+
+### ```index.php``` 
+
+<details> 
+<summary> index.php </summary> 
 
 ```php
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
@@ -24,7 +34,10 @@ $APPLICATION->SetTitle("");?>
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php"); ?>
 ```
-## ```.description.php```
+
+</details>
+
+### ```.description.php```
 ```php
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -41,7 +54,7 @@ $arComponentDescription = array(
     )
 );
 ```
-## ```.parameters.php```
+### ```.parameters.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -185,7 +198,7 @@ $arComponentParameters = [
     ]
 ];
 ```
-## ```class.php```
+### ```class.php```
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
