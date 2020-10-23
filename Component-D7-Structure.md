@@ -33,7 +33,10 @@ $APPLICATION->SetTitle("");?>
 
 </details>
 
-### ```.description.php```
+
+<details> 
+<summary> .description.php </summary> 
+
 ```php
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
@@ -50,7 +53,12 @@ $arComponentDescription = array(
     )
 );
 ```
-### ```.parameters.php```
+
+</details>
+
+<details> 
+<summary> .parameters.php </summary>
+
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -194,7 +202,11 @@ $arComponentParameters = [
     ]
 ];
 ```
-### ```class.php```
+</details>
+
+<details> 
+<summary> class.php </summary>
+
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -304,3 +316,5 @@ class FirstComponent extends CBitrixComponent {
     }
 }
 ```
+
+</details>
