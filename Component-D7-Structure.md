@@ -36,6 +36,7 @@ class testComponent extends CBitrixComponent{
 
 <details> 
 <summary> index.php </summary> 
+
 > Вызов компонента
 
 ```php
