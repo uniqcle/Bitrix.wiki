@@ -1,14 +1,37 @@
-### Localization
+### Namespace
 ```php
-// Old school
-IncludeTemplateLangFile(__FILE__);
-echo GetMessage("INTERVOLGA_TIPS.TITLE");
+// Определение пространства имен
+namespace Academy\OOP; 
+class main {
+	...
+	public function GetPath(){
+		...
+	}
+}
 
-// D7
-use Bitrix\Main\Localization\Loc;
+// Вызов метода из пространства имен класса
+\Academy\OOP\main::GetPath(); 
 
-Loc::loadMessages(__FILE__);
-echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
+
+//Использование синонимов. Вместо
+\Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_DESC"); 
+\Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_ASC");
+\Bitrix\Main\Localization\Loc::getMessage("NAME");
+
+//Используем так. Но могут повторяться имена классов из разных namespaces
+use \Bitrix\Main\Localization\Loc; 
+...
+Loc::getMessage("ACADEMY_OOP_MODULE_DESC"); 
+Loc::getMessage("ACADEMY_OOP_MODULE_ASC");
+Loc::getMessage("NAME");
+
+
+//ЛУЧШЕ ТАК! 
+use \Bitrix\Main\Localization\Loc as LC; 
+...
+LC::getMessage("ACADEMY_OOP_MODULE_DESC"); 
+LC::getMessage("ACADEMY_OOP_MODULE_ASC");
+LC::getMessage("NAME");
 ```
 
 ### Include Module
@@ -22,4 +45,17 @@ use Bitrix\Main\Loader;
 
 Loader::includeModule("iblock");
 Loader::includeSharewareModule("intervolga.tips");
+```
+
+### Localization
+```php
+// Old school
+IncludeTemplateLangFile(__FILE__);
+echo GetMessage("INTERVOLGA_TIPS.TITLE");
+
+// D7
+use Bitrix\Main\Localization\Loc;
+
+Loc::loadMessages(__FILE__);
+echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
 ```
