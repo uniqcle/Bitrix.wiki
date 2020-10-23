@@ -1,6 +1,8 @@
 ### Namespace
+
+> Определение пространства имен 
+
 ```php
-// Определение пространства имен
 namespace Academy\OOP; 
 class main {
 	...
@@ -11,9 +13,12 @@ class main {
 
 // Вызов метода из пространства имен класса
 \Academy\OOP\main::GetPath(); 
+```
 
+> Использование синонимов.  
 
-//Использование синонимов. Вместо
+```
+//Вместо
 \Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_DESC"); 
 \Bitrix\Main\Localization\Loc::getMessage("ACADEMY_OOP_MODULE_ASC");
 \Bitrix\Main\Localization\Loc::getMessage("NAME");
