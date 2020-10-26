@@ -1,3 +1,11 @@
+### ```delete```
+```$result = \My\Module\MyTable::delete($id);```
+
+```php
+\Bitrix\Main\GroupTable::delete([
+    "ID" => 10
+]);
+```
 
 ### ```GetList```
 
