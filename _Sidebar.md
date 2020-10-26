@@ -33,5 +33,6 @@
 * [Access/Security](https://github.com/uniqcle/Bitrix/wiki/Access-Security)
 * [Gadgets](https://github.com/uniqcle/Bitrix/wiki/Gadgets)
 * [Masters](https://github.com/uniqcle/Bitrix/wiki/Masters)
+* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 * [Multi Sites](https://github.com/uniqcle/Bitrix/wiki/Multi-Sites)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
