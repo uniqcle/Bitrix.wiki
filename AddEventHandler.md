@@ -132,6 +132,13 @@ class MyHandlers
 </details>
 
 ## D7
+Унифицированные события
+```
+onBeforeAdd/onAdd/onAfterAdd
+onBeforeUpdate/onUpdate/onAfterUpdate
+onBeforeDelete/onDelete/onAfterDelete
+```
+
 
 ```php
 use Bitrix\Main;
