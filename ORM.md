@@ -1,4 +1,4 @@
-### ```GetList```
+### ```getList```
 
 ```php
 BookTable::getList(array(
