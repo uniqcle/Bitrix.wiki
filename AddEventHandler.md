@@ -194,7 +194,9 @@ class User
 
 <details> 
 <summary>  ORM  </summary>
+
 > Добавление
+
 ```php
 // в коде
 \Bitrix\Main\GroupTable::add([
@@ -217,7 +219,9 @@ function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
     pre($fields);
 }
 ```
+
 > удаление
+
 ```php
 // в коде
 \Bitrix\Main\GroupTable::delete([
