@@ -1,3 +1,6 @@
+
+### ```GetList```
+
 ```php
 BookTable::getList(array(
     'select'  => ... // имена полей, которые необходимо получить в результате
@@ -9,7 +12,12 @@ BookTable::getList(array(
     'runtime' => ... // динамически определенные поля
 ));
 ```
-### ```GetList```
+User Table
+```\Bitrix\Main\GroupTable::GetList(array())```
+
+<details> 
+<summary> Выборка групп пользователей по фильтру </summary> 
+
 ```php
 $result = \Bitrix\Main\GroupTable::GetList( array(
     'select' => array('NAME'),
@@ -21,7 +29,25 @@ while($row = $result->fetch() ){
 }
 ```
 
+</details>
 
+> Iblock Table
+
+```\Bitrix\Iblock\ElementTable::GetList(array());```
+
+<details> 
+<summary> Выборка инфоблоков </summary> 
+
+```php
+$result = \Bitrix\Iblock\ElementTable::GetList(array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+</details>
 
 
 
