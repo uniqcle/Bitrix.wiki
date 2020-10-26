@@ -93,6 +93,24 @@ if ($arGroup = $dbGroup->Fetch()) {
 
 </details>
 
+<details> 
+<summary> Выборка групп пользователей по фильтру </summary> 
+
+```php
+$result = \Bitrix\Main\GroupTable::GetList( array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+
+echo 'Группа пользователей по фильтру: ' . '</br>';
+
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+
+</details>
+
 https://estrin.pw/bitrix-d7-snippets/users/
 
 https://g-rain-design.ru/blog/posts/d7-orm-user-group/
