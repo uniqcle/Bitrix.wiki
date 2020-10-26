@@ -194,7 +194,7 @@ class User
 
 <details> 
 <summary>  ORM  </summary>
-
+> Добавление
 ```php
 // в коде
 \Bitrix\Main\GroupTable::add([
@@ -215,6 +215,24 @@ $handler->addEventHandler(
 function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
     $fields = $event->getParameters("fields");
     pre($fields);
+}
+```
+> удаление
+```php
+// в коде
+\Bitrix\Main\GroupTable::delete([
+    "ID" => 16
+]);
+// в обработчике
+$handler->addEventHandler(
+    'main',
+    '\Bitrix\Main\Group::onAfterDelete',
+    'onAfterDeleteHandler'
+);
+
+function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
+    $primary = $event->getParameters("primary"); // primary ключ удаляемого объекта. Только он передается в события D7
+//    file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($primary, true)."\n\r", FILE_APPEND | LOCK_EX);
 }
 ```
 
