@@ -192,6 +192,34 @@ class User
 
 </details>
 
+<details> 
+<summary>  ORM  </summary>
+
+```php
+// в коде
+\Bitrix\Main\GroupTable::add([
+    'NAME' => 'название группы',
+    'DESCRIPTION' => 'описание группы'
+]);
+
+// в init 
+use Bitrix\Main\EventManager;
+
+$handler = EventManager::getInstance();
+$handler->addEventHandler(
+    'main',                             // id модуля
+    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статического метода
+    'onBeforeAddHandler'               // имя метода-обработчика
+);
+
+function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
+    $fields = $event->getParameters("fields");
+    pre($fields);
+}
+```
+
+</details>
+
 ## Example
 
 <details> 
