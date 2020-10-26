@@ -1,12 +1,3 @@
-### ```delete```
-```$result = \My\Module\MyTable::delete($id);```
-
-```php
-\Bitrix\Main\GroupTable::delete([
-    "ID" => 10
-]);
-```
-
 ### ```GetList```
 
 ```php
@@ -55,7 +46,14 @@ while($row = $result->fetch() ){
 ```
 </details>
 
+### ```delete```
+```$result = \My\Module\MyTable::delete($id);```
 
+```php
+\Bitrix\Main\GroupTable::delete([
+    "ID" => 10
+]);
+```
 
 https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7275&LESSON_PATH=7252.7275
 
