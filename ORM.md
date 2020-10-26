@@ -12,8 +12,8 @@ BookTable::getList(array(
     'runtime' => ... // динамически определенные поля
 ));
 ```
-User Table
-```\Bitrix\Main\GroupTable::GetList(array())```
+
+> User Table ```\Bitrix\Main\GroupTable::GetList(array())```
 
 <details> 
 <summary> Выборка групп пользователей по фильтру </summary> 
@@ -31,9 +31,7 @@ while($row = $result->fetch() ){
 
 </details>
 
-> Iblock Table
-
-```\Bitrix\Iblock\ElementTable::GetList(array());```
+> Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
 
 <details> 
 <summary> Выборка инфоблоков </summary> 
