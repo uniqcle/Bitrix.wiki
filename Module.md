@@ -466,3 +466,22 @@ else
 </details>
 
 ## Interaction Modules
+
+> явное
+
+```php
+if (Loader::includeModule("uniqcle.d7")){
+  Test::test();
+}
+```
+
+> с помощью событий
+
+```php
+// регистрация обработчика: когда в модуле init_module возникнет событие OnSomeEvent
+// будет вызван метод CMyModuleClass::Handler модуля handler_module
+RegisterModuleDependences(
+    "init_module", "OnSomeEvent",
+    "handler_module", "CMyModuleClass", "Handler"
+    );
+```
