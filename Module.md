@@ -465,7 +465,7 @@ else
 
 </details>
 
-## Interaction Modules
+## ```RegisterModuleDependences()```
 
 > явное
 
