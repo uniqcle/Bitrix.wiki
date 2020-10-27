@@ -507,3 +507,5 @@ function UnInstallDB() {
 ```
 
 </details>
+
+## ```.settings.php```
