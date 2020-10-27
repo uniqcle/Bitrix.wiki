@@ -485,3 +485,25 @@ RegisterModuleDependences(
     "handler_module", "CMyModuleClass", "Handler"
     );
 ```
+
+<details> 
+<summary> UnRegisterModuleDependences </summary> 
+
+```php
+//при установке
+function InstallDB($arModuleParams = array()){
+   RegisterModule("mymodule");
+   RegisterModuleDependences("iblock", "OnAfterIBlockElementAdd", "aristov.vtenders", '\Aristov\VTenders\Tools', "saveEventHandler");
+   ...
+}
+
+//при деинсталляции модуля
+function UnInstallDB() {
+   COption::RemoveOption("mymodule");
+   UnRegisterModuleDependences("iblock", "OnAfterIBlockElementAdd", "aristov.vtenders", "Tools", "saveEventHandler");
+   UnRegisterModule("mymodule");  
+   return true;
+}
+```
+
+</details>
