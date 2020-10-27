@@ -133,7 +133,7 @@ Utils::doany();
 
 </details>
 
-### Installing 
+## Installing 
 
 <details> 
 <summary> index.php </summary> 
