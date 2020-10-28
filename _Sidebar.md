@@ -18,6 +18,7 @@
 
 ### Developing
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+* [Exceptions](https://github.com/uniqcle/Bitrix/wiki/Exceptions)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
