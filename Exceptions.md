@@ -6,6 +6,7 @@
 
 <details> 
 <summary> \Exception </summary> 
+
 ```
 \Exception
  Bitrix\Main\SystemException - базовый класс всех системных исключений
