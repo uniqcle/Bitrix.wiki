@@ -4,6 +4,8 @@
 
 У данного класса есть не переопределяемые методы ```getMessage()```, ```getCode()```, ```getFile()```, ```getLine()```, ```getTrace()```, ```getTraceAsString()```, а так же переопределяемый метод ```__toString()```.
 
+<details> 
+<summary> \Exception </summary> 
 ```
 \Exception
  Bitrix\Main\SystemException - базовый класс всех системных исключений
@@ -30,6 +32,9 @@
  \Bitrix\Main\ObjectException - исключение выводится, если объект не может быть создан.
  \Bitrix\Main\LoaderException - исключение в загрузчике
 ```
+
+</details>
+
 Настройка обработки исключений производится в блоке 
 ```php
 ...
