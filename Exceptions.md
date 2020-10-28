@@ -64,6 +64,7 @@
 ## Exceptions in Modules/Components
 
 ```php
+...
 $path=$this->GetPath()."/install/components";
 
 if(\Bitrix\Main\IO\Directory::isDirectoryExists($path))
@@ -71,3 +72,8 @@ if(\Bitrix\Main\IO\Directory::isDirectoryExists($path))
 else
   throw new \Bitrix\Main\IO\InvalidPathException($path);
 ```
+
+<details> 
+<summary> Own Exceptions </summary> 
+
+</details>
