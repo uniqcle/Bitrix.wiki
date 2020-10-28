@@ -606,7 +606,7 @@ echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_UNI
 
 </details>
 
-## Check Modules In Component
+## ```checkModules()``` in component
 
 ```php
 use \Bitrix\Main\Loader;
