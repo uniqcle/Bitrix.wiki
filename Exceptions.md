@@ -36,7 +36,11 @@
 
 </details>
 
-Настройка обработки исключений производится в блоке 
+Настройка обработки исключений производится в файле
+
+<details> 
+<summary> .setting.php </summary> 
+
 ```php
 ...
   'exception_handling' => 
@@ -54,4 +58,7 @@
     'readonly' => false,
   ),
 ```
+
+</details>
+
 ## Exceptions in Modules/Components
