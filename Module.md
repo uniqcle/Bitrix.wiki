@@ -522,7 +522,7 @@ function UnInstallDB() {
 
 </details>
 
-## ```.settings.php```
+## ```Set/Get in .settings.php```
 
 ```Bitrix\Main\Config\Configuration```
 
