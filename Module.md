@@ -509,3 +509,5 @@ function UnInstallDB() {
 </details>
 
 ## ```.settings.php```
+
+```Bitrix\Main\Config```
