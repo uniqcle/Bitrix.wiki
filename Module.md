@@ -138,9 +138,10 @@ Utils::doany();
 <details> 
 <summary> index.php </summary> 
 
-> ```local/modules/uniqcle.d7/install/install.php``` 
+> ```local/modules/uniqcle.d7/install/index.php``` 
 
 ```php
+
 use \Bitrix\Main\Localization\Loc;
 use \Bitrix\Main\Config as Conf;
 use \Bitrix\Main\Config\Option;
@@ -277,11 +278,14 @@ Class uniqcle_d7 extends CModule {
             $this->InstallFiles();    // Копирование файлов
 
             #работа с .settings.php
-            /*$configuration = Conf\Configuration::getInstance();
-            $academy_module_d7=$configuration->get('academy_module_d7');
-            $academy_module_d7['install']=$academy_module_d7['install']+1;
-            $configuration->add('academy_module_d7', $academy_module_d7);
-            $configuration->saveConfiguration();*/
+
+            // Кол-во установок хранятся в секции install
+            $configuration = Conf\Configuration::getInstance();
+            $uniqcle_module_d7=$configuration->get('uniqcle_module_d7');
+            $uniqcle_module_d7['install']=$uniqcle_module_d7['install']+1;
+            $configuration->add('uniqcle_module_d7', $uniqcle_module_d7);
+            $configuration->saveConfiguration();
+
             #работа с .settings.php
         }
         else
@@ -314,14 +318,15 @@ Class uniqcle_d7 extends CModule {
             \Bitrix\Main\ModuleManager::unRegisterModule($this->MODULE_ID);
 
             #работа с .settings.php
-            /*$configuration = Conf\Configuration::getInstance();
-            $academy_module_d7=$configuration->get('academy_module_d7');
-            $academy_module_d7['uninstall']=$academy_module_d7['uninstall']+1;
-            $configuration->add('academy_module_d7', $academy_module_d7);
-            $configuration->saveConfiguration();*/
+            // Подсчитываем кол-во удалений
+            $configuration = Conf\Configuration::getInstance();
+            $uniqcle_module_d7=$configuration->get('uniqcle_module_d7');
+            $uniqcle_module_d7['uninstall']=$uniqcle_module_d7['uninstall']+1;
+            $configuration->add('uniqcle_module_d7', $uniqcle_module_d7);
+            $configuration->saveConfiguration();
             #работа с .settings.php
 
-            $APPLICATION->IncludeAdminFile(Loc::getMessage("ACADEMY_D7_UNINSTALL_TITLE"), $this->GetPath()."/install/unstep2.php");
+            $APPLICATION->IncludeAdminFile(Loc::getMessage("UNIQCLE_D7_UNINSTALL_TITLE"), $this->GetPath()."/install/unstep2.php");
         }
     }
 
@@ -353,9 +358,13 @@ if (!check_bitrix_sessid())
     return;
 
 #работа с .settings.php
-//$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('academy_module_d7');
 
-//$cache_type=\Bitrix\Main\Config\Configuration::getInstance()->get('cache');
+// id секции uniqcle_module_d7 для хранения данных
+$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('uniqcle_module_d7');
+
+// Проверяем установлено ли кеширование и выводим на последнем шаге ошибку, если не установлено кеш-е. ID сексции
+$cache_type=\Bitrix\Main\Config\Configuration::getInstance()->get('cache');
+
 #работа с .settings.php
 
 // получаем объект, кот. содержит последнее сообщение об ошибке. Метод old core
@@ -371,12 +380,14 @@ else // Если не смогли получить объект с послед
 
 
 #работа с .settings.php
-/*
-echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("ACADEMY_D7_INSTALL_COUNT").$install_count['install'],"TYPE"=>"OK"));
+// Вывод инфо о кол-во установок
+echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_INSTALL_COUNT").$install_count['install'],"TYPE"=>"OK"));
 
+
+//Проверка массива и вывод ошибки
 if(!$cache_type['type'] || $cache_type['type']=='none')
-    echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("ACADEMY_D7_NO_CACHE"),"TYPE"=>"ERROR"));
-*/
+    echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_NO_CACHE"),"TYPE"=>"ERROR"));
+
 #работа с .settings.php
 ?>
 
@@ -385,7 +396,6 @@ if(!$cache_type['type'] || $cache_type['type']=='none')
     <input type="hidden" name="lang" value="<?echo LANGUAGE_ID ?>">
     <input type="submit" name="" value="<?echo Loc::getMessage("MOD_BACK"); ?>">
 <form>
-
 ```
 
 </details>
@@ -440,7 +450,9 @@ if (!check_bitrix_sessid())
 	return;
 
 #работа с .settings.php
-//$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('academy_module_d7');
+
+$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('uniqcle_module_d7');
+
 #работа с .settings.php
 
 if ($ex = $APPLICATION->GetException())
@@ -454,7 +466,9 @@ else
 	echo CAdminMessage::ShowNote(Loc::getMessage("MOD_UNINST_OK"));
 
 #работа с .settings.php
-//echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_UNINSTALL_COUNT").$install_count['uninstall'],"TYPE"=>"OK"));
+
+echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_UNINSTALL_COUNT").$install_count['uninstall'],"TYPE"=>"OK"));
+
 #работа с .settings.php
 ?>
 <form action="<?echo $APPLICATION->GetCurPage(); ?>">
@@ -512,6 +526,9 @@ function UnInstallDB() {
 
 ```Bitrix\Main\Config\Configuration```
 
+<details> 
+<summary> Проверка секции кеширования </summary> 
+
 > ```local/modules/uniqcle.d7/install.php```
 
 ```php
@@ -523,3 +540,67 @@ if(!$cache_type['type'] || $cache_type['type']=='none')
     echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_NO_CACHE"),"TYPE"=>"ERROR"));
 ```
 
+</details>
+
+<details> 
+<summary> Запись и получение своих данных в .settings.php </summary> 
+
+```local/modules/uniqcle.d7/install/index.php```
+
+```php
+function DoInstall(){
+  ...
+  // Кол-во установок хранятся в секции install
+  $configuration = Conf\Configuration::getInstance();
+  $uniqcle_module_d7=$configuration->get('uniqcle_module_d7');
+  $uniqcle_module_d7['install']=$uniqcle_module_d7['install']+1;
+  $configuration->add('uniqcle_module_d7', $uniqcle_module_d7);
+  $configuration->saveConfiguration();
+...
+}
+function DoUninstall(){
+  ...
+  // Подсчитываем кол-во удалений
+  $configuration = Conf\Configuration::getInstance();
+  $uniqcle_module_d7=$configuration->get('uniqcle_module_d7');
+  $uniqcle_module_d7['uninstall']=$uniqcle_module_d7['uninstall']+1;
+  $configuration->add('uniqcle_module_d7', $uniqcle_module_d7);
+  $configuration->saveConfiguration();
+ ...
+}
+
+```local/modules/uniqcle.d7/install/step.php```
+
+```php
+// id секции uniqcle_module_d7 для хранения данных
+$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('uniqcle_module_d7');
+...
+// Вывод инфо о кол-во установок
+echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_INSTALL_COUNT").$install_count['install'],"TYPE"=>"OK"));
+...
+```
+
+```local/modules/uniqcle.d7/install/unstep2.php```
+
+```php
+$install_count=\Bitrix\Main\Config\Configuration::getInstance()->get('uniqcle_module_d7');
+...
+echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_UNINSTALL_COUNT").$install_count['uninstall'],"TYPE"=>"OK"));
+```
+
+```.settings.php```
+
+```
+...
+  'uniqcle_module_d7' =>
+  array (
+    'value' => 
+    array (
+      'uninstall' => 1,
+      'install' => 1,
+    ),
+    'readonly' => false,
+  ),
+```
+
+</details>
