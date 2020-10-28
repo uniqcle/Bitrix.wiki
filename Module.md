@@ -620,9 +620,10 @@ class D7Class extends CBitrixComponent
     {
         if (!Loader::includeModule('uniqcle.d7'))
         {
-            ShowError(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+            ShowError(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
             return false;
         }
+
         return true;
     }
 
@@ -633,6 +634,7 @@ class D7Class extends CBitrixComponent
         if($this -> checkModules())
         {
             /*Ваш код*/
+
             $this->includeComponentTemplate();
         }
     }
