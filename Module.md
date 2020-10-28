@@ -1,3 +1,5 @@
+* [File Structure](https://github.com/uniqcle/Bitrix/wiki/Module#file-structure)
+
 ## File Structure
 ```
 local 
