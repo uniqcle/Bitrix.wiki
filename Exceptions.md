@@ -76,4 +76,89 @@ else
 <details> 
 <summary> Own Exceptions </summary> 
 
+```local/modules/uniqcle.d7/lib/divisionerror.php```
+
+```php
+namespace Uniqcle\D7;
+
+class DivisionError extends \Bitrix\Main\SystemException {
+    protected $param1;
+    protected $param2;
+
+    public function __construct($type = 'division by zero', $param1 = 0, $param2 = 0, \Exception $prev = null)
+    {
+        $message = 'An error has occured: '. $type;
+        $this->param1 = $param1;
+        $this->param2 = $param2;
+
+        parent::__construct($message, false, false, false, $prev);
+    }
+
+    public function getParam1(){
+        return $this->param1;
+    }
+
+    public function getParam2(){
+        return $this->param2;
+    }
+}
+```
+
+```local/modules/uniqcle.d7/lib/division.php```
+
+```php
+namespace Uniqcle\D7;
+
+class Division{
+    public static function divided($param1 = 0, $param2 = 0){
+        if($param2 === 0)
+            throw new \Uniqcle\D7\DivisionError('Деление на ноль', $param1, $param2);
+
+        return $param1/$param2;
+    }
+}
+```
+
+```local/modules/uniqcle.d7/install/components/uniqcle/d7.exception/division.php```
+
+```php
+use \Bitrix\Main,
+    \Bitrix\Main\Loader,
+    \Bitrix\Main\Localization\Loc;
+use \Uniqcle\D7\Division;
+
+class D7Exception extends CBitrixComponent
+{
+    protected function checkModules(){
+        if(!Loader::includeModule('uniqcle.d7'))
+            throw new \Bitrix\Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    public function var1(){
+        // return Division::divided(4,2);
+        return Division::divided(4,0);
+    }
+
+    public function executeComponent(){
+        try{
+            $this->includeComponentLang('class');
+
+            $this->checkModules();
+
+            $this->arResult = $this->var1();
+
+            $this->includeComponentTemplate();
+
+        } catch(\Uniqcle\D7\DivisionError $e) {
+
+            ShowError($e -> getMessage());
+
+            var_dump($e -> getParam1());
+
+            var_dump($e -> getParam2());
+        }
+    }
+}
+```
+
 </details>
