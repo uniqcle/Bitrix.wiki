@@ -1,4 +1,5 @@
-### Namespace
+<details> 
+<summary> namespace </summary> 
 
 > Определение пространства имен 
 
@@ -39,7 +40,11 @@ LC::getMessage("ACADEMY_OOP_MODULE_ASC");
 LC::getMessage("NAME");
 ```
 
-### Include Module
+</details>
+
+<details> 
+<summary> Loader::includeModule </summary> 
+
 ```php
 // Old school
 CModule::IncludeModule("iblock");
@@ -52,7 +57,11 @@ Loader::includeModule("iblock");
 Loader::includeSharewareModule("intervolga.tips");
 ```
 
-### Localization
+</details>
+
+<details> 
+<summary> Loc::getMessage </summary>
+
 ```php
 // Old school
 IncludeTemplateLangFile(__FILE__);
@@ -64,3 +73,5 @@ use Bitrix\Main\Localization\Loc;
 Loc::loadMessages(__FILE__);
 echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
 ```
+
+</details>
