@@ -1,4 +1,5 @@
 * [File Structure](https://github.com/uniqcle/Bitrix/wiki/Module#file-structure)
+* [Installing](https://github.com/uniqcle/Bitrix/wiki/Module#installing)
 
 ## File Structure
 ```
