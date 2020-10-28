@@ -510,4 +510,16 @@ function UnInstallDB() {
 
 ## ```.settings.php```
 
-```Bitrix\Main\Config```
+```Bitrix\Main\Config\Configuration```
+
+> ```local/modules/uniqcle.d7/install.php```
+
+```php
+// Проверяем установлено ли кеширование и выводим на последнем шаге ошибку, если не установлено кеш-е. ID сексции
+$cache_type=\Bitrix\Main\Config\Configuration::getInstance()->get('cache');
+...
+//Проверка массива и вывод ошибки
+if(!$cache_type['type'] || $cache_type['type']=='none')
+    echo CAdminMessage::ShowMessage(array("MESSAGE"=>Loc::getMessage("UNIQCLE_D7_NO_CACHE"),"TYPE"=>"ERROR"));
+```
+
