@@ -13,6 +13,7 @@
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
+* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 * [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 
 ### Developing
@@ -33,7 +34,6 @@
 * [Access/Security](https://github.com/uniqcle/Bitrix/wiki/Access-Security)
 * [Gadgets](https://github.com/uniqcle/Bitrix/wiki/Gadgets)
 * [Masters](https://github.com/uniqcle/Bitrix/wiki/Masters)
-* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 * [Multi Sites](https://github.com/uniqcle/Bitrix/wiki/Multi-Sites)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
