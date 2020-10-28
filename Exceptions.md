@@ -1,3 +1,5 @@
+## ```\Exception```
+
 Все исключения D7 наследуются от встроенного в PHP класса ```\Exception```, который присутствует в PHP начиная с версии 5.1. 
 
 У данного класса есть не переопределяемые методы ```getMessage()```, ```getCode()```, ```getFile()```, ```getLine()```, ```getTrace()```, ```getTraceAsString()```, а так же переопределяемый метод ```__toString()```.
@@ -28,3 +30,5 @@
  \Bitrix\Main\ObjectException - исключение выводится, если объект не может быть создан.
  \Bitrix\Main\LoaderException - исключение в загрузчике
 ```
+
+## Exceptions in Modules/Components
