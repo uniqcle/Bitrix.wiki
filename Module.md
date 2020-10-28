@@ -568,6 +568,7 @@ function DoUninstall(){
   $configuration->saveConfiguration();
  ...
 }
+```
 
 ```local/modules/uniqcle.d7/install/step.php```
 
