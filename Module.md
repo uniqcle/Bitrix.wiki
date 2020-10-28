@@ -640,3 +640,14 @@ class D7Class extends CBitrixComponent
     }
 }
 ```
+## Options page
+
+> Хранение (БД)
+
+таблица ```b_option```
+
+Доступ - класс ```Bitrix\Main\Config\Option```
+
+```get($moduleId,$name,$default="",$siteId=false)```	
+```set($moduleId,$name,$value="",$siteId=false)```
+```delete($moduleId,$filter=array())```
