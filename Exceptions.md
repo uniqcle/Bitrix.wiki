@@ -62,3 +62,12 @@
 </details>
 
 ## Exceptions in Modules/Components
+
+```php
+$path=$this->GetPath()."/install/components";
+
+        if(\Bitrix\Main\IO\Directory::isDirectoryExists($path))
+            CopyDirFiles($path, $_SERVER["DOCUMENT_ROOT"]."/bitrix/components", true, true);
+        else
+            throw new \Bitrix\Main\IO\InvalidPathException($path);
+```
