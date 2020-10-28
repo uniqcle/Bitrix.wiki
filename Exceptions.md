@@ -5,7 +5,7 @@
 У данного класса есть не переопределяемые методы ```getMessage()```, ```getCode()```, ```getFile()```, ```getLine()```, ```getTrace()```, ```getTraceAsString()```, а так же переопределяемый метод ```__toString()```.
 
 <details> 
-<summary> \Exception </summary> 
+<summary> Готовые классы исключений Bitrix Framework </summary> 
 
 ```
 \Exception
