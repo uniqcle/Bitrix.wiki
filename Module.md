@@ -2,7 +2,7 @@
 * [Installing](https://github.com/uniqcle/Bitrix/wiki/Module#installing)
 * [Set/Get in ```.settings.php```](https://github.com/uniqcle/Bitrix/wiki/Module#setget-in-settingsphp)
 * [```checkModules()``` in component](https://github.com/uniqcle/Bitrix/wiki/Module#checkmodules-in-component)
-* [```option.php```](https://github.com/uniqcle/Bitrix/wiki/Module#options-page)
+* [```option.php```](https://github.com/uniqcle/Bitrix/wiki/Module#optionphp)
 
 ## File Structure
 ```
