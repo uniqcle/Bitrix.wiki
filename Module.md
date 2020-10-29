@@ -2,7 +2,7 @@
 * [Installing](https://github.com/uniqcle/Bitrix/wiki/Module#installing)
 * [Set/Get in ```.settings.php```](https://github.com/uniqcle/Bitrix/wiki/Module#setget-in-settingsphp)
 * [```checkModules()``` in component](https://github.com/uniqcle/Bitrix/wiki/Module#checkmodules-in-component)
-* [```option.php```](https://github.com/uniqcle/Bitrix/wiki/Module#optionphp)
+* [```options.php```](https://github.com/uniqcle/Bitrix/wiki/Module#optionphp)
 
 ## File Structure
 ```
@@ -681,12 +681,11 @@ $module_id = 'uniqcle.d7'; //обязательно, иначе права до�
 Loc::loadMessages($_SERVER["DOCUMENT_ROOT"].BX_ROOT."/modules/main/options.php");
 Loc::loadMessages(__FILE__);
 
-/*
-if ($APPLICATION->GetGroupRight($module_id)<"S")
-{
+// Проверяем доступ к настройкам модуля, кот. дана группе которой принадлежит текущ. пользователь. Вернет букву
+if ($APPLICATION->GetGroupRight($module_id)<"S"){
     $APPLICATION->AuthForm(Loc::getMessage("ACCESS_DENIED"));
 }
-*/
+
 
 \Bitrix\Main\Loader::includeModule($module_id);
 
@@ -842,7 +841,9 @@ $tabControl->Begin(); // Открываем форму
     endforeach;
 
     $tabControl->BeginNextTab(); // Вывод следующей вкладки
-    //...
+
+    //Добавляем управление правами доступа
+    require_once($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/admin/group_rights.php");
 
 
     $tabControl->Buttons(); ?>
@@ -853,6 +854,84 @@ $tabControl->Begin(); // Открываем форму
 <? $tabControl->End(); // Закрываем форму ?>
 ```
 
+
+</details>
+
+## Rights
+
+```php
+...
+// Проверяем доступ к настройкам модуля, кот. дана группе которой принадлежит текущ. пользователь. Вернет букву
+if ($APPLICATION->GetGroupRight($module_id)<"S"){
+    $APPLICATION->AuthForm(Loc::getMessage("ACCESS_DENIED"));
+}
+```
+```Группы пользователя```->```Доступы``` меняет уровень доступа к модулю. 
+
+```
+- Доступ закрыт
+- Доступ к компонентам // Отображает результат работы компонента
+- Изменение настроек доступа
+- Полный доступ
+```
+Если у группы, напр. "редакторы" уровень доступа к компонентам, то при наличии в коде компонента проверки, работа будет отображена для данной группы
+```php
+if($APPLICATION->GetGroupRight("uniqcle.d7")<"K"){
+            ShowError(Loc::getMessage("ACCESS_DENIED"));
+        } else {
+            $this->arResult = $this->var1();
+            $this->includeComponentTemplate();
+        }
+```
+
+<details> 
+<summary> Класс компонента с проверкой уровня доступа </summary> 
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+
+class d7Right extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        $arResult='У вас есть доступ к компоненту и здесь может быть ваш исполняемый код';
+
+        return $arResult;
+    }
+
+    public function executeComponent()
+    {
+        global $APPLICATION;
+
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        if($APPLICATION->GetGroupRight("uniqcle.d7")<"K")
+        {
+            ShowError(Loc::getMessage("ACCESS_DENIED"));
+        }
+        else
+        {
+            $this->arResult = $this->var1();
+
+            $this->includeComponentTemplate();
+        }
+    }
+}
+```
 
 </details>
 
