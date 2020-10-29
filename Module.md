@@ -817,9 +817,11 @@ if ($request->isPost() && $request['save'] && check_bitrix_sessid())
             $optionName = $arOption[0];
             $optionValue = $request->getPost($optionName);
             Option::set($module_id, $optionName, is_array($optionValue) ? implode(",", $optionValue):$optionValue);
-        }
 
+        }
     }
+    CAdminMessage::ShowMessage(array("MESSAGE" => "Значения сохранены", "TYPE" => "OK"));
+    //LocalRedirect($APPLICATION->GetCurPage()."?mid=".$module_id."&lang=".LANG);
 
 }
 
