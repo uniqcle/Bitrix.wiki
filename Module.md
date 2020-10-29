@@ -147,7 +147,6 @@ Utils::doany();
 > ```local/modules/uniqcle.d7/install/index.php``` 
 
 ```php
-
 use \Bitrix\Main\Localization\Loc;
 use \Bitrix\Main\Config as Conf;
 use \Bitrix\Main\Config\Option;
@@ -205,13 +204,14 @@ Class uniqcle_d7 extends CModule {
 
     function InstallDB($install_wizard = true)
     {
-        //RegisterModule("uniqcle.d7");
+        //RegisterModule($this->MODULE_ID);
         return true;
     }
 
     function UnInstallDB($arParams = Array())
     {
-        // UnRegisterModule("uniqcle.d7");
+        //UnRegisterModule($this->MODULE_ID);
+        Option::delete($this->MODULE_ID);
         return true;
     }
 
@@ -656,3 +656,200 @@ get($moduleId,$name,$default="",$siteId=false)
 set($moduleId,$name,$value="",$siteId=false)
 delete($moduleId,$filter=array())
 ```
+```php
+use \Bitrix\Main\Config\Option;
+...
+echo Option::get('uniqcle.d7', "field_list");
+...
+function UnInstallDB($arParams = Array())
+    {
+        Option::delete($this->MODULE_ID);
+        return true;
+    }
+```
+
+<details> 
+<summary> Отображение и запись options.php </summary> 
+
+```php
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\Config\Option;
+
+$module_id = 'uniqcle.d7'; //обязательно, иначе права доступа не работают!
+
+// Для того чтобы использовать языковые константы главного модуля
+Loc::loadMessages($_SERVER["DOCUMENT_ROOT"].BX_ROOT."/modules/main/options.php");
+Loc::loadMessages(__FILE__);
+
+/*
+if ($APPLICATION->GetGroupRight($module_id)<"S")
+{
+    $APPLICATION->AuthForm(Loc::getMessage("ACCESS_DENIED"));
+}
+*/
+
+\Bitrix\Main\Loader::includeModule($module_id);
+
+$request = \Bitrix\Main\HttpApplication::getInstance()->getContext()->getRequest();
+
+// Выборка групп
+$groups = array();
+$z = CGroup::GetList(($v1=""), ($v2=""), array("ACTIVE"=>"Y", "ADMIN"=>"N", "ANONYMOUS"=>"N"));
+while($zr = $z->Fetch())
+{
+    $groups[$zr["ID"]] = $zr["NAME"]." [".$zr["ID"]."]";
+}
+
+
+#Описание опций
+$aTabs = array(
+    array(
+        'DIV' => 'edit1', // id ячейки
+        'TAB' => Loc::getMessage('UNIQCLE_D7_TAB_SETTINGS'),
+        'OPTIONS' =>  array(
+
+            // СТРОКИ, ТЕКСТ
+            Loc::getMessage('UNIQCLE_D7_TAB_STRINGS'),
+
+            array('field_line',                                    // Ключ под которым будет сохраняться опция
+                  Loc::getMessage('UNIQCLE_D7_FIELD_LINE_TITLE'),  // Подпись поля
+                  '',                                              // Значение по умолчанию
+                  array('text', 10)),                              // Описывает поле формы
+
+            array('field_line1',
+                  Loc::getMessage('UNIQCLE_D7_FIELD_LINE_TITLE'),
+                  'default',
+                  array('text', 10),
+                  '',
+                  'поясняющий текст'),
+
+            array('field_line2',
+                  Loc::getMessage('UNIQCLE_D7_FIELD_LINE_TITLE'),
+                  'default',
+                  array('text', 10),
+                  'Y'),                                            // readonly
+
+            // пароль
+            array('field_password', Loc::getMessage('UNIQCLE_D7_FIELD_PASSWORD_TITLE'),
+                  '',
+                  array('password', 10)),
+            // Текстовая область
+            array('field_text', Loc::getMessage('UNIQCLE_D7_FIELD_TEXT_TITLE'),
+                  '',
+                  array('textarea', 10, 50)),
+
+            Loc::getMessage('UNIQCLE_D7_TAB_LISTS_CHECKBOX'),  // Списки, чекбоксы
+
+            // SELECT, MULTISELECT
+            array('field_list',
+                  Loc::getMessage('UNIQCLE_D7_FIELD_MULTILIST_TITLE'),
+                  '',                                         // Выбранное значение по умолч. var2
+                  array('multiselectbox',
+                        $groups)
+            ),
+            array('field_list', Loc::getMessage('UNIQCLE_D7_FIELD_LIST_TITLE'),
+                  'var2',
+                  array('selectbox',
+                        array('var1'=>'Первый',
+                              'var2'=>'Второй',
+                              'var3'=>'Третий',
+                              'var4'=>'Четвертый'))
+            ),
+            array("field_checkbox_clicked",
+                  'Подпись чекбокс',
+                  "",                                       // Отмеченная галка Y
+                        array("checkbox",
+                             '',
+                             'onclick="alert(\'testing\');"')
+            ),
+            array("field_checkbox_inactive",
+                  'Подпись чекбокс',
+                  "",
+                  array("checkbox"),
+                  'Y'                                      // Флаг неактивности
+            ),
+
+            // СТАТИЧЕСКИЙ ТЕКСТ, HTML, ПОДПИСИ
+            Loc::getMessage('UNIQCLE_D7_STATIC_TEXT'),
+
+            array("field_statictxt",
+                  'Подпись текст:',
+                  "текст по <b>умолч.</b>",
+                  array("statictext")
+            ),
+
+            array("field_statictxt",
+                  'Подпись html:',
+                  "текст по <b>умолч.</b>",
+                  array("statichtml")
+            ),
+
+            array("note" => "Поясняющий текст")
+
+
+        )
+    ),
+    array(
+        "DIV" => "edit2",
+        "TAB" => Loc::getMessage("MAIN_TAB_RIGHTS"),
+        "TITLE" => Loc::getMessage("MAIN_TAB_TITLE_RIGHTS")
+    ),
+);
+
+#СОХРАНЕНИЕ
+// Проверяем была ли передача методом пост, была ли передана переменная save, а также актуальность сессии
+if ($request->isPost() && $request['save'] && check_bitrix_sessid())
+{
+
+    foreach ($aTabs as $aTab)
+    {
+        foreach ((array)$aTab['OPTIONS'] as $arOption)
+        {
+            if (!is_array($arOption)) //Исключаем разделения настроек в одной вкладке
+                continue;
+
+            if ($arOption['note']) //Исключаем  уведомление с подсветкой
+                continue;
+
+            // __AdmSettingsSaveOption($module_id, $arOption);  // Сохраняет не пустые значения
+
+            // или так, но сохраняет и пустые
+            $optionName = $arOption[0];
+            $optionValue = $request->getPost($optionName);
+            Option::set($module_id, $optionName, is_array($optionValue) ? implode(",", $optionValue):$optionValue);
+        }
+
+    }
+
+}
+
+#ВИЗУАЛЬНЫЙ ВЫВОД
+$tabControl = new CAdminTabControl('tabControl', $aTabs); // id формы, вкладки
+
+$tabControl->Begin(); // Открываем форму
+?>
+<form method='post' action='<?echo $APPLICATION->GetCurPage()?>?mid=<?=htmlspecialcharsbx($request['mid'])?>&amp;lang=<?=$request['lang']?>' name='uniqcle_d7_settings'>
+
+    <?php
+    foreach ($aTabs as $aTab):
+        if($aTab['OPTIONS']):
+            $tabControl->BeginNextTab();      // Завершает предыдущую закладку, если она есть, и начинает следующую.
+            __AdmSettingsDrawList($module_id, $aTab['OPTIONS']);
+
+        endif;
+    endforeach;
+
+    $tabControl->BeginNextTab(); // Вывод следующей вкладки
+    //...
+
+
+    $tabControl->Buttons(); ?>
+    <input type="submit" name="save" value="<?echo GetMessage('MAIN_SAVE')?>">
+    <input type="reset" name="reset" value="<?echo GetMessage('MAIN_RESET')?>">
+    <?=bitrix_sessid_post();?>
+</form>
+<? $tabControl->End(); // Закрываем форму ?>
+```
+
+
+</details>
