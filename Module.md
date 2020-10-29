@@ -646,7 +646,7 @@ class D7Class extends CBitrixComponent
     }
 }
 ```
-## Options page
+## ```option.php```
 
 > Хранение в БД, таблица ```b_option```
 
