@@ -2,9 +2,10 @@
 
 > ```Сущность``` - совокупность коллекции объектов, с присущей базовой низкоуровневой логикой. 1 сущность описывает одну таблицу в БД и связь с другими сущностями. 
 
-```php
-// Type's Fields
+<details> 
+<summary> Type's Fields </summary> 
 
+```php
 DataField       // Дата
  DatetimeField  // Дата и время
 BooleanField    // true/false
@@ -16,7 +17,8 @@ StringField     // Строка
 ```
 
 <details> 
-<summary> class BookTable </summary> 
+
+<summary> 1. Creating Entity Class (BookTable) </summary> 
 
 > ```local/modules/uniqcle.d7/lib/book.php```
 
@@ -72,6 +74,11 @@ class BookTable extends Entity\DataManager
 }
 ```
 
+
+</details>
+
+<details> 
+<summary> 2. Creating Entity in DB </summary> 
 
 </details>
 
