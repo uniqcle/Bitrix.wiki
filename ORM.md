@@ -1,4 +1,4 @@
-## Entity
+## Entity Intro
 
 > ```Сущность``` - совокупность коллекции объектов, с присущей базовой низкоуровневой логикой. 1 сущность описывает одну таблицу в БД и связь с другими сущностями. 
 
@@ -79,7 +79,32 @@ class BookTable extends Entity\DataManager
 </details>
 
 <details> 
-<summary> 2. Creating Entity in DB </summary> 
+<summary> 2. Creating DB Table/ Drop Table </summary> 
+
+```php
+...
+    function InstallDB($install_wizard = true){
+        Loader::includeModule($this->MODULE_ID);
+
+        //Проверяем существует ли таблица в БД
+        if(!Application::getConnection()->                                     // В качестве параметра может быть \Academy\D7\BookTable::getConnectionName()
+            isTableExists( Base::getInstance('\Uniqcle\D7\BookTable')->getDBTableName() )){
+
+            Base::getInstance('\Uniqcle\D7\BookTable')->createDbTable(); // При описании ORM-сущности, создает таблицу в БД
+            }
+    }
+
+    function UnInstallDB($arParams = Array()){
+
+        Loader::includeModule($this->MODULE_ID);
+
+        Application::getConnection()->   // В качестве параметра \Academy\D7\BookTable::getConnectionName()
+        queryExecute('drop table if exists '.Base::getInstance('\Uniqcle\D7\BookTable')->getDBTableName());
+
+        Option::delete($this->MODULE_ID);
+    }
+...
+```
 
 </details>
 
