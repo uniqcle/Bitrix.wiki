@@ -113,6 +113,8 @@ class BookTable extends Entity\DataManager
 
 </details>
 
+## Operations
+
 ### ```getList```
 
 ```php
