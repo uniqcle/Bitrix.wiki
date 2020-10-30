@@ -1,5 +1,9 @@
 * [Entity Intro]()
-* [CRUD Operations]()
+* CRUD Operations
+  * [```add```]()
+  * [```update```]()
+  * [```delete```]()
+  * [```getList```]()
 
 ### Entity Intro
 
