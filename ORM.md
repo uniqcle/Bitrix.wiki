@@ -250,6 +250,11 @@ class d7OrmAdd extends CBitrixComponent
 <summary> \Uniqcle\D7\BookTable::update() </summary> 
 
 ```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
 class d7OrmUpdate extends CBitrixComponent
 {
 
