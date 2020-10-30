@@ -4,7 +4,7 @@
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
-* Validators
+* [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
 
 ### Entity Intro
 
