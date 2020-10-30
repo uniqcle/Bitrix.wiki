@@ -203,17 +203,25 @@ Class uniqcle_d7 extends CModule {
             return dirname(__DIR__);
     }
 
-    function InstallDB($install_wizard = true)
-    {
-        //RegisterModule($this->MODULE_ID);
-        return true;
+    function InstallDB($install_wizard = true){
+        Loader::includeModule($this->MODULE_ID);
+
+        //Проверяем существует ли таблица в БД
+        if(!Application::getConnection()->                                     // В качестве параметра может быть \Academy\D7\BookTable::getConnectionName()
+            isTableExists( Base::getInstance('\Uniqcle\D7\BookTable')->getDBTableName() )){
+
+            Base::getInstance('\Uniqcle\D7\BookTable')->createDbTable(); // При описании ORM-сущности, создает таблицу в БД
+            }
     }
 
-    function UnInstallDB($arParams = Array())
-    {
-        //UnRegisterModule($this->MODULE_ID);
+    function UnInstallDB($arParams = Array()){
+
+        Loader::includeModule($this->MODULE_ID);
+
+        Application::getConnection()->   // В качестве параметра \Academy\D7\BookTable::getConnectionName()
+        queryExecute('drop table if exists '.Base::getInstance('\Uniqcle\D7\BookTable')->getDBTableName());
+
         Option::delete($this->MODULE_ID);
-        return true;
     }
 
     function InstallEvents()
@@ -280,7 +288,7 @@ Class uniqcle_d7 extends CModule {
         {
             \Bitrix\Main\ModuleManager::registerModule($this->MODULE_ID);   // Регистрация модуля
 
-            // $this->InstallDB();     // Создаются таблицы в БД
+            $this->InstallDB();     // Создаются таблицы в БД
             $this->InstallEvents();   // Регистрация обработчиков
             $this->InstallFiles();    // Копирование файлов
 
@@ -342,10 +350,10 @@ Class uniqcle_d7 extends CModule {
         return array(
             "reference_id" => array("D","K","S","W"),
             "reference" => array(
-                "[D] ".Loc::getMessage("ACADEMY_D7_DENIED"),
-                "[K] ".Loc::getMessage("ACADEMY_D7_READ_COMPONENT"),
-                "[S] ".Loc::getMessage("ACADEMY_D7_WRITE_SETTINGS"),
-                "[W] ".Loc::getMessage("ACADEMY_D7_FULL"))
+                "[D] ".Loc::getMessage("UNIQCLE_D7_DENIED"),          // Доступ закрыт
+                "[K] ".Loc::getMessage("UNIQCLE_D7_READ_COMPONENT"), // Доступ к компонентам, видеть результат работы компонента
+                "[S] ".Loc::getMessage("UNIQCLE_D7_WRITE_SETTINGS"), // Доступ к настройкам модуля
+                "[W] ".Loc::getMessage("UNIQCLE_D7_FULL"))           // Полный доступ
         );
     }
 }
