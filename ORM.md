@@ -2,7 +2,7 @@
 * CRUD Operations
   * [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add)
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
-  * [```delete```]()
+  * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```]()
 
 ### Entity Intro
