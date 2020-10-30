@@ -237,6 +237,69 @@ class d7OrmAdd extends CBitrixComponent
 
 </details>
 
+#### ```update()```
+
+```php
+  //Обновление записи. Обновляется только название. (нужно указать верный id)
+  $result = BookTable::update(1, array(
+     'NAME' => 'Книга для теста измененная',
+  ));
+```
+
+<details> 
+<summary> \Uniqcle\D7\BookTable::update() </summary> 
+
+```php
+class d7OrmUpdate extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        //Обновление записи. Обновляется только название. (нужно указать верный id)
+        $result = BookTable::update(1, array(
+            'NAME' => 'Книга для теста измененная',
+        ));
+
+        return $result;
+    }
+
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $result = $this->var1();
+
+        if ($result->isSuccess())
+        {
+            $id = $result->getId();
+            $this->arResult='Запись изменена с id: '.$id;
+        }
+        else
+        {
+            $error=$result->getErrorMessages();
+            $this->arResult='Произошла ошибка при изменении: <pre>'.var_export($error,true).'</pre>';
+        }
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+</details>
+
 ### ```getList```
 
 ```php
