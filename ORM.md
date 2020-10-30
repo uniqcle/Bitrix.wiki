@@ -1,7 +1,7 @@
 * [Entity Intro]()
 * [Operations]()
 
-## Entity Intro
+### Entity Intro
 
 > ```Сущность``` - совокупность коллекции объектов, с присущей базовой низкоуровневой логикой. 1 сущность описывает одну таблицу в БД и связь с другими сущностями. 
 
@@ -116,7 +116,7 @@ class BookTable extends Entity\DataManager
 
 </details>
 
-## Operations
+### Operations ```add```, ```update```, ```delete```
 
 #### ```add()```
 
