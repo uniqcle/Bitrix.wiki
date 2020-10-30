@@ -116,7 +116,7 @@ class BookTable extends Entity\DataManager
 
 </details>
 
-### Operations ```add```, ```update```, ```delete```
+### CRUD Operations ```add```, ```update```, ```delete```
 
 #### ```add()```
 
