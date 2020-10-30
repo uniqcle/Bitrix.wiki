@@ -4,6 +4,7 @@
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
+* Validators
 
 ### Entity Intro
 
@@ -420,6 +421,64 @@ while($row = $result->fetch() ){
 ```
 </details>
 
+#### Validators
+
+> В методе ```getMap()``` при создании сущности, добавляем параметр ```validation```
+
+> standard validators 
+
+```Entity\Validator\RegExp``` – check by regular expression,
+
+```Entity\Validator\Length``` – check the minimum/maximum line length,
+
+```Entity\Validator\Range``` – check the minimum/maximum number value,
+
+```Entity\Validator\Unique``` – check the uniqueness of a value.
+
+```php
+   // ISBN
+   new Entity\StringField('ISBN', array(
+     'required' => true,
+     'column_name' => 'ISBNCODE',
+     'validation' => function() {
+           return array(
+              new Entity\Validator\Unique,
+           );
+      }
+   )),
+```
+
+Свой валидатор с возвращаемой callback-функцией. 
+
+```php
+     ...
+     // ISBN
+     new Entity\StringField('ISBN', array(
+                'required' => true,
+                'column_name' => 'ISBNCODE',
+                'validation' => function() {
+                    return array(
+                        new Entity\Validator\Unique,
+
+                        function ($value, $primary, $row, $field) {
+                            // value - значение поля
+                            // primary - массив с первичным ключом, в данном случае [ID => 1]
+                            // row - весь массив данных, переданный в ::add или ::update
+                            // field - объект валидируемого поля - Entity\StringField('ISBN', ...)
+
+                            $clean = str_replace(array('-',' '), '', $value);
+
+                            if (preg_match('/^\d{1,13}$/', $clean)){
+                                return true;
+                            } else {
+                                return 'Код ISBN должен содержать не более 13 цифр, разделенных дефисом или пробелами';
+                            }
+                        }
+                    );
+                }
+            )),
+...
+```
 
 ### Creating Entity
 ```https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7278&LESSON_PATH=7252.7278```
