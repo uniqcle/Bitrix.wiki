@@ -1,4 +1,4 @@
-* [Entity Intro]()
+* [Entity Intro](https://github.com/uniqcle/Bitrix/wiki/ORM#entity-intro)
 * CRUD Operations
   * [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add)
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
