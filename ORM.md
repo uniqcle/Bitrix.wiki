@@ -2,6 +2,19 @@
 
 > ```Сущность``` - совокупность коллекции объектов, с присущей базовой низкоуровневой логикой. 1 сущность описывает одну таблицу в БД и связь с другими сущностями. 
 
+```php
+// Type's Fields
+
+DataField       // Дата
+ DatetimeField  // Дата и время
+BooleanField    // true/false
+IntegerField    // Целое число
+FloatField      // Число
+EnumField	// Значение из списка
+StringField     // Строка
+ TextField      // Текст
+```
+
 <details> 
 <summary> class BookTable </summary> 
 
