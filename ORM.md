@@ -478,7 +478,7 @@ array (
 )
 ```
 
-Свой валидатор с возвращаемой callback-функцией. 
+<details> <summary> Свой валидатор с возвращаемой callback-функцией </summary> 
 
 ```php
      ...
@@ -509,6 +509,8 @@ array (
             )),
 ...
 ```
+
+</details>
 
 ### Creating Entity
 ```https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7278&LESSON_PATH=7252.7278```
