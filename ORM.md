@@ -368,7 +368,7 @@ class d7OrmDelete extends CBitrixComponent
 
 </details>
 
-### ```getList```
+#### ```getList```
 
 ```php
 BookTable::getList(array(
@@ -416,14 +416,6 @@ while($row = $result->fetch() ){
 ```
 </details>
 
-### ```delete```
-```$result = \My\Module\MyTable::delete($id);```
-
-```php
-\Bitrix\Main\GroupTable::delete([
-    "ID" => 10
-]);
-```
 
 ### Creating Entity
 ```https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7278&LESSON_PATH=7252.7278```
