@@ -115,7 +115,7 @@ class BookTable extends Entity\DataManager
 
 ## Operations
 
-### ```\Uniqcle\D7\BookTable::add()```
+#### ```\Uniqcle\D7\BookTable::add()```
 
 ```php
 function var1()
