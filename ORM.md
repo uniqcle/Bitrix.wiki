@@ -1,5 +1,5 @@
 * [Entity Intro]()
-* [Operations]()
+* [CRUD Operations]()
 
 ### Entity Intro
 
