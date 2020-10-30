@@ -65,8 +65,29 @@ class BookTable extends Entity\DataManager
             // ISBN
             new Entity\StringField('ISBN', array(
                 'required' => true,
-                'column_name' => 'ISBNCODE'
+                'column_name' => 'ISBNCODE',
+                'validation' => function() {
+                    return array(
+                        new Entity\Validator\Unique,
+
+                        function ($value, $primary, $row, $field) {
+                            // value - значение поля
+                            // primary - массив с первичным ключом, в данном случае [ID => 1]
+                            // row - весь массив данных, переданный в ::add или ::update
+                            // field - объект валидируемого поля - Entity\StringField('ISBN', ...)
+
+                            $clean = str_replace(array('-',' '), '', $value);
+
+                            if (preg_match('/^\d{1,13}$/', $clean)){
+                                return true;
+                            } else {
+                                return 'Код ISBN должен содержать не более 13 цифр, разделенных дефисом или пробелами';
+                            }
+                        }
+                    );
+                }
             )),
+
             // ФИО Автора
             new Entity\StringField('AUTHOR'),
             // Дата и время поступления книги в магазин
