@@ -16,7 +16,7 @@ StringField     // Строка
  TextField      // Текст
 ```
 
-<details> 
+</details> 
 
 <summary> 1. Creating Entity Class (BookTable) </summary> 
 
