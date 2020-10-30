@@ -3,7 +3,7 @@
   * [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add)
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
-  * [```getList```]()
+  * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
 
 ### Entity Intro
 
