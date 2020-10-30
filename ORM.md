@@ -35,12 +35,12 @@ use \Bitrix\Main\Type;
 class BookTable extends Entity\DataManager
 {
     public static function getTableName(){
-        return 'b_uniqcle_d7_book';
+        return 'b_book';
     }
 
     // Возвращает имя подключения к БД
     /*public static function getConnectionName(){
-        return 'default';
+        return 'localhost';
     }*/
 
     public static function getMap(){
@@ -66,7 +66,10 @@ class BookTable extends Entity\DataManager
             // ФИО Автора
             new Entity\StringField('AUTHOR'),
             // Дата и время поступления книги в магазин
-            new Entity\DatetimeField('TIME_ARRIVAL'),
+            new Entity\DatetimeField('TIME_ARRIVAL', array(
+                'required' => true,
+                'default_value' => Type\DateTime
+            )),
             // Описание книги
             new Entity\TextField('DESCRIPTION'),
             // Сколько лет книги
