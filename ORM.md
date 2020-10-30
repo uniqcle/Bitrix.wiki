@@ -81,6 +81,8 @@ class BookTable extends Entity\DataManager
 <details> 
 <summary> 2. Creating DB Table/ Drop Table </summary> 
 
+> ```local/modules/uniqcle.d7/install/index.php```
+
 ```php
 ...
     function InstallDB($install_wizard = true){
