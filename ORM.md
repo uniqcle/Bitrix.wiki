@@ -1,6 +1,6 @@
 * [Entity Intro]()
 * CRUD Operations
-  * [```add```]()
+  * [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add)
   * [```update```]()
   * [```delete```]()
   * [```getList```]()
