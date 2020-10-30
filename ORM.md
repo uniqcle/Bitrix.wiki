@@ -68,7 +68,7 @@ class BookTable extends Entity\DataManager
             // Дата и время поступления книги в магазин
             new Entity\DatetimeField('TIME_ARRIVAL', array(
                 'required' => true,
-                'default_value' => Type\DateTime
+                'default_value' => new Type\DateTime
             )),
             // Описание книги
             new Entity\TextField('DESCRIPTION'),
