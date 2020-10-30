@@ -115,6 +115,25 @@ class BookTable extends Entity\DataManager
 
 ## Operations
 
+### ```\Uniqcle\D7\BookTable::add()```
+
+```php
+function var1()
+    {
+        $result = BookTable::add(array(
+            'NAME' => 'Название книги',
+            'RELEASED' => '2020',
+            'ISBN' => '978-0321127426',
+            'AUTHOR' => 'ФИО',
+            'TIME_ARRIVAL' => new Type\DateTime('04.09.2015 00:00:00'),
+            'DESCRIPTION' => 'Описание книги'
+        ));
+
+        return $result;
+    }
+```
+
+
 ### ```getList```
 
 ```php
