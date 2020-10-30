@@ -18,6 +18,7 @@ StringField     // Строка
 
 </details> 
 
+<details> 
 <summary> 1. Creating Entity Class (BookTable) </summary> 
 
 > ```local/modules/uniqcle.d7/lib/book.php```
