@@ -608,6 +608,54 @@ class MyClass  // класс обработчика события
 
 > Регистрация обработчика при установке модуля
  
+```php
+//local/modules/academy.event/install/index.php
+...
+    function InstallEvents()
+    {
+        // Регистрация обработчика на событие добавления книги
+        \Bitrix\Main\EventManager::getInstance()->registerEventHandler(
+            'uniqcle.d7',                    // id модуля, к кот. относится событие
+            '\Uniqcle\D7\Book::OnBeforeAdd', // id события, обработчик кот. мы будем регистрировать
+            $this->MODULE_ID,                // id модуля, к которому относится регистрируемый обработчик
+            '\Academy\Event\Event',          // класс где лежит обработчик
+            'eventHandler'                   // обработчик события
+        );
+    }
+
+    function UnInstallEvents()
+    {
+        // Снятия обработчика события
+        \Bitrix\Main\EventManager::getInstance()->unRegisterEventHandler(
+            'uniqcle.d7',
+            '\Uniqcle\D7\Book::OnBeforeAdd',
+            $this->MODULE_ID,
+            '\Academy\Event\Event',
+            'eventHandler');
+    }
+...
+```
+```php
+//local/modules/academy.event/lib/event.php
+namespace Academy\Event;
+
+class event
+{
+    static public function eventHandler(\Bitrix\Main\Entity\Event $event)
+    {
+        $fields = $event->getParameter("fields");
+        echo'<pre>';
+        echo'Обработчик события из модуля academy.event
+        ';
+        var_dump($fields);
+        echo'</pre>';
+    }
+}
+```
+
+> Регистрация обработчика при создании ORM сущности
+
+
 
 ### DOC
 ```https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=4803&LESSON_PATH=3913.3516.5748.4803```
