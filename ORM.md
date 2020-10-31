@@ -5,6 +5,7 @@
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
+* [Handlers]()
 
 ### Entity Intro
 
@@ -511,6 +512,11 @@ array (
 ```
 
 </details>
+
+### Handlers
+
+```https://github.com/uniqcle/Bitrix/wiki/AddEventHandler#d7```
+
 
 ### Creating Entity
 ```https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7278&LESSON_PATH=7252.7278```
