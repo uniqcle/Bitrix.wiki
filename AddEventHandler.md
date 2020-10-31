@@ -177,6 +177,7 @@ class User
 }
 ```
 
+> [ORM Events](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
 
 
 ## Example
