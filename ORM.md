@@ -522,7 +522,7 @@ onBeforeUpdate/onUpdate/onAfterUpdate
 onBeforeDelete/onDelete/onAfterDelete
 ```
 
-> Стандартные события 
+#### Стандартные события 
 
 ```php
 // init.php
@@ -588,7 +588,7 @@ function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
 
 </details>
 
-> Со своим классом в ```init.php```
+#### Со своим классом в ```init.php```
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -606,7 +606,7 @@ class MyClass  // класс обработчика события
 }
 ```
 
-> Регистрация обработчика при установке модуля
+#### Регистрация обработчика при установке модуля
  
 ```php
 //local/modules/academy.event/install/index.php
@@ -653,7 +653,7 @@ class event
 }
 ```
 
-> Регистрация обработчика при создании ORM сущности
+#### Регистрация обработчика при создании ORM сущности
 
 
 
