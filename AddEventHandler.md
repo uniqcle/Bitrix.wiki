@@ -133,7 +133,7 @@ class MyHandlers
 
 ## D7
 
-> ```init.php```
+> Стандартное событие
 
 ```php
 use Bitrix\Main;
@@ -146,7 +146,7 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 }
 ```
 
-> ```init.php``` со своим классом-обработчиком
+> Событие со своим классом-обработчиком
 
 Предварительно загружаем свои классы в ```autoload```
 
@@ -163,7 +163,7 @@ $handler->addEventHandler("main","OnBeforeUserUpdate",
 );
 ```
 
-> ```/local/php_interface/skillbox/class/User.php```
+```/local/php_interface/skillbox/class/User.php```
 
 ```php
 namespace Skillbox;
