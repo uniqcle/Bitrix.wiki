@@ -132,13 +132,8 @@ class MyHandlers
 </details>
 
 ## D7
-Унифицированные события
-```
-onBeforeAdd/onAdd/onAfterAdd
-onBeforeUpdate/onUpdate/onAfterUpdate
-onBeforeDelete/onDelete/onAfterDelete
-```
 
+> ```init.php```
 
 ```php
 use Bitrix\Main;
@@ -151,20 +146,10 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 }
 ```
 
-<details> 
-<summary>  со своим классом  </summary>
+> ```init.php``` со своим классом-обработчиком
 
-Добавляем свой класс в ```autoloadProjectClass.php```
-```php
-use Bitrix\Main\Loader;
+Предварительно загружаем свои классы в ```autoload```
 
-Loader::registerAutoLoadClasses(null, [
-	#Класс с NAMESPACE -> файл с классом
-	'\Skillbox\Catalog' => '/local/php_interface/skillbox/class/Catalog.php',
-        '\Skillbox\User' => '/local/php_interface/skillbox/class/User.php',
-]);
-```
-Добавляем свой обработчик
 ```php
 use Bitrix\Main\EventManager;
 
@@ -177,7 +162,9 @@ $handler->addEventHandler("main","OnBeforeUserUpdate",
        )
 );
 ```
-свой класс
+
+> ```/local/php_interface/skillbox/class/User.php```
+
 ```php
 namespace Skillbox;
 
@@ -185,62 +172,12 @@ class User
 {
     public function OnBeforeUserUpdateHandler(&$arFields){
 
-        file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($arFields, true)."\n\r", FILE_APPEND );
+        //file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($arFields, true)."\n\r", FILE_APPEND );
     }
 }
 ```
 
-</details>
 
-<details> 
-<summary>  ORM  </summary>
-
-> Добавление
-
-```php
-// в коде
-\Bitrix\Main\GroupTable::add([
-    'NAME' => 'название группы',
-    'DESCRIPTION' => 'описание группы'
-]);
-
-// в init 
-use Bitrix\Main\EventManager;
-
-$handler = EventManager::getInstance();
-$handler->addEventHandler(
-    'main',                             // id модуля
-    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статического метода
-    'onBeforeAddHandler'               // имя метода-обработчика
-);
-
-function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
-    $fields = $event->getParameters("fields");
-    pre($fields);
-}
-```
-
-> удаление
-
-```php
-// в коде
-\Bitrix\Main\GroupTable::delete([
-    "ID" => 16
-]);
-// в обработчике
-$handler->addEventHandler(
-    'main',
-    '\Bitrix\Main\Group::onAfterDelete',
-    'onAfterDeleteHandler'
-);
-
-function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
-    $primary = $event->getParameters("primary"); // primary ключ удаляемого объекта. Только он передается в события D7
-//    file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($primary, true)."\n\r", FILE_APPEND | LOCK_EX);
-}
-```
-
-</details>
 
 ## Example
 
