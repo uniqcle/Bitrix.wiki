@@ -60,6 +60,37 @@ Loader::includeSharewareModule("intervolga.tips");
 </details>
 
 <details> 
+<summary> Autoload </summary>
+
+> ```init.php```
+
+```php
+...
+#автоподключение классов проекта. Обычно такие пишут для облегчения повторяющихся операций
+require_once(__DIR__ . '/skillbox/autoloadProjectClass.php');
+...
+```
+
+> ```local/php_interface/skillbox/autoloadProjectClass.php```
+
+```php
+use Bitrix\Main\Loader;
+
+Loader::registerAutoLoadClasses(null, [
+	#Класс с NAMESPACE -> файл с классом
+	'\Skillbox\Catalog' => '/local/php_interface/skillbox/class/Catalog.php',
+        '\Skillbox\User' => '/local/php_interface/skillbox/class/User.php',
+]);
+```
+Далее используем в коде
+```php
+use \Skillbox\User
+...
+```
+
+</details>
+
+<details> 
 <summary> Loc::getMessage </summary>
 
 ```php
