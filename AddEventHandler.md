@@ -151,6 +151,7 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 Предварительно загружаем свои классы в ```autoload```
 
 ```php
+// init.php
 use Bitrix\Main\EventManager;
 
 $handler = EventManager::getInstance();
