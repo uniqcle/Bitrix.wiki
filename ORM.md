@@ -23,6 +23,16 @@ EnumField	// Значение из списка
 StringField     // Строка
  TextField      // Текст
 ```
+> SqlExpression
+
+```php
+$result = BookTable::update(1, array(
+            'NAME' => 'Книга для теста измененная1',
+            //'WRITE_COUNT' => new \Bitrix\Main\DB\SqlExpression('?# +1', 'WRITE_COUNT')
+            // 'WRITE_COUNT' => new \Bitrix\Main\DB\SqlExpression( 'NOW()' )
+
+        ));
+```
 
 </details> 
 
