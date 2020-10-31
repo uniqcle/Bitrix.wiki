@@ -535,7 +535,7 @@ $handler->addEventHandler(
 ```
 
 <details> 
-<summary> Добавление  </summary> 
+<summary> onBeforeAdd Event </summary> 
 
 ```php
 // в коде
@@ -563,7 +563,7 @@ function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
 </details>
 
 <details> 
-<summary> Удаление </summary> 
+<summary> onAfterDelete Event </summary> 
 
 ```php
 // в коде
