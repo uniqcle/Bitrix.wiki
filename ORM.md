@@ -443,7 +443,7 @@ while($row = $result->fetch() ){
 ```
 </details>
 
-#### Validators
+### Validators
 
 > В методе ```getMap()``` при создании сущности, добавляем параметр ```validation```
 
