@@ -550,7 +550,7 @@ use Bitrix\Main\EventManager;
 $handler = EventManager::getInstance();
 $handler->addEventHandler(
     'main',                             // id модуля
-    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статического метода
+    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статич. метода
     'onBeforeAddHandler'               // имя метода-обработчика
 );
 
