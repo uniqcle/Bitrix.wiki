@@ -543,7 +543,8 @@ $handler->addEventHandler(
     'NAME' => 'название группы',
     'DESCRIPTION' => 'описание группы'
 ]);
-
+```
+```php
 // в init 
 use Bitrix\Main\EventManager;
 
@@ -570,6 +571,8 @@ function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
 \Bitrix\Main\GroupTable::delete([
     "ID" => 16
 ]);
+```
+```php
 // в обработчике
 $handler->addEventHandler(
     'main',
