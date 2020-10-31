@@ -5,7 +5,7 @@
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
-* [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#handlers)
+* [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
 
 ### Entity Intro
 
@@ -522,10 +522,6 @@ onBeforeUpdate/onUpdate/onAfterUpdate
 onBeforeDelete/onDelete/onAfterDelete
 ```
 
-
-<details> 
-<summary>  ORM  </summary>
-
 > Стандартные события 
 
 ```php
@@ -589,9 +585,10 @@ function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
 
 </details>
 
+> Со своим классом
 
-### Creating Entity
-```https://academy.1c-bitrix.ru/education/?COURSE_ID=85&LESSON_ID=7278&LESSON_PATH=7252.7278```
+
+ 
 
 ### DOC
 ```https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=4803&LESSON_PATH=3913.3516.5748.4803```
