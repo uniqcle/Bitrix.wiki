@@ -588,7 +588,23 @@ function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
 
 </details>
 
-> Со своим классом
+> Со своим классом в ```init.php```
+
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'uniqcle.d7',
+    '\Uniqcle\D7\Book::onBeforeAdd',
+    array('MyClass', 'myOrmEvent') );
+
+class MyClass  // класс обработчика события
+{
+    static public function myOrmEvent(\Bitrix\Main\Entity\Event $event){
+        $fields = $event->getParameter("fields");
+
+       //file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange.log", var_export( $fields, true)."\n\r", FILE_APPEND );
+    }
+}
+```
 
 
  
