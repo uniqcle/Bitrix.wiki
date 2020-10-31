@@ -104,6 +104,22 @@ class BookTable extends Entity\DataManager
             )
         );
     }
+
+    // Регистрация обработчика при установке модуля
+    public static function onBeforeUpdate(Entity\Event $event)
+    {
+        $result = new Entity\EventResult;
+        $data = $event->getParameter("fields");
+
+        if (isset($data['ISBN'])) {
+            $result->addError(new Entity\FieldError(
+                $event->getEntity()->getField('ISBN'),
+                'Запрещено менять ISBN код у существующих книг'
+            ));
+        }
+
+        return $result;
+    }
 }
 ```
 
