@@ -5,7 +5,7 @@
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
-* [Handlers](https://github.com/uniqcle/Bitrix/wiki/ORM#handlers)
+* [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#handlers)
 
 ### Entity Intro
 
@@ -513,9 +513,81 @@ array (
 
 </details>
 
-### Handlers
+### ```addEventHandler()```
 
-```https://github.com/uniqcle/Bitrix/wiki/AddEventHandler#d7```
+Унифицированные события
+```
+onBeforeAdd/onAdd/onAfterAdd
+onBeforeUpdate/onUpdate/onAfterUpdate
+onBeforeDelete/onDelete/onAfterDelete
+```
+
+
+<details> 
+<summary>  ORM  </summary>
+
+> Стандартные события 
+
+```php
+// init.php
+$handler = EventManager::getInstance();
+$handler->addEventHandler(
+    'main',                             // id модуля
+    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статического метода
+    'onBeforeAddHandler'               // имя метода-обработчика
+);
+```
+
+<details> 
+<summary> Добавление  </summary> 
+
+```php
+// в коде
+\Bitrix\Main\GroupTable::add([
+    'NAME' => 'название группы',
+    'DESCRIPTION' => 'описание группы'
+]);
+
+// в init 
+use Bitrix\Main\EventManager;
+
+$handler = EventManager::getInstance();
+$handler->addEventHandler(
+    'main',                             // id модуля
+    '\Bitrix\Main\Group::onBeforeAdd',  // класс с пространством имен без Table и вызов события как статического метода
+    'onBeforeAddHandler'               // имя метода-обработчика
+);
+
+function onBeforeAddHandler(\Bitrix\Main\Entity\Event $event){
+    $fields = $event->getParameters("fields");
+    pre($fields);
+}
+```
+
+</details>
+
+<details> 
+<summary> Удаление </summary> 
+
+```php
+// в коде
+\Bitrix\Main\GroupTable::delete([
+    "ID" => 16
+]);
+// в обработчике
+$handler->addEventHandler(
+    'main',
+    '\Bitrix\Main\Group::onAfterDelete',
+    'onAfterDeleteHandler'
+);
+
+function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
+    $primary = $event->getParameters("primary"); // primary ключ удаляемого объекта. Только он передается в события D7
+//    file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusChange_order.log", var_export($primary, true)."\n\r", FILE_APPEND | LOCK_EX);
+}
+```
+
+</details>
 
 
 ### Creating Entity
