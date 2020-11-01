@@ -6,7 +6,7 @@
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
     * [Standart Tables/Methods](https://github.com/uniqcle/Bitrix/wiki/ORM#standart-tablesmethods)
     * [Short Record](https://github.com/uniqcle/Bitrix/wiki/ORM#short-record)
-    * [Query]()
+    * [Query](https://github.com/uniqcle/Bitrix/wiki/ORM#query)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
 * [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
 
