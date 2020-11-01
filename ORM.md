@@ -436,7 +436,164 @@ BookTable::getList(array(
 ```
 
 <details> 
-<summary> Standart Tables </summary> 
+<summary> Выборка getList из BookTable </summary> 
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetlist extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        $result = BookTable::getList(array(
+            'select'  => array('ID','NAME_BOOK' =>'NAME', 'AUTHOR'), // имена полей, которые необходимо получить в результате
+            'filter'  => array(), // описание фильтра для WHERE и HAVING
+            //'group'   => array(), // явное указание полей, по которым нужно группировать результат
+            'order'   => array('ID'=>'DESC'), // параметры сортировки
+            'limit'   => 3, // количество записей
+            'offset'  => 2, // смещение для limit
+        ));
+
+        return $result;
+    }
+
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $result = $this->var1();
+
+        //Вариант 1 получения данных
+        /*while ($row = $result->fetch())
+        {
+            $this -> arResult[] = $row;
+        }*/
+
+        //Вариант 2 получения данных
+        $this -> arResult = $result->fetchAll();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+</details>
+
+> ```runtime``` динамически определяемое поле
+
+<details> 
+<summary> Выборка с добавлением runtime </summary> 
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetlistExpression extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    // Динамический подсчет элементов и занесение в CNT
+    function var1()
+    {
+        $result = BookTable::getList(array(
+            'select' => array('CNT'),
+            'runtime' => array(
+                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
+            ),
+        ));
+
+        return $result->fetch();
+    }
+    // Подсчет кол-ва элементов. Более короткая запись
+    function var2()
+    {
+        $result = BookTable::getList(array(
+            'select' => array(
+                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
+            ),
+        ));
+
+        return $result->fetch();
+    }
+    // К сущености добавляется поле, как будтно оно было описано изначально в getMap().
+    // Добавить нужно в БД.
+    function var3()
+    {
+        $result = BookTable::getList(array(
+            'select' => array(
+                'ID','NAME', 'ACTIVITY'
+            ),
+            'filter'  => array('ACTIVITY' => 1),
+            'runtime' => array(
+                new Main\Entity\IntegerField('ACTIVITY'),
+            )
+        ));
+
+        return $result->fetchAll();
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        //$this -> arResult = $this->var1();
+
+        //$this -> arResult = $this->var2();
+
+        $this -> arResult = $this->var3();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+еще пример
+
+```php
+$resOrder = Bitrix\Sale\OrderTable::getList(
+    array(
+        'filter' => array('=USER_ID' => 1),
+        'group' => array('PAYED'),
+        'runtime' => array(          
+            new Bitrix\Main\Entity\ExpressionField('IDS', 'GROUP_CONCAT(%s)', array('ID')),
+        ),
+    )
+);
+```
+
+</details>
+
+#### Standart Tables/Methods  
 
 ```php
 \Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
@@ -448,10 +605,7 @@ BookTable::getList(array(
 \Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
 ```
 
-</details>
-
-<details> 
-<summary> Standart Methods </summary> 
+Standart Methods  
 
 ```php
 $dbItems->fetch();                 // или $dbItems->fetchRaw() получение одной записи, можно перебрать в цикле while ($arItem = $dbItems->fetch())
@@ -460,7 +614,40 @@ $dbItems->getCount();             // кол-во найденных записе
 $dbItems->getSelectedRowsCount(); // кол-во полученных записей с учетом limit
 ```
 
+
+> User Table ```\Bitrix\Main\GroupTable::GetList(array())```
+
+<details> 
+<summary> Выборка групп пользователей по фильтру </summary> 
+
+```php
+$result = \Bitrix\Main\GroupTable::GetList( array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+
 </details>
+
+> Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
+
+<details> 
+<summary> Выборка инфоблоков </summary> 
+
+```php
+$result = \Bitrix\Iblock\ElementTable::GetList(array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+</details> 
 
 #### Short Record  
 
@@ -636,7 +823,7 @@ class d7OrmGetbyid extends CBitrixComponent
 </details>
 
 
-> ```getRow(); производит выборку не по первичному ключу, а по каким-то другим параметрам. При этом возвращается только одна запись.
+> ```getRow()```; производит выборку не по первичному ключу, а по каким-то другим параметрам. При этом возвращается только одна запись.
 
 ```php
 return BookTable::getRow(array(
@@ -699,197 +886,6 @@ class d7OrmGetbyid extends CBitrixComponent
 
 </details>
 
-> User Table ```\Bitrix\Main\GroupTable::GetList(array())```
-
-<details> 
-<summary> Выборка групп пользователей по фильтру </summary> 
-
-```php
-$result = \Bitrix\Main\GroupTable::GetList( array(
-    'select' => array('NAME'),
-    'filter' => array('ID' => 1)
-));
-
-while($row = $result->fetch() ){
-    pre($row);
-}
-```
-
-</details>
-
-> Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
-
-<details> 
-<summary> Выборка инфоблоков </summary> 
-
-```php
-$result = \Bitrix\Iblock\ElementTable::GetList(array(
-    'select' => array('NAME'),
-    'filter' => array('ID' => 1)
-));
-while($row = $result->fetch() ){
-    pre($row);
-}
-```
-</details>
-
-<details> 
-<summary> Выборка getList из BookTable </summary> 
-
-```php
-use \Bitrix\Main;
-use \Bitrix\Main\Localization\Loc;
-use \Bitrix\Main\Type;
-use \Uniqcle\D7\BookTable;
-
-class d7OrmGetlist extends CBitrixComponent
-{
-
-    /**
-     * проверяет подключение необходиимых модулей
-     * @throws LoaderException
-     */
-    protected function checkModules()
-    {
-        if (!Main\Loader::includeModule('uniqcle.d7'))
-            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
-    }
-
-    function var1()
-    {
-        $result = BookTable::getList(array(
-            'select'  => array('ID','NAME_BOOK' =>'NAME', 'AUTHOR'), // имена полей, которые необходимо получить в результате
-            'filter'  => array(), // описание фильтра для WHERE и HAVING
-            //'group'   => array(), // явное указание полей, по которым нужно группировать результат
-            'order'   => array('ID'=>'DESC'), // параметры сортировки
-            'limit'   => 3, // количество записей
-            'offset'  => 2, // смещение для limit
-        ));
-
-        return $result;
-    }
-
-
-    public function executeComponent()
-    {
-        $this -> includeComponentLang('class.php');
-
-        $this -> checkModules();
-
-        $result = $this->var1();
-
-        //Вариант 1 получения данных
-        /*while ($row = $result->fetch())
-        {
-            $this -> arResult[] = $row;
-        }*/
-
-        //Вариант 2 получения данных
-        $this -> arResult = $result->fetchAll();
-
-        $this->includeComponentTemplate();
-    }
-}
-```
-
-</details>
-
-> ```runtime``` динамически определяемое поле
-
-<details> 
-<summary> Выборка с добавлением runtime </summary> 
-
-```php
-use \Bitrix\Main;
-use \Bitrix\Main\Localization\Loc;
-use \Bitrix\Main\Type;
-use \Uniqcle\D7\BookTable;
-
-class d7OrmGetlistExpression extends CBitrixComponent
-{
-
-    /**
-     * проверяет подключение необходиимых модулей
-     * @throws LoaderException
-     */
-    protected function checkModules()
-    {
-        if (!Main\Loader::includeModule('uniqcle.d7'))
-            throw new Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
-    }
-
-    // Динамический подсчет элементов и занесение в CNT
-    function var1()
-    {
-        $result = BookTable::getList(array(
-            'select' => array('CNT'),
-            'runtime' => array(
-                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
-            ),
-        ));
-
-        return $result->fetch();
-    }
-    // Подсчет кол-ва элементов. Более короткая запись
-    function var2()
-    {
-        $result = BookTable::getList(array(
-            'select' => array(
-                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
-            ),
-        ));
-
-        return $result->fetch();
-    }
-    // К сущености добавляется поле, как будтно оно было описано изначально в getMap().
-    // Добавить нужно в БД.
-    function var3()
-    {
-        $result = BookTable::getList(array(
-            'select' => array(
-                'ID','NAME', 'ACTIVITY'
-            ),
-            'filter'  => array('ACTIVITY' => 1),
-            'runtime' => array(
-                new Main\Entity\IntegerField('ACTIVITY'),
-            )
-        ));
-
-        return $result->fetchAll();
-    }
-
-    public function executeComponent()
-    {
-        $this -> includeComponentLang('class.php');
-
-        $this -> checkModules();
-
-        //$this -> arResult = $this->var1();
-
-        //$this -> arResult = $this->var2();
-
-        $this -> arResult = $this->var3();
-
-        $this->includeComponentTemplate();
-    }
-}
-```
-
-еще пример
-
-```php
-$resOrder = Bitrix\Sale\OrderTable::getList(
-    array(
-        'filter' => array('=USER_ID' => 1),
-        'group' => array('PAYED'),
-        'runtime' => array(          
-            new Bitrix\Main\Entity\ExpressionField('IDS', 'GROUP_CONCAT(%s)', array('ID')),
-        ),
-    )
-);
-```
-
-</details>
 
 ### Validators
 
