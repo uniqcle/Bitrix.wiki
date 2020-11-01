@@ -889,6 +889,29 @@ class d7OrmGetbyid extends CBitrixComponent
 ### Query
 Удобно если необходимо собрать запрос из разных частей. 
 
+<details> 
+<summary> Список методов Bitrix\Main\Entity\Query </summary> 
+
+```
+setSelect(), setGroup() — устанавливает массив с именами полей
+addSelect(), addGroup() — добавляет имя поля
+getSelect(), getGroup() — возвращает массив с именами полей
+
+setFilter() — устанавливает одно- или многомерный массив с описанием фильтра
+addFilter() — добавляет один параметр фильтра со значением
+getFilter() — возвращает текущее описание фильтра
+
+setOrder() — устанавливает массив с именами полей и порядком сортировки
+addOrder() — добавляет одно поле с порядком сортировки
+getOrder() — возвращает текущее описание сортировки
+
+setLimit(), setOffset() — устанавливает значение
+getLimit(), getOffset() — возвращает текущее значение
+registerRuntimeField() — регистрирует новое временное поле для исходной сущности
+```
+
+</details>
+
 ```php
         $q = new Main\Entity\Query(BookTable::getEntity()); // Экземпляр класса query. В конструктор эзекмпляр класса ORM сущности
 
