@@ -530,6 +530,89 @@ class d7OrmGetlist extends CBitrixComponent
 
 </details>
 
+> ```runtime``` динамически определяемое поле
+
+<details> 
+<summary> Выборка с добавлением runtime </summary> 
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetlistExpression extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('UNIQCLE_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    // Динамический подсчет элементов и занесение в CNT
+    function var1()
+    {
+        $result = BookTable::getList(array(
+            'select' => array('CNT'),
+            'runtime' => array(
+                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
+            ),
+        ));
+
+        return $result->fetch();
+    }
+    // Подсчет кол-ва элементов. Более короткая запись
+    function var2()
+    {
+        $result = BookTable::getList(array(
+            'select' => array(
+                new Main\Entity\ExpressionField('CNT', 'COUNT(*)')
+            ),
+        ));
+
+        return $result->fetch();
+    }
+    // К сущености добавляется поле, как будтно оно было описано изначально в getMap().
+    // Добавить нужно в БД.
+    function var3()
+    {
+        $result = BookTable::getList(array(
+            'select' => array(
+                'ID','NAME', 'ACTIVITY'
+            ),
+            'filter'  => array('ACTIVITY' => 1),
+            'runtime' => array(
+                new Main\Entity\IntegerField('ACTIVITY'),
+            )
+        ));
+
+        return $result->fetchAll();
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        //$this -> arResult = $this->var1();
+
+        //$this -> arResult = $this->var2();
+
+        $this -> arResult = $this->var3();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+</details>
+
 ### Validators
 
 > В методе ```getMap()``` при создании сущности, добавляем параметр ```validation```
