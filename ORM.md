@@ -649,7 +649,7 @@ while($row = $result->fetch() ){
 ```
 </details> 
 
-#### Short Record  
+### Short Record  
 
 > ```getById($id)``` выборка по первичному ключу
 
