@@ -106,3 +106,27 @@ echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
 ```
 
 </details>
+
+<details> 
+<summary> Useful D7 Classes </summary>
+
+```php
+\Bitrix\Main\IO\Path         // Работа с путями
+\Bitrix\Main\IO\Directory    // Класс для работы с папками (копирование, перемещение, удаление)
+\Bitrix\Main\IO\File         // Различные действия с файлами
+
+\Bitrix\Main\Web\HttpClient  // Класс для работы с http. Выполняет запросы, обычно на удаленные сервера
+$http = new \Bitrix\Main\Web\HttpClient(array $options=null); 
+$http->get($url);            // Выполняет get запрос
+$http->post($url, $postData);// post запрос
+$http->setCookies($cookies); // установка cookies
+$http->setAuthorization($user, $pass); // Авторизация 
+$http->download($url, $path);          // Загрузка файла с удаленного сервера
+
+\Bitrix\Main\Web\Uri          // Класс для работы с url
+
+\Bitrix\Main\Type\Date       // Класс для работы с датой
+\Bitrix\Main\Type\DateTime   // Класс для работы с датой и временем
+```
+
+</details>
