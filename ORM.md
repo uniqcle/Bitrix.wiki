@@ -887,6 +887,100 @@ class d7OrmGetbyid extends CBitrixComponent
 </details>
 
 ### Query
+Удобно если необходимо собрать запрос из разных частей. 
+
+```php
+        $q = new Main\Entity\Query(BookTable::getEntity()); // Экземпляр класса query. В конструктор эзекмпляр класса ORM сущности
+
+        $q->setSelect(array(                                // поля выборки
+            'ID',
+            'NAME_BOOK' =>'NAME',
+            'AGE_YEAR',
+            'WRITE_COUNT')
+        );
+
+        $q->setFilter(array(                               // описание фильтра для WHERE и HAVING
+            'WRITE_COUNT' => 0
+            )
+        );
+
+        $q->setOrder(array('ID'=>'DESC')); // параметры сортировки
+        $q->setLimit(3);                   // количество записей
+        $q->setOffset(2);                  // смещение для limit
+        $result = $q->exec();
+
+        return $result->fetchAll();
+```
+
+<details> 
+<summary> Main\Entity\Query </summary> 
+
+```php
+<?php
+/**
+ * Created by PhpStorm
+ * User: Sergey Pokoev
+ * www.pokoev.ru
+ * @ Академия 1С-Битрикс - 2015
+ * @ academy.1c-bitrix.ru
+ */
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Academy\D7\BookTable;
+
+class d7OrmQuery extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('academy.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        $q = new Main\Entity\Query(BookTable::getEntity()); // Экземпляр класса query. В конструктор эзекмпляр класса ORM сущности
+
+        $q->setSelect(array(                                // поля выборки
+            'ID',
+            'NAME_BOOK' =>'NAME',
+            'AGE_YEAR',
+            'WRITE_COUNT')
+        );
+
+        $q->setFilter(array(                               // описание фильтра для WHERE и HAVING
+            'WRITE_COUNT' => 0
+            )
+        );
+
+        $q->setOrder(array('ID'=>'DESC')); // параметры сортировки
+        $q->setLimit(3);                   // количество записей
+        $q->setOffset(2);                  // смещение для limit
+        $result = $q->exec();
+
+        return $result->fetchAll();
+    }
+
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $this -> arResult = $this->var1();
+
+        $this->includeComponentTemplate();
+    }
+};
+```
+
+</details>
 
 ## Validators
 
