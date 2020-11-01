@@ -435,6 +435,39 @@ BookTable::getList(array(
 ));
 ```
 
+<details> 
+<summary> Standart Tables </summary> 
+
+```php
+\Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
+\Bitrix\Iblock\IblockTable::getList();              // инфоблоки
+\Bitrix\Iblock\PropertyTable::getList();            // свойства инфоблоков
+\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
+\Bitrix\Iblock\SectionTable::getList();             // Разделы инфоблоков
+\Bitrix\Iblock\ElementTable::getList();             // Элементы инфоблоков 
+\Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
+```
+
+</details>
+
+<details> 
+<summary> Standart Methods </summary> 
+
+```php
+$dbItems->fetch();                 // или $dbItems->fetchRaw() получение одной записи, можно перебрать в цикле while ($arItem = $dbItems->fetch())
+$dbItems->fetchAll();             // получение всех записей
+$dbItems->getCount();             // кол-во найденных записей без учета limit, доступно если при запросе было указано count_total = 1
+$dbItems->getSelectedRowsCount(); // кол-во полученных записей с учетом limit
+```
+
+</details>
+
+<details> 
+<summary> Short Record </summary> 
+
+</details>
+
+
 > User Table ```\Bitrix\Main\GroupTable::GetList(array())```
 
 <details> 
