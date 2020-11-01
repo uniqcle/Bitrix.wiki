@@ -5,7 +5,7 @@
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
     * [Standart Tables/Methods](https://github.com/uniqcle/Bitrix/wiki/ORM#standart-tablesmethods)
-    * [Short Record]()
+    * [Short Record](https://github.com/uniqcle/Bitrix/wiki/ORM#short-record)
     * [Query]()
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
 * [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
@@ -889,6 +889,7 @@ class d7OrmGetbyid extends CBitrixComponent
 
 </details>
 
+#### Query
 
 ### Validators
 
