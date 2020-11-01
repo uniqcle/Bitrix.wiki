@@ -462,11 +462,242 @@ $dbItems->getSelectedRowsCount(); // кол-во полученных запис
 
 </details>
 
+#### Short Record  
+
+> ```getById($id)``` выборка по первичному ключу
+
+```php
+return BookTable::getById(7);
+
+// или так
+$result = BookTable::getList(array(
+    'filter' => array('=ID' => $id)
+));
+
+$row = $result->fetch();
+```
+
 <details> 
-<summary> Short Record </summary> 
+<summary> getById($id) </summary> 
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetbyid extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        // Выборка записи по id
+        return BookTable::getById(7);
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $this -> arResult = $this->var1()->fetch();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+ 
+</details>
+
+> ```getByPrimary(array('ID' => $id))``` в обоих методах мы можем как передать ```id``` в виде числа, так и явно указать какой элемент является ключом, передав массив. Массив необходимо использовать, если у вас есть несколько ```primary``` полей. Если вы передаете в массиве элемент, который не является первичным ключом, то это будет ошибкой.
+
+```php
+// Аналогичен выборке по id, но может выбирать динамические поля
+return BookTable::getByPrimary(array('ID' => 7));
+
+// аналогичны следующему вызову getList:
+BookTable::getList(array(
+    'filter' => array('=ID' => 7)
+));
+```
+
+<details> 
+<summary> getByPrimary($id) </summary>
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetbyid extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        // Аналогичен выборке по id, но может выбирать динамические поля
+        return BookTable::getByPrimary(array('ID' => 7));
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $this -> arResult = $this->var1()->fetch();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
 
 </details>
 
+> ```getRowById($id)``` Возвращает массив
+
+```php
+$row = BookTable::getRowById($id);
+
+// аналогичный результат можно получить так:
+$result = BookTable::getById($id);
+$row = $result->fetch();
+
+// или так
+$result = BookTable::getList(array(
+    'filter' => array('=ID' => $id)
+));
+
+$row = $result->fetch();
+```
+
+<details> 
+<summary> getRowById($id) </summary>
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetbyid extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        // Выборка записи по id, возвращаем массив. fetch можно не использовать
+        return BookTable::getRowById(7);
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $this -> arResult = $this->var1();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+</details>
+
+
+> ```getRow(); производит выборку не по первичному ключу, а по каким-то другим параметрам. При этом возвращается только одна запись.
+
+```php
+return BookTable::getRow(array(
+            'filter' => array('%=ISBN' => '978-032112261'),
+            'order' => array('ID')
+        ));
+
+// аналогичный результат можно получить так:
+$result = BookTable::getList(array(
+    'filter' => array('%=TITLE' => 'Patterns%'),
+    'order' => array('ID')
+    'limit' => 1
+));
+$row = $result->fetch();
+```
+
+<details> 
+<summary> getRow() </summary>
+
+```php
+use \Bitrix\Main;
+use \Bitrix\Main\Localization\Loc;
+use \Bitrix\Main\Type;
+use \Uniqcle\D7\BookTable;
+
+class d7OrmGetbyid extends CBitrixComponent
+{
+
+    /**
+     * проверяет подключение необходиимых модулей
+     * @throws LoaderException
+     */
+    protected function checkModules()
+    {
+        if (!Main\Loader::includeModule('uniqcle.d7'))
+            throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
+    }
+
+    function var1()
+    {
+        // При этом возвращается только одна запись- массив
+        return BookTable::getRow(array(
+            'filter' => array('%=ISBN' => '978-032112261'),
+            'order' => array('ID')
+        ));
+    }
+
+    public function executeComponent()
+    {
+        $this -> includeComponentLang('class.php');
+
+        $this -> checkModules();
+
+        $this -> arResult = $this->var1();
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
+</details>
 
 > User Table ```\Bitrix\Main\GroupTable::GetList(array())```
 
