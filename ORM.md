@@ -916,18 +916,10 @@ class d7OrmGetbyid extends CBitrixComponent
 <summary> Main\Entity\Query </summary> 
 
 ```php
-<?php
-/**
- * Created by PhpStorm
- * User: Sergey Pokoev
- * www.pokoev.ru
- * @ Академия 1С-Битрикс - 2015
- * @ academy.1c-bitrix.ru
- */
 use \Bitrix\Main;
 use \Bitrix\Main\Localization\Loc;
 use \Bitrix\Main\Type;
-use \Academy\D7\BookTable;
+use \Uniqcle\D7\BookTable;
 
 class d7OrmQuery extends CBitrixComponent
 {
@@ -938,7 +930,7 @@ class d7OrmQuery extends CBitrixComponent
      */
     protected function checkModules()
     {
-        if (!Main\Loader::includeModule('academy.d7'))
+        if (!Main\Loader::includeModule('uniqcle.d7'))
             throw new Main\LoaderException(Loc::getMessage('ACADEMY_D7_MODULE_NOT_INSTALLED'));
     }
 
@@ -949,7 +941,6 @@ class d7OrmQuery extends CBitrixComponent
         $q->setSelect(array(                                // поля выборки
             'ID',
             'NAME_BOOK' =>'NAME',
-            'AGE_YEAR',
             'WRITE_COUNT')
         );
 
@@ -977,7 +968,7 @@ class d7OrmQuery extends CBitrixComponent
 
         $this->includeComponentTemplate();
     }
-};
+}
 ```
 
 </details>
