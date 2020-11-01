@@ -1,16 +1,13 @@
 * [Entity Intro](https://github.com/uniqcle/Bitrix/wiki/ORM#entity-intro)
-* CRUD Operations
-  * [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add)
-  * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
-  * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
-  * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
-    * [Standart Tables/Methods](https://github.com/uniqcle/Bitrix/wiki/ORM#standart-tablesmethods)
-    * [Short Record](https://github.com/uniqcle/Bitrix/wiki/ORM#short-record)
-    * [Query](https://github.com/uniqcle/Bitrix/wiki/ORM#query)
+* [```add```](https://github.com/uniqcle/Bitrix/wiki/ORM#add), [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update), [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete) 
+* [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
+  * [Standart Tables/Methods](https://github.com/uniqcle/Bitrix/wiki/ORM#standart-tablesmethods)
+  * [Short Record](https://github.com/uniqcle/Bitrix/wiki/ORM#short-record)
+  * [Query](https://github.com/uniqcle/Bitrix/wiki/ORM#query)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
 * [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
 
-### Entity Intro
+## Entity Intro
 
 > ```Сущность``` - совокупность коллекции объектов, с присущей базовой низкоуровневой логикой. 1 сущность описывает одну таблицу в БД и связь с другими сущностями. 
 
@@ -171,9 +168,9 @@ class BookTable extends Entity\DataManager
 
 </details>
 
-### CRUD Operations ```add```, ```update```, ```delete```
+## ```add```, ```update```, ```delete``` operations
 
-#### ```add()```
+### ```add()```
 
 ```php
 function var1()
@@ -292,7 +289,7 @@ class d7OrmAdd extends CBitrixComponent
 
 </details>
 
-#### ```update()```
+### ```update()```
 
 ```php
   //Обновление записи. Обновляется только название. (нужно указать верный id)
@@ -360,7 +357,7 @@ class d7OrmUpdate extends CBitrixComponent
 
 </details>
 
-#### ```delete()```
+### ```delete()```
 
 ```php
   //Удаление записи (нужно указать верный id)
@@ -424,7 +421,7 @@ class d7OrmDelete extends CBitrixComponent
 
 </details>
 
-#### ```getList```
+## ```getList```
 
 ```php
 BookTable::getList(array(
@@ -596,7 +593,7 @@ $resOrder = Bitrix\Sale\OrderTable::getList(
 
 </details>
 
-#### Standart Tables/Methods  
+### Standart Tables/Methods  
 
 ```php
 \Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
@@ -889,9 +886,9 @@ class d7OrmGetbyid extends CBitrixComponent
 
 </details>
 
-#### Query
+### Query
 
-### Validators
+## Validators
 
 > В методе ```getMap()``` при создании сущности, добавляем параметр ```validation```
 
@@ -961,7 +958,7 @@ array (
 
 </details>
 
-### ```addEventHandler()```
+## ```addEventHandler()```
 
 Унифицированные события
 ```
@@ -970,7 +967,7 @@ onBeforeUpdate/onUpdate/onAfterUpdate
 onBeforeDelete/onDelete/onAfterDelete
 ```
 
-#### Стандартные события 
+### Standart Events
 
 ```php
 // init.php
@@ -1036,7 +1033,7 @@ function onAfterDeleteHandler(\Bitrix\Main\Entity\Event $event){
 
 </details>
 
-#### Со своим классом в ```init.php```
+### Со своим классом в ```init.php```
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -1054,7 +1051,7 @@ class MyClass  // класс обработчика события
 }
 ```
 
-#### Регистрация обработчика при установке модуля
+### Регистрация обработчика при установке модуля
  
 ```php
 //local/modules/academy.event/install/index.php
@@ -1101,7 +1098,7 @@ class event
 }
 ```
 
-#### Регистрация обработчика при создании ORM сущности
+### Регистрация обработчика при создании ORM сущности
 
 ```php
 //local/modules/uniqcle.d7/lib/book.php
