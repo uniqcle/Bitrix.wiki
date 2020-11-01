@@ -4,6 +4,9 @@
   * [```update```](https://github.com/uniqcle/Bitrix/wiki/ORM#update)
   * [```delete```](https://github.com/uniqcle/Bitrix/wiki/ORM#delete)
   * [```getList```](https://github.com/uniqcle/Bitrix/wiki/ORM#getlist)
+    * [Standart Tables/Methods](https://github.com/uniqcle/Bitrix/wiki/ORM#standart-tablesmethods)
+    * [Short Record]()
+    * [Query]()
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
 * [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
 
