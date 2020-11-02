@@ -250,7 +250,7 @@ else {
 if(CModule::IncludeModule("iblock")){
    
    /*Вместо IBLOCK_ID, впишите id инфоблока, вместо ELEMENT_ID впишите id элемента*/
-   $db_props = CIBlockElement::GetProperty(IBLOCK_ID, ELEMENT_ID, "sort", "asc", array());
+   $db_props = CIBlockElement::GetProperty(IBLOCK_ID, ELEMENT_ID, "sort", "asc", array("CODE"=>"CATEGORIES"));
    /*Перечисляем все его свойства*/
   while($ar_props = $db_props->Fetch()){
        /*Выводим все параметры данного свойства*/
