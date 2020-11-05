@@ -1,12 +1,6 @@
 <details> 
 <summary> API </summary> 
 
-* [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
-* [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
-* [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
-* [CCatalogStoreProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogStoreProduct)
-* [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
-* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
@@ -22,6 +16,18 @@
 * [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [IO](https://github.com/uniqcle/Bitrix/wiki/IO)
 * [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
+* [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
+* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
+
+</details>
+
+
+<details> 
+<summary> \Bitrix\Catalog\ </summary>
+
+* [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
+* [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
+* [CCatalogStoreProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogStoreProduct)
 
 </details>
 
