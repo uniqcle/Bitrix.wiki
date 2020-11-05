@@ -38,7 +38,9 @@
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
-* [Exceptions](https://github.com/uniqcle/Bitrix/wiki/Exceptions)
+
+***
+
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
@@ -54,6 +56,7 @@
 * [Multi Sites](https://github.com/uniqcle/Bitrix/wiki/Multi-Sites)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [Migrations](https://github.com/uniqcle/Bitrix/wiki/Migrations)
+* [Exceptions](https://github.com/uniqcle/Bitrix/wiki/Exceptions)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
 
 </details>
