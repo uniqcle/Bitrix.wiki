@@ -1,14 +1,4 @@
 <details> 
-<summary> API </summary> 
-
-* [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
-* [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
-* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
-* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
-
-</details>
-
-<details> 
 <summary> \Bitrix\Main </summary> 
 
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
@@ -44,6 +34,10 @@
 <summary> Developing </summary> 
 
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+* [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
+* [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
+* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
+* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 * [Exceptions](https://github.com/uniqcle/Bitrix/wiki/Exceptions)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
