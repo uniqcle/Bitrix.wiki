@@ -8,13 +8,21 @@
 * [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
-* [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
-* [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
-* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
-* [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
+
+
+<details> 
+<summary> \Bitrix\Main </summary> 
+
+* [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
+* [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
+* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
+* [IO](https://github.com/uniqcle/Bitrix/wiki/IO)
+* [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
+
+</details>
 
 ### Developing
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
