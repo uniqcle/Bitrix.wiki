@@ -56,6 +56,7 @@
 * [Masters](https://github.com/uniqcle/Bitrix/wiki/Masters)
 * [Multi Sites](https://github.com/uniqcle/Bitrix/wiki/Multi-Sites)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
+* [Migrations](https://github.com/uniqcle/Bitrix/wiki/Migrations)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
 
 </details>
