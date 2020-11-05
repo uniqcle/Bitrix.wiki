@@ -39,7 +39,8 @@
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 
-***
+
+*****
 
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
