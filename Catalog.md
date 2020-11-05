@@ -3,6 +3,7 @@
   * [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#sorting)
   * [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#page-element-count)
 * [Page Navigation]()
+* [Card Product]()
 
 ## Catalog
 
@@ -675,3 +676,24 @@ $strNavQueryStringFull = ($arResult["NavQueryString"] != "" ? "?".$arResult["Nav
 * [ Ajax подгрузка контента при прокрутке страницы Битрикс ](https://nikolaus.by/blog/programmirovanie/ajax-podgruzka-kontenta-pri-prokrutke-stranitsy-bitriks/)
 * [Постраничная навигация](http://www.khtulhu.org.ua/veb-programmirovanie/265-bitriks-getlist-i-postranichnaya-navigatsiya.html)
 * [Количество страниц в пагинации 1С-Битрикс](https://alittlebit.ru/blog/vebmasterskaya/1c-bitrix/paginatsiya-1s-bitriks.html)
+
+## Card Product
+
+Необходимо  
+1. На странице ```detail.php``` разместить компонент детальной карточки товара ```Контент-каталог-элемент каталога детально``` 
+2. передать необходимые параметры. 
+```
+...
+Код элемента: ={$_REQUEST["ELEMENT_CODE"]}
+Код раздела: ={$_REQUEST["SECTION_CODE"]}
+Тип цены: BASE
+```
+3. Скопировать с сервера ```/catalog_tech/detail.php``` на локалку
+
+4. Скопировать шаблон в шаблон сайта. 
+```php
+<?$APPLICATION->IncludeComponent("bitrix:catalog.element", 
+    "skillbox_element", 
+    Array(
+```
+5. Очищаем шаблон ```template``` и добавляем туда верстку.
