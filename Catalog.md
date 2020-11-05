@@ -17,7 +17,10 @@
 
 
 ### Routing
-В файле urlrewrite.php создаем правило
+
+<details> 
+<summary> В файле urlrewrite.php создаем правило </summary>
+
 ```php
     //Карточка товара
     9 =>
@@ -40,6 +43,9 @@
 ...
 );
 ```
+
+</details>
+
 ```'RULE'``` помещается в глобальный массив ```$_REQUEST```.
 
 Проверка на сайте ```https://regex101.com/```
@@ -81,6 +87,10 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 > Проверить параметр "INCLUDE_SUBSECTIONS" => "Y" для отображения товаров в подкатегориях, а также ```"PRICE_CODE" => array('BASE'),``` для отображения цены товара
 
 Нужно проверить, что приходит в глобальном массиве $_REQUEST. Значения пойдут на параметры в компоненты. 
+
+<details> 
+<summary> /catalog_new? </summary>
+
 ```php
 <?
 define("HIDE_SIDEBAR", true);
@@ -238,6 +248,9 @@ $arFilter = [
 
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
 ```
+
+</details>
+
 > Обратить внимание на параметры!
 
 > "INCLUDE_SUBSECTIONS" => "Y",
