@@ -1,4 +1,6 @@
-### API
+<details> 
+<summary> API </summary> 
+
 * [CIBlockElement](https://github.com/uniqcle/Bitrix/wiki/CIBlockElement)
 * [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
 * [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
@@ -12,6 +14,7 @@
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 
+</details>
 
 <details> 
 <summary> \Bitrix\Main </summary> 
@@ -24,7 +27,9 @@
 
 </details>
 
-### Developing
+<details> 
+<summary> Developing </summary> 
+
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
 * [Exceptions](https://github.com/uniqcle/Bitrix/wiki/Exceptions)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
@@ -45,3 +50,5 @@
 * [Multi Sites](https://github.com/uniqcle/Bitrix/wiki/Multi-Sites)
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
+
+</details>
