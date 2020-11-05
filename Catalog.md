@@ -1,9 +1,8 @@
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog#catalog)
-* [Sorting. Page Element Count]()
-  * [Sorting](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#sorting)
-  * [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/Sorting.-Page-Element-Count#page-element-count)
-* [Page Navigation]()
-* [Card Product]()
+* [Sorting](https://github.com/uniqcle/Bitrix/wiki/Catalog#sorting)
+* [Page Element Count](https://github.com/uniqcle/Bitrix/wiki/Catalog#page-element-count)
+* [Page Navigation](https://github.com/uniqcle/Bitrix/wiki/Catalog#page-navigation)
+* [Card Product](https://github.com/uniqcle/Bitrix/wiki/Catalog#card-product)
 
 ## Catalog
 
@@ -285,7 +284,7 @@ $arFilter = [
 Цену отображаем с учетом всех скидок. ```['MIN_PRICE']['[PRINT_VALUE]']```
 
 
-### Sorting
+## Sorting
 
 **Логика:** При смене события на "select" идет редирект на страницу с учетом сортировки. 
 
@@ -429,7 +428,7 @@ $(function(){
 });
 ```
 
-### Page Element Count
+## Page Element Count
 
 ```catalog_tech/index.php```
 
