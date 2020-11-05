@@ -89,7 +89,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 Нужно проверить, что приходит в глобальном массиве $_REQUEST. Значения пойдут на параметры в компоненты. 
 
 <details> 
-<summary> /catalog_new? </summary>
+<summary> /catalog_new/ </summary>
 
 ```php
 <?
