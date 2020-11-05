@@ -6,8 +6,6 @@
 * [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
 * [CCatalogStoreProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogStoreProduct)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
-* [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
-* [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
@@ -26,6 +24,15 @@
 * [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 
 </details>
+
+<details> 
+<summary> \Bitrix\Sale </summary> 
+
+* [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
+* [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
+
+</details>
+
 
 <details> 
 <summary> Developing </summary> 
