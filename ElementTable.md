@@ -2,6 +2,9 @@
 
 ```ElementTable``` - класс для работы с таблицей элементов инфоблоков.
 
+```https://dev.1c-bitrix.ru/api_d7/bitrix/iblock/elementtable/index.php```
+
+
 ### ```getList```
 
 > Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
