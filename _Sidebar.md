@@ -11,6 +11,20 @@
 
 </details>
 
+<details> 
+<summary> \Bitrix\Iblock\ </summary> 
+
+```
+\Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
+\Bitrix\Iblock\IblockTable::getList();              // инфоблоки
+\Bitrix\Iblock\PropertyTable::getList();            // свойства инфоблоков
+\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
+\Bitrix\Iblock\SectionTable::getList();             // Разделы инфоблоков
+\Bitrix\Iblock\ElementTable::getList();             // Элементы инфоблоков 
+\Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
+```
+
+</details>
 
 <details> 
 <summary> \Bitrix\Catalog\ </summary>
