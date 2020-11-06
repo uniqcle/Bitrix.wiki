@@ -596,16 +596,7 @@ $resOrder = Bitrix\Sale\OrderTable::getList(
 
 ### Standart Tables/Methods  
 
-```php
-\Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
-\Bitrix\Iblock\IblockTable::getList();              // инфоблоки
-\Bitrix\Iblock\PropertyTable::getList();            // свойства инфоблоков
-\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
-\Bitrix\Iblock\SectionTable::getList();             // Разделы инфоблоков
-\Bitrix\Iblock\ElementTable::getList();             // Элементы инфоблоков 
-\Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
-```
-
+ 
 Standart Methods  
 
 ```php
@@ -614,41 +605,6 @@ $dbItems->fetchAll();             // получение всех записей
 $dbItems->getCount();             // кол-во найденных записей без учета limit, доступно если при запросе было указано count_total = 1
 $dbItems->getSelectedRowsCount(); // кол-во полученных записей с учетом limit
 ```
-
-
-> User Table ```\Bitrix\Main\GroupTable::GetList(array())```
-
-<details> 
-<summary> Выборка групп пользователей по фильтру </summary> 
-
-```php
-$result = \Bitrix\Main\GroupTable::GetList( array(
-    'select' => array('NAME'),
-    'filter' => array('ID' => 1)
-));
-
-while($row = $result->fetch() ){
-    pre($row);
-}
-```
-
-</details>
-
-> Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
-
-<details> 
-<summary> Выборка инфоблоков </summary> 
-
-```php
-$result = \Bitrix\Iblock\ElementTable::GetList(array(
-    'select' => array('NAME'),
-    'filter' => array('ID' => 1)
-));
-while($row = $result->fetch() ){
-    pre($row);
-}
-```
-</details> 
 
 ### Short Record  
 
