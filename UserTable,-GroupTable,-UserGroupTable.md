@@ -1,7 +1,7 @@
 * [```\Bitrix\Main\UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#bitrixmainusertable) - класс для работы с пользователями.
 * [```\Bitrix\Main\UserFieldTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#bitrixmainuserfieldtable) работа с пользовательскими полями
-* [```\Bitrix\Main\GroupTable```]()
-* [```\Bitrix\Main\UserGroupTable```]()
+* [```\Bitrix\Main\GroupTable```]() работа с группами пользователей
+* [```\Bitrix\Main\UserGroupTable```]() работа с привязкой группа - пользователь. 
 
 
 ## ```\Bitrix\Main\UserTable```
@@ -177,6 +177,29 @@ $arGroup = $dbGroup->FetchAll();
     'DATE_ACTIVE_FROM' => new \Bitrix\Main\Type\DateTime("2018-05-20 12:00:00", "Y-m-d H:i:s"),
     'DATE_ACTIVE_TO' => new \Bitrix\Main\Type\DateTime("2018-06-20 12:00:00", "Y-m-d H:i:s"),
 ));
+```
+
+### ```update```
+
+>  есть ли у юзера $uid уже группа $targetGroup. И если есть, то продляем ее значение на $month месяцев. Если такой группы нет вообще, добавляем.
+
+```php
+//апдейт группы по времени, или добавление новой привязки
+$res = \Bitrix\Main\UserGroupTable::getList(array('filter' => array('USER_ID' => $uid, 'GROUP_ID' => $targetGroup)));
+if ($row = $res->fetch()) {
+   if ($row['DATE_ACTIVE_TO'] == '') {
+      $row['DATE_ACTIVE_TO'] = new \Bitrix\Main\Type\DateTime;
+   }
+   \Bitrix\Main\UserGroupTable::update(array('GROUP_ID' => $targetGroup, 'USER_ID' => $uid),
+                              array('DATE_ACTIVE_TO' => $row['DATE_ACTIVE_TO']->add('+'.$month.' month')));
+} else {
+   $date = new \Bitrix\Main\Type\DateTime;
+   \Bitrix\Main\UserGroupTable::add(array(
+      'USER_ID' => $uid,
+      'GROUP_ID' => $targetGroup,
+      'DATE_ACTIVE_TO' => $date->add('+'.$month.' month')
+   ));
+}
 ```
 
 ### ```delete()```
