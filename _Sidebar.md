@@ -2,10 +2,10 @@
 <summary> \Bitrix\Main </summary> 
 
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
-* [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
-* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
-* [IO](https://github.com/uniqcle/Bitrix/wiki/IO)
 * [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
+* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
+* [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
+* [IO](https://github.com/uniqcle/Bitrix/wiki/IO)
 * [CUser](https://github.com/uniqcle/Bitrix/wiki/CUser)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 
