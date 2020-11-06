@@ -48,7 +48,39 @@ echo \Bitrix\Main\UserTable::getActiveUsersCount();
 print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
 ```
 
+> Вытащить поля пользователя
+
+```php
+$dbUser = \Bitrix\Main\UserTable::getList(array(
+	'select' => array('ID', 'NAME', 'PERSONAL_PHOTO', 'PERSONAL_WWW'),
+	'filter' => array('ID' => $USER->GetID())
+));
+if ($arUser = $dbUser->fetch()){
+	var_dump($arUser);
+}
+```
+
 ## ```\Bitrix\Main\UserFieldTable```
+
+> Пользовательские поля
+
+```php
+$dbUserFields = \Bitrix\Main\UserFieldTable::getList(array(
+	'filter' => array('ENTITY_ID' => 'IBLOCK_'.$iblockId.'_SECTION')
+));
+while ($arUserField = $dbUserFields->fetch()) {
+	if ($arUserField["USER_TYPE_ID"] == 'enumeration') {
+		$dbEnums = CUserFieldEnum::GetList(
+			array(),
+			array('USER_FIELD_ID' => $arUserField['ID'])
+		);
+		while ($arEnum = $dbEnums->GetNext()) {
+			$arUserField['ENUMS'][$arEnum['XML_ID']] = $arEnum;
+		}
+	}
+	$arResult['USER_FIELDS'][$arUserField["FIELD_NAME"]] = $arUserField;
+}
+```
 
 ## ```\Bitrix\Main\GroupTable```
 
@@ -105,9 +137,27 @@ echo \Bitrix\Main\UserTable::getActiveUsersCount();
 
 ## ```\Bitrix\Main\UserGroupTable```
 
+### ```getList();```
+
+```php
+// Получение групп пользователя 
+$dbGroup = \Bitrix\Main\UserGroupTable::getList(array(
+	'filter' => array("USER_ID" => 90)
+));
+$arGroup = $dbGroup->FetchAll();    
+```
+
 ### ```add()```
 
 Добавление пользователя в группу средствами класса "\Bitrix\Main\UserGroupTable".
+
+```php
+// Добавить пользователя в группу
+\Bitrix\Main\UserGroupTable::add(array(
+	"USER_ID" => $order['USER_ID'],
+	"GROUP_ID" => 10,
+));
+```
 
 > Добавить пользователя с идентификатором 279 в группу с идентификатором 25 (при этом, если пользователь уже привязан к этой группе, то будет сгенерирована ошибка)
 
@@ -127,6 +177,16 @@ echo \Bitrix\Main\UserTable::getActiveUsersCount();
     'DATE_ACTIVE_FROM' => new \Bitrix\Main\Type\DateTime("2018-05-20 12:00:00", "Y-m-d H:i:s"),
     'DATE_ACTIVE_TO' => new \Bitrix\Main\Type\DateTime("2018-06-20 12:00:00", "Y-m-d H:i:s"),
 ));
+```
+
+### ```delete()```
+
+```php
+// Удалить пользователя из группы  
+\Bitrix\Main\UserGroupTable::delete(array(		 
+	"USER_ID" => $order['USER_ID'], 
+	"GROUP_ID" => 10, 
+) );
 ```
 
 
