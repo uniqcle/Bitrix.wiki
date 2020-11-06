@@ -2,6 +2,8 @@
 
 ```StoreProductTable``` - класс для работы с таблицей хранящихся на складах товаров.
 
+```https://dev.1c-bitrix.ru/api_d7/bitrix/catalog/storeproducttable/index.php```
+
 ### ```getList```
 
 > Выборка количества товара с идентификатором в $productId на всех активных складах
