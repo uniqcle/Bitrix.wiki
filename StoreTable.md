@@ -1,5 +1,7 @@
 ```StoreTable``` - класс для работы с таблицей складов.
 
+```https://dev.1c-bitrix.ru/api_d7/bitrix/catalog/storetable/index.php```
+
 ### ```getList```
 
 > Выборка всех активных складов
