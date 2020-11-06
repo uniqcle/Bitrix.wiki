@@ -6,7 +6,7 @@
 * [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 * [HighloadBlockTable](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [IO](https://github.com/uniqcle/Bitrix/wiki/IO)
-* [```UserTable```, ```GroupTable```, ```UserGroupTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable)
+* [```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable)
 * [GroupTable](https://github.com/uniqcle/Bitrix/wiki/GroupTable)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 
