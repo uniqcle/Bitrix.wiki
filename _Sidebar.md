@@ -18,7 +18,7 @@
 * [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
 * [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
 * [CCatalogStore](https://github.com/uniqcle/Bitrix/wiki/CCatalogStore)
-* [CCatalogStoreProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogStoreProduct)
+* [StoreProductTable](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
 
 </details>
 
