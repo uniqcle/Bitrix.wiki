@@ -48,6 +48,8 @@ echo \Bitrix\Main\UserTable::getActiveUsersCount();
 print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
 ```
 
+## ```\Bitrix\Main\UserFieldTable```
+
 https://estrin.pw/bitrix-d7-snippets/users/
 
 https://g-rain-design.ru/blog/posts/d7-orm-user-group/
