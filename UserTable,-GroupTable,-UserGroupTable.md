@@ -1,6 +1,6 @@
 ## D7
 
-* [```\Bitrix\Main\UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#usertable) - класс для работы с пользователями.
+* [```\Bitrix\Main\UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#bitrixmainusertable) - класс для работы с пользователями.
 * [```\Bitrix\Main\UserFieldTable```]() работа с пользовательскими полями
 
 
