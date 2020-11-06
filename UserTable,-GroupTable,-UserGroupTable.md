@@ -50,6 +50,10 @@ print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
 
 ## ```\Bitrix\Main\UserFieldTable```
 
+## ```\Bitrix\Main\GroupTable```
+
+## ```\Bitrix\Main\UserGroupTable```
+
 https://estrin.pw/bitrix-d7-snippets/users/
 
 https://g-rain-design.ru/blog/posts/d7-orm-user-group/
@@ -70,9 +74,7 @@ https://blog.d-it.ru/dev/work-with-user-groups-on-d7-bitrix/
 [User Events](https://dev.1c-bitrix.ru/api_help/main/events/index.php)
 
 <details> 
-<summary>  Methods </summary> 
-
-</details>
+<summary>  Deprecated Methods </summary> 
 
 ```php
 // ВАЖНО! Данные текущего пользователя
@@ -137,6 +139,6 @@ $USER->ChangePassword("admin", "WRD45GT", "123456", "123456"); //логин, к�
 Array()
 );?>
 ```
-
+</details>
  
 
