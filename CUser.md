@@ -1,3 +1,79 @@
+## D7
+
+### ```getList()```
+
+> User Table ```\Bitrix\Main\GroupTable::GetList(array())```
+
+<details> 
+<summary> Выборка групп пользователей по фильтру </summary> 
+
+```php
+$result = \Bitrix\Main\GroupTable::GetList( array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+
+</details>
+
+
+<details> 
+<summary>  Проверить принадлежность пользователя к группе </summary> 
+
+Одним методом ```$USER->GetUserGroupArray()``` получаем группы пользователя, а с помощью ```\Bitrix\Main\GroupTable::getList()``` достаем ID группы по её символьному коду
+
+```php
+global $USER;
+
+$dbGroup = \Bitrix\Main\GroupTable::getList(array(
+	'filter' => array("STRING_ID" => 'LE_GROUP')
+));
+if ($arGroup = $dbGroup->Fetch()) {
+	if (in_array($arGroup['ID'], $USER->GetUserGroupArray())) {
+		// Пользователь в группе LE_GROUP
+	}
+}
+```
+
+</details>
+
+<details> 
+<summary> Выборка групп пользователей по фильтру </summary> 
+
+```php
+$result = \Bitrix\Main\GroupTable::GetList( array(
+    'select' => array('NAME'),
+    'filter' => array('ID' => 1)
+));
+
+echo 'Группа пользователей по фильтру: ' . '</br>';
+
+while($row = $result->fetch() ){
+    pre($row);
+}
+```
+
+</details>
+
+https://estrin.pw/bitrix-d7-snippets/users/
+
+https://g-rain-design.ru/blog/posts/d7-orm-user-group/
+
+https://dev.1c-bitrix.ru/community/webdev/user/55997/blog/12985/
+
+https://blog.budagov.ru/yadro-d7-primery-dokumentatsiya/
+
+https://blog.d-it.ru/dev/work-with-user-groups-on-d7-bitrix/
+
+
+
+
+## Deprecated
+
 [CUser](https://dev.1c-bitrix.ru/api_help/main/reference/cuser/index.php) - класс для работы с пользователями.
 
 [User Events](https://dev.1c-bitrix.ru/api_help/main/events/index.php)
@@ -71,52 +147,5 @@ Array()
 );?>
 ```
 
-### D7 Snippets
+ 
 
-<details> 
-<summary>  Проверить принадлежность пользователя к группе </summary> 
-
-Одним методом ```$USER->GetUserGroupArray()``` получаем группы пользователя, а с помощью ```\Bitrix\Main\GroupTable::getList()``` достаем ID группы по её символьному коду
-
-```php
-global $USER;
-
-$dbGroup = \Bitrix\Main\GroupTable::getList(array(
-	'filter' => array("STRING_ID" => 'LE_GROUP')
-));
-if ($arGroup = $dbGroup->Fetch()) {
-	if (in_array($arGroup['ID'], $USER->GetUserGroupArray())) {
-		// Пользователь в группе LE_GROUP
-	}
-}
-```
-
-</details>
-
-<details> 
-<summary> Выборка групп пользователей по фильтру </summary> 
-
-```php
-$result = \Bitrix\Main\GroupTable::GetList( array(
-    'select' => array('NAME'),
-    'filter' => array('ID' => 1)
-));
-
-echo 'Группа пользователей по фильтру: ' . '</br>';
-
-while($row = $result->fetch() ){
-    pre($row);
-}
-```
-
-</details>
-
-https://estrin.pw/bitrix-d7-snippets/users/
-
-https://g-rain-design.ru/blog/posts/d7-orm-user-group/
-
-https://dev.1c-bitrix.ru/community/webdev/user/55997/blog/12985/
-
-https://blog.budagov.ru/yadro-d7-primery-dokumentatsiya/
-
-https://blog.d-it.ru/dev/work-with-user-groups-on-d7-bitrix/
