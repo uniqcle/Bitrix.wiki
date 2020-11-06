@@ -1,6 +1,42 @@
 ## D7
 
+```UserTable``` - класс для работы с пользователями.
 
+### ```getList```
+
+> Вытаскиваем поля пользователя
+
+```php
+$dbUser = \Bitrix\Main\UserTable::getList(array(
+	'select' => array('ID', 'NAME', 'PERSONAL_PHOTO', 'PERSONAL_WWW'),
+	'filter' => array('ID' => $USER->GetID())
+));
+if ($arUser = $dbUser->fetch()){
+	var_dump($arUser);
+}
+```
+
+> Выборка трех последних авторизовавшихся пользователей
+
+```php
+$result = \Bitrix\Main\UserTable::getList(array(
+    'select' => array('ID','SHORT_NAME'), // выберем идентификатор и генерируемое (expression) поле SHORT_NAME
+    'order' => array('LAST_LOGIN'=>'DESC'), // все группы, кроме основной группы администраторов,
+    'limit' => 3
+));
+
+while ($arUser = $result->fetch()) {
+    print_r($arUser);
+}
+```
+
+```php
+// Выборка количества активных пользователей на сайте
+echo \Bitrix\Main\UserTable::getActiveUsersCount();
+
+//Получение массива идентификаторов активных групп пользователя
+print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
+```
 
 https://estrin.pw/bitrix-d7-snippets/users/
 
