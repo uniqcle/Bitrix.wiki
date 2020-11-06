@@ -52,7 +52,83 @@ print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
 
 ## ```\Bitrix\Main\GroupTable```
 
+> Выборка групп пользователей по фильтру с сортировкой.
+
+```php
+$result = \Bitrix\Main\GroupTable::getList(array(
+    'order'  => array('C_SORT'), // сортируем по параметру C_SORT (Сортировка)
+    'select'  => array('NAME','ID','STRING_ID','C_SORT'), // выберем название, идентификатор, символьный код, сортировку
+    'filter'  => array('!ID'=>'1') // все группы, кроме основной группы администраторов
+));
+
+while ($arGroup = $result->fetch()) {
+    print_r($arGroup);
+}
+```
+
+> Выбираем все активные группы текущего пользователя:
+
+```php
+$result = \Bitrix\Main\UserGroupTable::getList(array(
+    'filter' => array('USER_ID'=>$GLOBALS["USER"]->GetID(),'GROUP.ACTIVE'=>'Y'),
+    'select' => array('GROUP_ID','GROUP_CODE'=>'GROUP.STRING_ID'), // выбираем идентификатор группы и символьный код группы
+    'order' => array('GROUP.C_SORT'=>'ASC'), // сортируем в соответствии с сортировкой групп
+));
+
+while ($arGroup = $result->fetch()) {
+    print_r($arGroup);
+}
+```
+
+> Выбираем всех активных пользователей группы:
+
+```php
+$result = \Bitrix\Main\UserGroupTable::getList(array(
+    'filter' => array('GROUP_ID'=>12,'USER.ACTIVE'=>'Y'),
+    'select' => array('USER_ID','NAME'=>'USER.NAME','LAST_NAME'=>'USER.LAST_NAME'), // выбираем идентификатор п-ля, имя и фамилию
+    'order' => array('USER.ID'=>'DESC'), // сортируем по идентификатору пользователя
+));
+
+while ($arGroup = $result->fetch()) {
+    print_r($arGroup);
+}
+```
+
+
+```php
+// Получение массива идентификаторов активных групп текущего пользователя
+print_r(\Bitrix\Main\UserTable::getUserGroupIds($GLOBALS['USER']->GetID()));
+
+// Выборка количества активных пользователей на сайте:
+echo \Bitrix\Main\UserTable::getActiveUsersCount();
+```
+
 ## ```\Bitrix\Main\UserGroupTable```
+
+### ```add()```
+
+Добавление пользователя в группу средствами класса "\Bitrix\Main\UserGroupTable".
+
+> Добавить пользователя с идентификатором 279 в группу с идентификатором 25 (при этом, если пользователь уже привязан к этой группе, то будет сгенерирована ошибка)
+
+```php
+\Bitrix\Main\UserGroupTable::add(array(
+    'USER_ID' => 279,
+    'GROUP_ID' => 25,
+));
+```
+
+> Добавить пользователя с идентификатором 279 в группу с идентификатором 26 с учетом периода пребывания в группе (при этом, если пользователь уже привязан к этой группе, то будет сгенерирована ошибка):
+
+```php
+\Bitrix\Main\UserGroupTable::add(array(
+    'USER_ID' => 279,
+    'GROUP_ID' => 26,
+    'DATE_ACTIVE_FROM' => new \Bitrix\Main\Type\DateTime("2018-05-20 12:00:00", "Y-m-d H:i:s"),
+    'DATE_ACTIVE_TO' => new \Bitrix\Main\Type\DateTime("2018-06-20 12:00:00", "Y-m-d H:i:s"),
+));
+```
+
 
 https://estrin.pw/bitrix-d7-snippets/users/
 
