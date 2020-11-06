@@ -1,10 +1,12 @@
 ## D7
 
-* [```UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#usertable) - класс для работы с пользователями.
+* [```\Bitrix\Main\UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#usertable) - класс для работы с пользователями.
+* [```\Bitrix\Main\UserFieldTable```]() работа с пользовательскими полями
 
-## ```UserTable```
 
-### ```getList```
+## ```\Bitrix\Main\UserTable```
+
+### ```getList()```
 
 > Вытаскиваем поля пользователя
 
