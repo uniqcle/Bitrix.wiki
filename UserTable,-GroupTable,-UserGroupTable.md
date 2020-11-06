@@ -2,6 +2,8 @@
 
 * [```\Bitrix\Main\UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#bitrixmainusertable) - класс для работы с пользователями.
 * [```\Bitrix\Main\UserFieldTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#bitrixmainuserfieldtable) работа с пользовательскими полями
+* [\Bitrix\Main\GroupTable]()
+* [UserGroupTable]()
 
 
 ## ```\Bitrix\Main\UserTable```
