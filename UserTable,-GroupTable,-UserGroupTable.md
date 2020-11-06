@@ -32,6 +32,12 @@ $result = \Bitrix\Main\UserTable::getList(array(
 while ($arUser = $result->fetch()) {
     print_r($arUser);
 }
+// Результаты могут включать "UF_" поля, но по умолчанию они не возвращаются, их надо специально указывать
+$user = \Bitrix\Main\UserTable::getList(array(
+    'filter' => array('=ID' => $userId,  ),
+    'limit'=>1,
+    'select'=>array('*','UF_TYPE'),
+))->fetch();
 ```
 
 ```php
