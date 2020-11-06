@@ -1,6 +1,6 @@
 ## D7
 
-* [```UserTable```]() - класс для работы с пользователями.
+* [```UserTable```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable#usertable) - класс для работы с пользователями.
 
 ## ```UserTable```
 
