@@ -12,18 +12,9 @@
 </details>
 
 <details> 
-<summary> \Bitrix\Iblock\ </summary> 
+<summary> CIBlockElement </summary> 
 
-* [ElementTable](https://github.com/uniqcle/Bitrix/wiki/ElementTable)
-
-```
-\Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
-\Bitrix\Iblock\IblockTable::getList();              // инфоблоки
-\Bitrix\Iblock\PropertyTable::getList();            // свойства инфоблоков
-\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
-\Bitrix\Iblock\SectionTable::getList();             // Разделы инфоблоков
-\Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
-```
+* [API D7 \Bitrix\Iblock\](https://github.com/uniqcle/Bitrix/wiki/ElementTable)
 
 </details>
 
