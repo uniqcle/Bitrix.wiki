@@ -14,13 +14,14 @@
 <details> 
 <summary> \Bitrix\Iblock\ </summary> 
 
+* [ElementTable](https://github.com/uniqcle/Bitrix/wiki/ElementTable)
+
 ```
 \Bitrix\Iblock\TypeTable::getList();                // типы инфоблоков
 \Bitrix\Iblock\IblockTable::getList();              // инфоблоки
 \Bitrix\Iblock\PropertyTable::getList();            // свойства инфоблоков
 \Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
 \Bitrix\Iblock\SectionTable::getList();             // Разделы инфоблоков
-\Bitrix\Iblock\ElementTable::getList();             // Элементы инфоблоков 
 \Bitrix\Iblock\InheritedPropertyTable::getList();   // Наследуемые свойства (seo шаблоны)
 ```
 
