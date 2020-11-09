@@ -1,4 +1,4 @@
-* Заказ (```Sale\Order```)[]
+* [Заказ (```Sale\Order```)](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder#saleorder)
 
 ```\Bitrix\Sale\Order``` - класс для работы с заказами. Он расширяет базовый класс, добавляя работу с оплатами, отгрузками и источниками заказа.
 
