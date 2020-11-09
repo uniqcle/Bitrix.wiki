@@ -32,7 +32,7 @@
 <summary> \Bitrix\Sale </summary> 
 
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
-* [Order](https://github.com/uniqcle/Bitrix/wiki/Order)
+* [```\Bitrix\Sale\Order](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
 
 </details>
 
