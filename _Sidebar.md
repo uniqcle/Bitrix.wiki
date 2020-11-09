@@ -22,7 +22,7 @@
 <summary> \Bitrix\Catalog\ </summary>
 
 * [CCatalogProduct](https://github.com/uniqcle/Bitrix/wiki/CCatalogProduct)
-* [CPrice](https://github.com/uniqcle/Bitrix/wiki/CPrice)
+* [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable)
 * [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable)
 * [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
 
