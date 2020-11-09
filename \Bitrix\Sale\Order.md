@@ -1,7 +1,7 @@
 * [Заказ (```Sale\Order```)](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder#saleorder)
 * [Корзина заказа (```Sale\Basket```)](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder#salebasket)
 * [Свойства заказа (```Sale\PropertyValueCollection```)](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder#salepropertyvaluecollection)
-* [Оплаты заказа (```Sale\PaymentCollection```)]()
+* [Оплаты заказа (```Sale\PaymentCollection```)](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder#salepaymentcollection)
 
 ```\Bitrix\Sale\Order``` - класс для работы с заказами. Он расширяет базовый класс, добавляя работу с оплатами, отгрузками и источниками заказа.
 
