@@ -8,7 +8,9 @@ https://dev.1c-bitrix.ru/community/blogs/vws/about-poor-product-say-a-word.php
 
 https://qna.habr.com/q/488557
 
+https://tichiy.ru/wiki/rabota-s-catalogelement-i-torgovymi-predlozheniyami-v-bitriks/
 
+https://phpjs.ru/2018/09/20/%D0%B1%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%81-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9/
 
 ## Deprecated
 
