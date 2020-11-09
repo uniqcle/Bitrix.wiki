@@ -1,3 +1,8 @@
+https://mrcappuccino.ru/blog/post/work-with-basket-bitrix-d7
+
+
+## Deprecated
+
 ### GetList
 ```result_modifier.php``` в компоненте ```catalog.section```
 ```php
