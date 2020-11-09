@@ -12,7 +12,7 @@
 </details>
 
 <details> 
-<summary> CIBlockElement </summary> 
+<summary> \Bitrix\Iblock\ </summary> 
 
 * [API D7 \Bitrix\Iblock\ ](https://github.com/uniqcle/Bitrix/wiki/API-D7-%5CBitrix%5CIblock%5C)
 
@@ -31,7 +31,7 @@
 <details> 
 <summary> \Bitrix\Sale\ </summary> 
 
-* [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
+* [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket)
 * [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
 
 </details>
