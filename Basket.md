@@ -7,6 +7,9 @@
 
 https://www.youtube.com/watch?v=0vNtKze-RNA&feature=emb_title
 
+https://burlaka.studio/lab/order_basket_and_so_so/
+
+
 ### ```Sale\Basket```
 
 > Получить корзину текущего юзера
