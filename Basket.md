@@ -1,7 +1,7 @@
 ```\Bitrix\Sale\Basket``` - класс для работы с корзиной.
 
 * [Корзина (```Sale\Basket```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasket) 
-* [Товар в корзине (```Sale\BasketItem```)]()
+* [Товар в корзине (```Sale\BasketItem```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasketitem)
 * [Свойства товаров в корзине (```Sale\BasketPropertiesCollection```)]()
 * [ORM Classes]()
 
