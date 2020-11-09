@@ -14,7 +14,7 @@
 <details> 
 <summary> \Bitrix\Iblock\ </summary> 
 
-* [API D7 \Bitrix\Iblock\ ](https://github.com/uniqcle/Bitrix/wiki/API-D7-%5CBitrix%5CIblock%5C)
+* [API D7 \Bitrix\Iblock\ ](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
 
 </details>
 
