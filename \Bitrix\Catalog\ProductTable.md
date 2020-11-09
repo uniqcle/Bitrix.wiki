@@ -1,5 +1,13 @@
 ```ProductTable``` - класс для работы с таблицей товаров торговых каталогов. Не предназначен для модификации данных.
 
+https://estrin.pw/bitrix-d7-snippets/s/producttable/
+
+https://gricuk.ru/lp/blog/item/runtime-otnosheniya-v-bitriks-orm-d7/
+
+https://dev.1c-bitrix.ru/community/blogs/vws/about-poor-product-say-a-word.php
+
+
+
 ## Deprecated
 
 ### ```CCatalogProduct::Add()```
