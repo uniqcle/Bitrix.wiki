@@ -3,7 +3,7 @@
 
 * [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
-* [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
+* [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 * [```HighloadBlockTable```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
 * [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO)
 * [```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable)
