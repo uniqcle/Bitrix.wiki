@@ -267,7 +267,7 @@ $result = $order->save();
 $orderId = $order->getId();
 ```
 
-</detail>
+</details>
 
 
 <details> 
