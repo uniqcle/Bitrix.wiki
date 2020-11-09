@@ -4,6 +4,20 @@
 
 ```https://dev.1c-bitrix.ru/api_d7/bitrix/iblock/elementtable/index.php```
 
+> В какие таблицы инфоблоков можно делать запросы
+
+```php
+\Bitrix\Iblock\TypeTable::getList(); // типы инфоблоков
+\Bitrix\Iblock\IblockTable::getList(); // инфоблоки
+\Bitrix\Iblock\PropertyTable::getList(); // свойства инфоблоков
+\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
+\Bitrix\Iblock\SectionTable::getList(); // Разделы инфоблоков
+\Bitrix\Iblock\ElementTable::getList(); // Элементы инфоблоков 
+\Bitrix\Iblock\InheritedPropertyTable::getList(); // Наследуемые свойства (seo шаблоны)
+// и другие не особо используемые, таблицы свойств элементов нету
+```
+
+
 ```\Bitrix\Main\Loader::includeModule('iblock');```
 
 
@@ -36,19 +50,6 @@ $dbItems->fetch(); // или $dbItems->fetchRaw() получение одной 
 $dbItems->fetchAll(); // получение всех записей
 $dbItems->getCount(); // кол-во найденных записей без учета limit, доступно если при запросе было указано count_total = 1
 $dbItems->getSelectedRowsCount(); // кол-во полученных записей с учетом limit
-```
-
-> В какие таблицы инфоблоков можно делать запросы
-
-```php
-\Bitrix\Iblock\TypeTable::getList(); // типы инфоблоков
-\Bitrix\Iblock\IblockTable::getList(); // инфоблоки
-\Bitrix\Iblock\PropertyTable::getList(); // свойства инфоблоков
-\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
-\Bitrix\Iblock\SectionTable::getList(); // Разделы инфоблоков
-\Bitrix\Iblock\ElementTable::getList(); // Элементы инфоблоков 
-\Bitrix\Iblock\InheritedPropertyTable::getList(); // Наследуемые свойства (seo шаблоны)
-// и другие не особо используемые, таблицы свойств элементов нету
 ```
 
 <details> 
