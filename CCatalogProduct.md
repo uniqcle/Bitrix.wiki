@@ -1,5 +1,5 @@
-* [GetList]()
-* [Add]()
+
+## Deprecated
 
 ### ```CCatalogProduct::Add()```
 
