@@ -1,7 +1,7 @@
 <details> 
 <summary> \Bitrix\Main </summary> 
 
-* [$Application/Context](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
+* [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
 * [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
 * [Entity/ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
 * [```HighloadBlockTable```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
