@@ -148,10 +148,8 @@ $arFields = Array(
 CPrice::Add( $arFields );
 ```
 
-Examples
-
 <details>
-<summery>Tasks</summery>
+<summary>Tasks (Links)</summary>
 
 * [ПОЛУЧИТЬ ФИНАЛЬНУЮ ЦЕНУ ТОВАРА С УЧЕТОМ СКИДОК](http://sale.megabit24.ru/blog/bitriks0/bitrix-poluchit-finalnuyu-tsenu-tovara-s-uchetom-skidok/)
 
