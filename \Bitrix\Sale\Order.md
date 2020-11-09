@@ -1,6 +1,5 @@
-https://nesbit.xyz/blog/bitrix-d7/zakaz-v-bitriks-d7/
 
-https://mrcappuccino.ru/blog/post/work-with-order-bitrix-d7
+
 
 
 <details> 
@@ -21,6 +20,9 @@ if ($arOrders = $dbOrders->fetch()) {
 ```
 
 </details>
+
+<details> 
+<summary> Добавляем свойства к заказу </summary>
 
 ```php
 class KpbSaleHandlers
@@ -47,4 +49,6 @@ class KpbSaleHandlers
 }
 ```
 
-https://dev.1c-bitrix.ru/support/forum/forum6/topic85695/
+</details>
+
+https://mrcappuccino.ru/blog/post/work-with-order-bitrix-d7
