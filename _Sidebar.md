@@ -29,10 +29,10 @@
 </details>
 
 <details> 
-<summary> \Bitrix\Sale </summary> 
+<summary> \Bitrix\Sale\ </summary> 
 
 * [CSaleBasket](https://github.com/uniqcle/Bitrix/wiki/CSaleBasket)
-* [```\Bitrix\Sale\Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
+* [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
 
 </details>
 
