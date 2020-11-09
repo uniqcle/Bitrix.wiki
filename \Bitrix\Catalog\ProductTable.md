@@ -6,6 +6,8 @@ https://gricuk.ru/lp/blog/item/runtime-otnosheniya-v-bitriks-orm-d7/
 
 https://dev.1c-bitrix.ru/community/blogs/vws/about-poor-product-say-a-word.php
 
+https://qna.habr.com/q/488557
+
 
 
 ## Deprecated
