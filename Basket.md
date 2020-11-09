@@ -1,10 +1,41 @@
 https://mrcappuccino.ru/blog/post/work-with-basket-bitrix-d7
 
+https://www.youtube.com/watch?v=0vNtKze-RNA&feature=emb_title
+
+
+### ```addProductToBasket```
+
+> добавления товара в корзину
+
+```php
+// Подключаем нужные модули, если необходимо
+\Bitrix\Main\Loader::includeModule('sale');
+\Bitrix\Main\Loader::includeModule('catalog');
+
+// Получаем корзину пользователя
+$basket = \Bitrix\Sale\Basket::LoadItemsForFUser(
+	\Bitrix\Sale\Fuser::getId(),
+	SITE_ID
+);
+
+// Добавляем товар в корзину, можно добавить несколько товаров, вызвав addProductToBasket для каждого
+$product = array('PRODUCT_ID' => 312, 'QUANTITY' => 1);
+$result = \Bitrix\Catalog\Product\Basket::addProductToBasket($basket, $product, array('SITE_ID' => SITE_ID));
+
+// Сохраняем корзину в БД. 
+// Если корзина была взята из заказа $basket = $order->getBasket(), то нужно сохранять заказ, а не корзину.
+if (!$result->isSuccess()) {
+	var_dump($result->getErrorMessage());
+}
+$basket->save();
+```
+
 
 ## Deprecated
 
-### GetList
-```result_modifier.php``` в компоненте ```catalog.section```
+<details> 
+<summary> GetList в result_modifier.php  в компоненте  catalog.section </summary> 
+
 ```php
 <? if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -101,4 +132,4 @@ foreach($arResult['ITEMS'] as &$arItem){
 ?>
 ```
 
-D7 https://blog.budagov.ru/dobavlenie-v-korzinu-na-d7/#cut  
+</details>
