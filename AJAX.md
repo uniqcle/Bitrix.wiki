@@ -3,6 +3,8 @@
 * [Правильный AJAX в 1С-Битрикс](https://verstaem.com/ajax/ajax-1c-bitrix/)
 * [Простой ajax на jQuery](http://www.khtulhu.org.ua/veb-programmirovanie/591-prostoj-ajax-na-jquery.html)
 
+https://yournet.kz/blog/bitrix/ajax-forma-obratnoj-svyazi-na-bitrix
+
 
 ### Добавление в корзину Bitrix
 ```html
