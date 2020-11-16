@@ -46,6 +46,8 @@ var_dump(count($basket->getQuantityList())); // int(2) - количество п
 
 ### ```\Bitrix\Catalog\Product\Basket::addProduct```
 
+> Для публичных компонентов
+
 <details>
 <summary>Добавление в корзину и ее обновление </summary>
 
@@ -118,6 +120,8 @@ else
 </details>
 
 ### ```\Bitrix\Catalog\Product\Basket::addProductToBasket()```
+
+> Для произвольных, в т.ч. административных скриптов
 
 <details>
 <summary> Добавляет товар в корзину </summary>
