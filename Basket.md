@@ -46,28 +46,6 @@ var_dump(count($basket->getQuantityList())); // int(2) - количество п
 
 ### ```Basket::addProduct```
 
-> В одной из новых версий модуля ```catalog``` был добавлен функционал добавления в корзину
-
-```php
-Bitrix\Main\Loader::includeModule("catalog");
-
-$fields = [
-    'PRODUCT_ID' => 98, // ID товара, обязательно
-    'QUANTITY' => 2, // количество, обязательно
-    'PROPS' => [
-        ['NAME' => 'Test prop', 'CODE' => 'TEST_PROP', 'VALUE' => 'test value'],
-    ],
-
-];
-$r = Bitrix\Catalog\Product\Basket::addProduct($fields);
-if (!$r->isSuccess()) {
-    var_dump($r->getErrorMessages());
-}
-/*
-Данный метод проверяет доступность товара к покупке (при отсутствии будет возвращен результат с ошибкой "Товар отсутствует"), сам проверяет наличие товара в корзине и при наличии увеличивает количество товара в корзине. Также к товару добавляются свойства корзины, необходимые для обмена с 1С: PRODUCT.XML_ID и CATALOG.XML_ID. Но при этом нет возможности передать в корзину кастомную цену.
-*/ 
-```
-
 <details>
 <summary>Добавление в корзину и ее обновление </summary>
 
