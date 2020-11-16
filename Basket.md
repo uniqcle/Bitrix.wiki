@@ -192,6 +192,36 @@ $item->delete(); // Удаление
 $item->save();   // Сохранение изменения, можно использовать и $basket->save();
 ```
 
+<details>
+<summary> Есть ли товар в корзине для текущ. покупателя </summary>
+
+```php
+// Есть ли товар в корзине для текущ. покупателя
+$siteId = 's1';
+$fUserId = \Bitrix\Sale\FUser::getId();
+$productId = 21;
+$productByBasketItem = null;
+$bProductInBasket = false;
+
+$basket = \Bitrix\Sale\Basket::loadItemsForFUser($fUserId, $siteId);
+$basketItems = $basket->getBasketItems();
+
+if($basketItems) {
+    foreach($basketItems as $basketItem) {
+        if($basketItem->getField('PRODUCT_ID') == $productId) {
+            $productByBasketItem = $basketItem;
+            $bProductInBasket = true;
+            break;
+        }
+    }
+}
+
+pre($bProductInBasket); // Булево значение
+pre($productByBasketItem->getId()); // Сам объект
+```
+
+</details>
+
 ### ```Sale\BasketPropertiesCollection```
 
 У товара в корзине можно получить коллекцию свойств - объект ```Bitrix\Sale\BasketPropertiesCollection```. Метод ```getPropertyValues``` возвращает массив свойств.
