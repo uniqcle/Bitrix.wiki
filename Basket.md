@@ -25,17 +25,121 @@ $basket = \Bitrix\Sale\Basket::loadItemsForFUser(
 $price = $basket->getPrice();           // Цена с учетом скидок
 $fullPrice = $basket->getBasePrice();  // Цена без учета скидок
 $weight = $basket->getWeight();        // Общий вес корзины
+$orderBasket = $basket->getOrderableItems(); // Получение товаров в корзине, доступных для покупки (```CAN_BUY=Y```)
+
+// Или получить корзину заказа
+$basket = Sale\Order::load($orderId)->getBasket();  // $orderId номер заказа
+// или
+$basket = Sale\Basket::loadItemsForOrder($order); // $order объект заказа
+
+// Корзина в виде, пригодной для использования в письме или для вывода количества товаров
+var_dump($basket->getListOfFormatText()); // возвращает корзину в читаемом виде:
+// array(2) { [11]=> string(101) "Тарелка [Цвет: Кофе с молоком] - 2 : 2 199 руб." [12]=> string(65) "Кружка - 1 : 1 899 руб." }
+var_dump($basket->getQuantityList()); // возвращает массив "количеств" товаров в корзине:
+// array(3) { [11]=> float(2) [12]=> float(1) }
+
+var_dump(array_sum($basket->getQuantityList())); // float(3) - количество товаров в корзине
+var_dump(count($basket->getQuantityList())); // int(2) - количество позиций в корзине
 ```
 
-> Или получить корзину заказа
+
+
+### ```Basket::addProduct```
+
+> В одной из новых версий модуля ```catalog``` был добавлен функционал добавления в корзину
 
 ```php
-/** int $orderId номер заказа */
-$basket = Sale\Order::load($orderId)->getBasket();
-// или:
-/** Sale\Basket $order объект заказа */
-$basket = Sale\Basket::loadItemsForOrder($order);
+Bitrix\Main\Loader::includeModule("catalog");
+
+$fields = [
+    'PRODUCT_ID' => 98, // ID товара, обязательно
+    'QUANTITY' => 2, // количество, обязательно
+    'PROPS' => [
+        ['NAME' => 'Test prop', 'CODE' => 'TEST_PROP', 'VALUE' => 'test value'],
+    ],
+
+];
+$r = Bitrix\Catalog\Product\Basket::addProduct($fields);
+if (!$r->isSuccess()) {
+    var_dump($r->getErrorMessages());
+}
+/*
+Данный метод проверяет доступность товара к покупке (при отсутствии будет возвращен результат с ошибкой "Товар отсутствует"), сам проверяет наличие товара в корзине и при наличии увеличивает количество товара в корзине. Также к товару добавляются свойства корзины, необходимые для обмена с 1С: PRODUCT.XML_ID и CATALOG.XML_ID. Но при этом нет возможности передать в корзину кастомную цену.
+*/ 
 ```
+
+<details>
+<summary>Добавление в корзину и ее обновление </summary>
+
+```php
+use Bitrix\Sale;
+
+$siteId = 's1';
+$fUserId = \Bitrix\Sale\FUser::getId();
+$productId = 21;
+
+$res = array();
+$product = array(
+    'PRODUCT_ID' => 31,
+    'QUANTITY' => 7,
+    /* если нужно использовать свойства корзины
+    'PROPS' => array(
+        array(
+            "NAME" => "Номер конфигурации",
+            "CODE" => "HASH",
+            "VALUE" => $hash,
+            "SORT" => "100",
+        ),
+        array(
+            "NAME" => "Уникальный идентификатор",
+            "CODE" => "TIMESTAMP",
+            "VALUE" => $uniqueId,
+            "SORT" => "100",
+        ),
+    ),
+    */
+);
+/* если нужно добавить товар с уникальной ценой, которая
+будет браться не из каталога и не будет впоследствии меняться */
+$rewriteFields = array(
+	'PRICE'=> 0,
+	'CUSTOM_PRICE'=>'Y',
+	'PRODUCT_PROVIDER_CLASS'=>'', // это поле необходимо при 'CUSTOM_PRICE'=>'Y', иначе будет отображаться скидка от цены товара c PRODUCT_ID
+	'CURRENCY'=>'RUB', // это нужно когда не указан 'PRODUCT_PROVIDER_CLASS'
+);
+$options = [];
+
+$basketResult = \Bitrix\Catalog\Product\Basket::addProduct($product /*, $rewriteFields  ,  $options*/);
+if ($basketResult->isSuccess())
+{
+    $res['success'] = true;
+    $data = $basketResult->getData();
+    /*
+    Array (
+          [ID] => 3 // basket id
+          )
+    */
+    $basket = \Bitrix\Sale\Basket::loadItemsForFUser(
+        \Bitrix\Sale\Fuser::getId(),
+        \Bitrix\Main\Context::getCurrent()->getSite() // Примечание: getSite работает только в публичной части.
+    );
+    // Пересчет с учетом купонов и скидок
+    // $refreshStrategy = \Bitrix\Sale\Basket\RefreshFactory::create(\Bitrix\Sale\Basket\RefreshFactory::TYPE_FULL);
+    // $basket->refresh($refreshStrategy);
+    $basket->refresh();
+
+    $basket->save();
+}
+else
+{
+    $res['success'] = false;
+    $res['error'] = $basketResult->getErrorMessages();
+}
+```
+
+</details>
+
+
 
 > Добавление товара в корзину (аналог ```CSaleBasket::Add```), обновление записи и проверка наличия
 
@@ -67,27 +171,7 @@ else {
 $basket->save();
 ```
 
-> В одной из новых версий модуля ```catalog``` был добавлен функционал добавления в корзину
 
-```php
-Bitrix\Main\Loader::includeModule("catalog");
-
-$fields = [
-    'PRODUCT_ID' => 98, // ID товара, обязательно
-    'QUANTITY' => 2, // количество, обязательно
-    'PROPS' => [
-        ['NAME' => 'Test prop', 'CODE' => 'TEST_PROP', 'VALUE' => 'test value'],
-    ],
-
-];
-$r = Bitrix\Catalog\Product\Basket::addProduct($fields);
-if (!$r->isSuccess()) {
-    var_dump($r->getErrorMessages());
-}
-/*
-Данный метод проверяет доступность товара к покупке (при отсутствии будет возвращен результат с ошибкой "Товар отсутствует"), сам проверяет наличие товара в корзине и при наличии увеличивает количество товара в корзине. Также к товару добавляются свойства корзины, необходимые для обмена с 1С: PRODUCT.XML_ID и CATALOG.XML_ID. Но при этом нет возможности передать в корзину кастомную цену.
-*/ 
-```
 
 > ```addProductToBasket``` добавляет товар в корзину
 
@@ -121,23 +205,6 @@ $basket->getItemById($id)->delete();
 $basket->save();
 ```
 
-> Получение товаров в корзине, доступных для покупки (```CAN_BUY=Y```)
-
-```php
-$orderBasket = $basket->getOrderableItems();
-```
-
-> Также есть пара методов для получения корзины в виде, пригодной для использования в письме или для вывода количества товаров
-
-```php
-var_dump($basket->getListOfFormatText()); // возвращает корзину в читаемом виде:
-// array(2) { [11]=> string(101) "Тарелка [Цвет: Кофе с молоком] - 2 : 2 199 руб." [12]=> string(65) "Кружка - 1 : 1 899 руб." }
-var_dump($basket->getQuantityList()); // возвращает массив "количеств" товаров в корзине:
-// array(3) { [11]=> float(2) [12]=> float(1) }
-
-var_dump(array_sum($basket->getQuantityList())); // float(3) - количество товаров в корзине
-var_dump(count($basket->getQuantityList())); // int(2) - количество позиций в корзине
-```
 
 ### ```Sale\BasketItem```
 
