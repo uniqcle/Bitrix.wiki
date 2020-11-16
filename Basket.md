@@ -21,6 +21,10 @@ $basket = \Bitrix\Sale\Basket::loadItemsForFUser(
              \Bitrix\Sale\Fuser::getId(),
              \Bitrix\Main\Context::getCurrent()->getSite() // Примечание: getSite работает только в публичной части.
           );
+// Информация о корзине
+$price = $basket->getPrice();           // Цена с учетом скидок
+$fullPrice = $basket->getBasePrice();  // Цена без учета скидок
+$weight = $basket->getWeight();        // Общий вес корзины
 ```
 
 > Или получить корзину заказа
@@ -31,14 +35,6 @@ $basket = Sale\Order::load($orderId)->getBasket();
 // или:
 /** Sale\Basket $order объект заказа */
 $basket = Sale\Basket::loadItemsForOrder($order);
-```
-
-> Информация о корзине
-
-```php
-$price = $basket->getPrice();          // Цена с учетом скидок
-$fullPrice = $basket->getBasePrice(); // Цена без учета скидок
-$weight = $basket->getWeight();       // Общий вес корзины
 ```
 
 > Добавление товара в корзину (аналог ```CSaleBasket::Add```), обновление записи и проверка наличия
