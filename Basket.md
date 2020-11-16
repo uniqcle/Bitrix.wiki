@@ -47,7 +47,7 @@ var_dump(count($basket->getQuantityList())); // int(2) - количество п
 ### ```Basket::addProduct```
 
 <details>
-<summary>Добавление в корзину и ее обновление </summary>
+<summary>Добавление в корзину и ее обновление \Bitrix\Catalog\Product\Basket::addProduct </summary>
 
 ```php
 use Bitrix\Sale;
