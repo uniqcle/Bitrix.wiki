@@ -117,41 +117,10 @@ else
 
 </details>
 
+### ```\Bitrix\Catalog\Product\Basket::addProductToBasket()```
 
-
-> Добавление товара в корзину (аналог ```CSaleBasket::Add```), обновление записи и проверка наличия
-
-```php
-/** int $productId ID товара */
-/** int $quantity количество */
-if ($item = $basket->getExistsItem('catalog', $productId)) {
-    $item->setField('QUANTITY', $item->getQuantity() + $quantity);
-}
-else {
-    $item = $basket->createItem('catalog', $productId);
-    $item->setFields(array(
-        'QUANTITY' => $quantity,
-        'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
-        'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
-        'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProvider',
-    ));
-    /* 
-    Если вы хотите добавить товар с произвольной ценой, нужно сделать так:
-    $item->setFields(array(
-        'QUANTITY' => $quantity,
-        'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
-        'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
-        'PRICE' => $customPrice,
-        'CUSTOM_PRICE' => 'Y',
-   ));
-   */
-}
-$basket->save();
-```
-
-
-
-> ```addProductToBasket``` добавляет товар в корзину
+<details>
+<summary> Добавляет товар в корзину </summary>
 
 ```php
 // Подключаем нужные модули, если необходимо
@@ -175,6 +144,43 @@ if (!$result->isSuccess()) {
 }
 $basket->save();
 ```
+
+</details>
+
+### ```$basket->createItem()```
+
+<details>
+<summary>Добавление/обновление товара в корзине </summary>
+
+> аналог ```CSaleBasket::Add```
+
+```php
+$siteId = 's1';
+$fUserId = \Bitrix\Sale\FUser::getId();
+$productId = 18;
+
+$basket = \Bitrix\Sale\Basket::loadItemsForFUser(
+    \Bitrix\Sale\Fuser::getId(),
+    \Bitrix\Main\Context::getCurrent()->getSite() // Примечание: getSite работает только в публичной части.
+);
+
+
+$item = $basket->createItem('catalog', $productId); //создаём новый товар в корзине
+$item->setFields(array(
+    'QUANTITY' => 5,
+    'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
+    'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
+    //'PRICE'=> 10.00,
+    //'CUSTOM_PRICE'=>'Y',
+    // 'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProviderCustom', // это поле необходимо при 'CUSTOM_PRICE'=>'Y', иначе будет отображаться скидка от цены товара c PRODUCT_ID
+    'PRODUCT_PROVIDER_CLASS' => '\\Bitrix\\Catalog\\Product\\CatalogProvider'
+));
+
+$basket->save();
+```
+
+</details>
+
 
 > Получение записи по ID и удаление записи из корзины (аналог ```CSaleBasket::Delete```)
 
