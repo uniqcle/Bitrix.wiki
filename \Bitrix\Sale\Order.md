@@ -320,4 +320,8 @@ class KpbSaleHandlers
 
 </details>
 
+### Events 
+
+```OnSaleOrderBeforeSaved```, ```OnSaleOrderSaved```
+
 https://mrcappuccino.ru/blog/post/work-with-order-bitrix-d7
