@@ -17,8 +17,10 @@ https://github.com/studiofact/wiki-bitrix/wiki/%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0
 > Получить корзину текущего юзера
 
 ```php
-$basket = Sale\Basket::loadItemsForFUser(Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
-// Примечание: getSite работает только в публичной части.
+$basket = \Bitrix\Sale\Basket::loadItemsForFUser(
+             \Bitrix\Sale\Fuser::getId(),
+             \Bitrix\Main\Context::getCurrent()->getSite() // Примечание: getSite работает только в публичной части.
+          );
 ```
 
 > Или получить корзину заказа
