@@ -33,6 +33,8 @@
 
 * [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket)
 * [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
+* [Events Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/events/index.php)
+* [Methods Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/technique/index.php)
 
 </details>
 
