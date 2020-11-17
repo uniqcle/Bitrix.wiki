@@ -270,6 +270,68 @@ $orderId = $order->getId();
 
 </details>
 
+<details> 
+<summary> Еще пример оформления заказа D7 </summary>
+
+```php
+
+\Bitrix\Main\Loader::includeModule('sale');
+use Bitrix\Sale\Order,
+    Bitrix\Sale\Basket,
+    Bitrix\Sale\Delivery,
+    Bitrix\Sale\PaySystem;
+
+// товары для добавления в корзину
+$arItems = array(
+    array(
+        'PRODUCT_ID' => 8,
+        'NAME' => 'Наименование товара',
+        'PRICE' => 25000,
+        'CURRENCY' => 'RUB',
+        'QUANTITY' => 1
+    )
+);
+
+// создаём корзину, и добавляем в неё товары
+$basket = \Bitrix\Sale\Basket::create(SITE_ID);
+foreach ($arItems as $i => $arItem) {
+    $basketItem = $basket->createItem("catalog", $arItem['PRODUCT_ID']);
+    $basketItem->setFields($arItem);
+}
+
+$userId = 1;        // Заказ под admin
+$personTypeId = 1; // Тип плательщика
+
+// создаем заказ, связываем корзину с заказом (перерасчет происходит автоматически)
+$order = \Bitrix\Sale\Order::create(SITE_ID, $userId);
+$order->setPersonTypeId($personTypeId);
+$order->setBasket($basket);
+
+// создаём отгрузку заказа
+$shipmentCollection = $order->getShipmentCollection();
+$shipment = $shipmentCollection->createItem(
+    \Bitrix\Sale\Delivery\Services\Manager::getObjectById(1)
+);
+$shipmentItemCollection = $shipment->getShipmentItemCollection();
+
+foreach ($basket as $basketItem) {
+    $item = $shipmentItemCollection->createItem($basketItem);
+    $item->setQuantity($basketItem->getQuantity());
+}
+
+// создаём оплату заказа
+$paymentCollection = $order->getPaymentCollection();
+$payment = $paymentCollection->createItem(
+    \Bitrix\Sale\PaySystem\Manager::getObjectById(1)
+);
+$payment->setField("SUM", $order->getPrice());
+$payment->setField("CURRENCY", $order->getCurrency());
+
+// сохраняем все параметры заказа
+$result = $order->save();
+```
+
+</details>
 
 <details> 
 <summary> Количество заказов пользователя </summary>
