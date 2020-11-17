@@ -4,6 +4,7 @@
 * [Товар в корзине (```Sale\BasketItem```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasketitem)
 * [Свойства товаров в корзине (```Sale\BasketPropertiesCollection```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasketpropertiescollection)
 * [ORM Classes](https://github.com/uniqcle/Bitrix/wiki/Basket#orm-classes)
+* [Events]()
 
 https://www.youtube.com/watch?v=0vNtKze-RNA&feature=emb_title
 
@@ -361,6 +362,29 @@ while ($property = $basketPropRes->fetch()) {
    var_dump($property);
 }
 ```
+
+## Events
+
+```OnSaleOrderBeforeSaved``` Происходит в самом начале процесса сохранения.
+
+```OnSaleOrderSaved``` Происходит в конце сохранения, когда заказ и все связанные сущности уже сохранены.
+
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleOrderBeforeSaved',
+    array('CustomBasket', 'updateCustomBasket'));
+
+class CustomBasket{
+
+    public function updateCustomBasket(\Bitrix\Main\Event $event){
+        $fields = $event->getParameter("fields");
+
+        file_put_contents($_SERVER["DOCUMENT_ROOT"]."/logs/basket.log", var_export( $event, true)."\n\r", FILE_APPEND );
+    }
+}
+```
+
 
 ## Deprecated
 
