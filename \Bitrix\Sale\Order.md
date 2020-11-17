@@ -331,6 +331,8 @@ $payment->setField("CURRENCY", $order->getCurrency());
 $result = $order->save();
 ```
 
+</details>
+
 <details> 
 <summary> Обновление заказа. Разрешения отгрузки </summary>
 
@@ -359,7 +361,6 @@ if ($result->isSuccess()) {
 }
 ```
 
-</details>
 
 </details>
 
