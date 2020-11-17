@@ -331,6 +331,36 @@ $payment->setField("CURRENCY", $order->getCurrency());
 $result = $order->save();
 ```
 
+<details> 
+<summary> Обновление заказа. Разрешения отгрузки </summary>
+
+```php
+// получаем объект заказа
+$order = \Bitrix\Sale\Order::load($orderId);
+ 
+// добавляем комментарий от покупателя
+$order->setField('USER_DESCRIPTION', 'Доставить до дому');
+ 
+// получаем объекты отгрузки
+$shipmentCollection = $order->getShipmentCollection();
+ 
+foreach ($shipmentCollection as $shipment) {
+    if (!$shipment->isSystem()) {
+        $shipment->allowDelivery(); // разрешаем отгрузку
+    }
+}
+ 
+// сoхраняем изменения заказа
+$result = $order->save();
+if ($result->isSuccess()) {
+    echo 'Изменения сохранены успешно!';
+} else {
+    echo $result->getError();
+}
+```
+
+</details>
+
 </details>
 
 <details> 
