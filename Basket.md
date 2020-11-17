@@ -372,6 +372,18 @@ while ($property = $basketPropRes->fetch()) {
 }
 ```
 
+> Перебрать товары в корзине текущего пользователя
+
+```php
+$basketIterator = BasketTable::getList(array(
+    'filter' => array('=FUSER_ID' => Sale\Fuser::getId(), '=ORDER_ID' => null)
+));
+
+while ($basketItem = $basketIterator->fetch()) {
+    var_dump($basketItem);
+}
+```
+
 ## Events
 
 ```OnSaleOrderBeforeSaved``` Происходит в самом начале процесса сохранения.
