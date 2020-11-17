@@ -160,28 +160,37 @@ $basket->save();
 > аналог ```CSaleBasket::Add```
 
 ```php
-$siteId = 's1';
-$fUserId = \Bitrix\Sale\FUser::getId();
-$productId = 18;
+use \Bitrix\Sale;
 
-$basket = \Bitrix\Sale\Basket::loadItemsForFUser(
-    \Bitrix\Sale\Fuser::getId(),
-    \Bitrix\Main\Context::getCurrent()->getSite() // Примечание: getSite работает только в публичной части.
+$productId = 7;
+$quantity = 1;
+
+$basket = Sale\Basket::loadItemsForFUser(Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
+
+$properties['COLOR'] = array(
+    'NAME' => 'Цвет',
+    'CODE' => 'COLOR',
+    'VALUE' => 'black',
+    'SORT' => 100
 );
 
+//создаём новый товар в корзине
+$item = $basket->createItem('catalog', $productId);
 
-$item = $basket->createItem('catalog', $productId); //создаём новый товар в корзине
 $item->setFields(array(
-    'QUANTITY' => 5,
+    'QUANTITY' => $quantity,
     'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
     'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
-    //'PRICE'=> 10.00,
-    //'CUSTOM_PRICE'=>'Y',
-    // 'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProviderCustom', // это поле необходимо при 'CUSTOM_PRICE'=>'Y', иначе будет отображаться скидка от цены товара c PRODUCT_ID
-    'PRODUCT_PROVIDER_CLASS' => '\\Bitrix\\Catalog\\Product\\CatalogProvider'
+    'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProviderCustom',
 ));
 
 $basket->save();
+
+/*
+$basketPropertyCollection = $item->getPropertyCollection();
+$basketPropertyCollection->setProperty($properties);
+$basketPropertyCollection->save();
+*/
 ```
 
 </details>
