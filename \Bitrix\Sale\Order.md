@@ -141,6 +141,126 @@ $order->save();
 // можно $somePropValue->save(), но пересчета заказа не произойдёт
 ```
 
+<details> 
+<summary> Добавляем свойства к заказу </summary>
+
+```php
+class KpbSaleHandlers
+{
+   static function onSaleOrderBeforeSaved(\Bitrix\Main\Event $event)
+   {
+      $parameters = $event->getParameters();
+      $order = $parameters['ENTITY'];
+      if (!$order instanceof \Bitrix\Sale\Order)
+      {
+         return new \Bitrix\Main\EventResult(
+            \Bitrix\Main\EventResult::ERROR,
+            new \Bitrix\Sale\ResultError('Неверный объект заказа', 'SALE_EVENT_WRONG_ORDER'),
+            'sale'
+         );
+      }
+      $properties = $order->getPropertyCollection();
+      $hash = $properties->getItemByOrderPropertyId(KPB::ORDER_HASH_PROP_ID);
+      if ((string)$hash->getValue() == '')
+      {
+         $hash->setValue(md5(serialize($order)).md5(time()));
+      }
+   }
+}
+```
+
+</details>
+
+
+<details>
+<summary>Перед сохранением заказа, проверить значение свойств заказа и в зависимости от полученного значения откоректировать его</summary>
+
+```php
+// Подписываемся на событие в init.php, но лучше выделите под это специальный файл, который подключите в init.php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler("sale", "OnSaleOrderBeforeSaved", ["\\MyNameSpace\\OrderEventer", "onOrderSave"]);
+
+// ... и класс с обработчиком в отдельном файле, так же позаботьтесь о подключении его системой
+
+namespace MyNameSpace;
+
+class OrderEventer
+{
+    public function onOrderSave(Event $event) {
+        // получим объект заказа
+        $order = $event->getParameter("ENTITY");
+
+        $propertyCollection = $order->getPropertyCollection();
+
+        /** @var \Bitrix\Sale\PropertyValue $obProp */
+        foreach ($propertyCollection as $obProp) {
+            $arProp = $obProp->getProperty();
+            
+            // нас интересуют только свойства с кодами "EXPORT_DO", "EXPORT_DO_UR"
+            if(!in_array($arProp["CODE"], ["EXPORT_DO", "EXPORT_DO_UR"])) {
+                continue;
+            }
+            
+            // Изменим значение свойства на нужное
+            if($obProp->getValue() === 'NNN') {
+                $obProp->setValue('N');
+            } elseif($obProp->getValue() !== 'Y') {
+                $obProp->setValue('Y');
+            }
+        }
+
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>При сохранении заказа, проверяет есть ли свойство PAY_LINK и в зависимости от этого добавляет свойство</summary>
+
+```php
+/* дополнение для /bitrix/php_interface/init.php */
+
+$eventManager = \Bitrix\Main\EventManager::getInstance();
+$eventManager->addEventHandler(
+    'sale',
+    'OnSaleOrderSaved',
+    'addOrderPropertyPayLink'
+);
+
+function addOrderPropertyPayLink(\Bitrix\Main\Event $event) {
+
+    /** @var \Bitrix\Sale\Order $order */
+    $order = $event->getParameter("ENTITY");
+
+    $payLinkCode = 'PAY_LINK';
+    $serverName = \Bitrix\Main\Context::getCurrent()->getServer()->getServerName();
+    $payLinkValue = 'https://' . $serverName . "/pay.php?ORDER_ID=" . $order->getId();
+
+    /** @var \Bitrix\Sale\PropertyValueCollection $propertyCollection */
+    $propertyCollection = $order->getPropertyCollection();
+
+    $property = null;
+    if($propertyCollection->getItemByOrderPropertyCode($payLinkCode) === null) {
+        $property = $propertyCollection->createItem(
+            [
+                'NAME' => 'Ссылка на оплату',
+                'CODE' => $payLinkCode,
+                'TYPE' => 'STRING',
+            ]
+        );
+    } else {
+        $property = $propertyCollection->getItemByOrderPropertyCode($payLinkCode);
+    }
+
+    if($property && $property->getValue() !== $payLinkValue) {
+        $property->setField('VALUE', $payLinkValue);
+        $order->save();
+    }
+}
+```
+
+</details>
+
 ## ```Sale\PaymentCollection```
 
 ```php
@@ -409,36 +529,6 @@ $dbOrders = \Bitrix\Sale\Order::getList(array(
 ));
 if ($arOrders = $dbOrders->fetch()) {
 	echo $arOrders['CNT'];
-}
-```
-
-</details>
-
-<details> 
-<summary> Добавляем свойства к заказу </summary>
-
-```php
-class KpbSaleHandlers
-{
-   static function onSaleOrderBeforeSaved(\Bitrix\Main\Event $event)
-   {
-      $parameters = $event->getParameters();
-      $order = $parameters['ENTITY'];
-      if (!$order instanceof \Bitrix\Sale\Order)
-      {
-         return new \Bitrix\Main\EventResult(
-            \Bitrix\Main\EventResult::ERROR,
-            new \Bitrix\Sale\ResultError('Неверный объект заказа', 'SALE_EVENT_WRONG_ORDER'),
-            'sale'
-         );
-      }
-      $properties = $order->getPropertyCollection();
-      $hash = $properties->getItemByOrderPropertyId(KPB::ORDER_HASH_PROP_ID);
-      if ((string)$hash->getValue() == '')
-      {
-         $hash->setValue(md5(serialize($order)).md5(time()));
-      }
-   }
 }
 ```
 
