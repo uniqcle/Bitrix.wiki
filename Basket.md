@@ -5,7 +5,7 @@
 * [Свойства товаров в корзине (```Sale\BasketPropertiesCollection```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasketpropertiescollection)
 * [ORM Classes](https://github.com/uniqcle/Bitrix/wiki/Basket#orm-classes)
 * [Events](https://github.com/uniqcle/Bitrix/wiki/Basket#events)
-* [Deprecated]()
+* [Deprecated](https://github.com/uniqcle/Bitrix/wiki/Basket#deprecated)
 * [Additional](https://github.com/uniqcle/Bitrix/wiki/Basket#additional)
 
 ### ```Sale\Basket```
