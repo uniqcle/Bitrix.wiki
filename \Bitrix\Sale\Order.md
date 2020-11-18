@@ -9,7 +9,7 @@
 
 ```https://dev.1c-bitrix.ru/api_d7/bitrix/sale/classes/order/index.php```
 
-### ```Sale\Order```
+## ```Sale\Order```
 
 > Получить существующий заказ
 
@@ -71,7 +71,7 @@ $discountData = $order->getDiscount()->getApplyResult();
 
 В массиве ```$discountData['DISCOUNT_LIST']``` содержится список скидок, в ```$discountData['COUPON_LIST']``` содержится список купонов. Т.к. скидки можно отключать в админке, следует проверять поле APPLY: если Y - скидка/купон применёны, если N - были отключены менеджером.
 
-### ```Sale\Basket```
+## ```Sale\Basket```
 
 > Привязать и получить корзину заказа
 
@@ -80,7 +80,7 @@ $order->setBasket($basket);
 $basket = $order->getBasket();
 ```
 
-### ```Sale\PropertyValueCollection```
+## ```Sale\PropertyValueCollection```
 
 Свойства заказа - объекты ```Bitrix\Sale\PropertyValue``` - собраны в коллекции ```propertyCollection```
 
@@ -141,7 +141,7 @@ $order->save();
 // можно $somePropValue->save(), но пересчета заказа не произойдёт
 ```
 
-### ```Sale\PaymentCollection```
+## ```Sale\PaymentCollection```
 
 ```php
 $paymentCollection = $order->getPaymentCollection();
@@ -414,8 +414,19 @@ class KpbSaleHandlers
 
 </details>
 
-### Events 
+## Events 
 
 ```OnSaleOrderBeforeSaved```, ```OnSaleOrderSaved```
 
 https://mrcappuccino.ru/blog/post/work-with-order-bitrix-d7
+
+## ORM
+
+```php
+// Получение свойств заказа
+$props = Bitrix\Sale\Internals\OrderPropsValueTable::getList([
+    'filter' => [
+        'ORDER_ID' => $orderId
+    ]
+])->fetchAll();
+```
