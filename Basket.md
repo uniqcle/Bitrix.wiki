@@ -36,9 +36,27 @@ var_dump($basket->getQuantityList()); // возвращает массив "ко
 
 var_dump(array_sum($basket->getQuantityList())); // float(3) - количество товаров в корзине
 var_dump(count($basket->getQuantityList())); // int(2) - количество позиций в корзине
+
+$basket->getPrice();        // Цена всей корзины с учетом скидок
+$basket->getBasePrice();    // Цена всей корзины без учета скидок  
+$basket->getVatSum();       // Сумма  ндс
+$basket->getVatRate();      // Ставка ндс
 ```
 
+<details>
+<summary>Удаление позиции корзины по идентификатору позиции корзины</summary>
 
+
+```php
+// для успешного удаления, корзина должна быть получена через getBasket, а не через getOrderableBasket
+$item=$basket->getItemById($basketId); 
+$item->delete();
+$refreshStrategy = \Bitrix\Sale\Basket\RefreshFactory::create(\Bitrix\Sale\Basket\RefreshFactory::TYPE_FULL);
+$basket->refresh($refreshStrategy);    
+$basket->save();
+```
+
+</details>
 
 ### ```\Bitrix\Catalog\Product\Basket::addProduct```
 
@@ -159,14 +177,6 @@ $basketPropertyCollection->save();
 </details>
 
 
-> Получение записи по ID и удаление записи из корзины (аналог ```CSaleBasket::Delete```)
-
-```php
-$basket->getItemById($id)->delete();
-$basket->save();
-```
-
-
 ### ```Sale\BasketItem```
 
 > Товары в корзине представлены в виде коллекции объектов класса ```Bitrix\Sale\BasketItem```
@@ -187,21 +197,38 @@ foreach ($basket as $basketItem) {
 
 ```php
 $item = $basketItems[0];
-$item->getId();         // ID записи в корзине
-$item->getProductId();  // ID товара
-$item->getPrice();      // Цена за единицу
-$item->getQuantity();   // Количество
-$item->getFinalPrice(); // Сумма
-$item->getWeight();     // Вес
-$item->getField('NAME');// Любое поле товара в корзине
-$item->canBuy();        // true, если доступно для покупки
-$item->isDelay();       // true, если отложено
-```
-
-> Также из записи можно получить другие сущности
-
-```php
-$item->getPropertyCollection(); // Свойства товара в корзине, коллекция объектов Sale\BasketPropertyItem, см. ниже
+$item->getId();           // ID записи в корзине
+$item->getProductId();   // ID товара
+$item->getField('NAME'); // Любое поле товара в корзине
+$item->canBuy();         // true, если доступно для покупки
+$item->getBasketCode()  // код корзины
+$item->getFUserId()     // id владельца корзины
+$item->getQuantity()    // количество товара
+$item->getWeight()     // вес товара
+$item->canBuy()        // товар доступен для покупки
+$item->isDelay()      // товар отложен
+$item->getCurrency()  // код валюты
+$item->getFinalPrice()// стоимость всех единиц позиции товара
+$item->getPrice()     // цена с учетом скидок
+$item->getBasePrice() // цена без учета скидок
+$item->getDefaultPrice() // цена по умолчанию
+$item->getDiscountPrice() // величина скидки
+$item->isCustomPrice()    // цена указана вручную (без использования провайдера)
+$item->getVatRate()       // ставка гдс
+$item->getPriceWithVat()  // цена с ндс
+$item->getBasePriceWithVat() // базовая цена с ндс
+$item->getInitialPrice()     // исходная цена без ндс 
+$item->getVat()              // ндс
+$item->isVatInPrice()        // цена включает ндс
+$item->getCallbackFunction() // поле "CALLBACK_FUNC"
+$item->getProviderEntity()   // объект провайдера
+$item->getProvider()         // класс провайдера
+$item->getField('PRICE')     // получение значения любого поля
+$item->getAvailableFields()  //  массив кодов всех полей
+$item->getSettableFields()   // массив кодов изменяемых полей
+$item->getCalculatedFields() // массив кодов генерируемых полей
+$item->isCalculatedField('FIELD_NAME') // поле является генерируемым
+$item->isBarcodeMulti()
 $item->getCollection();         // Корзина, в которой лежит товар
 ```
 
@@ -217,6 +244,37 @@ $item->setFields(array(
 $item->delete(); // Удаление
 $item->save();   // Сохранение изменения, можно использовать и $basket->save();
 ```
+
+> Получение записи по ID и удаление записи из корзины (аналог ```CSaleBasket::Delete```)
+
+```php
+$basket->getItemById($id)->delete();
+$basket->save();
+```
+
+<details>
+<summary>Поиск позиции в корзине</summary>
+
+```php
+$item = $basket->getItemById($id);                 // по id, $item->getId()
+$item = $basket->getItemByBasketCode($basketCode); // по коду корзины, $item->getBasketCode()
+$item = $basket->getExistsItem($moduleId, $productId, $properties); // по коду товара и свойствам корзины
+$item = $basket->getExistsItemByItem($basketItem); // по объекту BasketItem
+```
+
+</details>
+
+<details>
+<summary> Получение количества товаров и количества позиций в корзине </summary>
+
+```php
+$productCount = count($basket->getQuantityList());
+$itemCount = array_sum($basket->getQuantityList());
+foreach ($basket as $basketItem)
+	$arResult['basket'][$basketItem->getProductId()] = $basketItem->getQuantity(); // массив соответствий PRODUCT_ID и количества
+```
+
+</details>
 
 <details>
 <summary> Есть ли товар в корзине для текущ. покупателя </summary>
@@ -248,17 +306,70 @@ pre($productByBasketItem->getId()); // Сам объект
 
 </details>
 
+<details>
+<summary> Получение объекта корзины и массива товаров в корзине </summary>
+
+```php
+$basket = \Bitrix\Sale\Basket::loadItemsForFUser(
+    \Bitrix\Sale\Fuser::getId(), 
+    \Bitrix\Main\Context::getCurrent()->getSite()
+);
+
+$basketItems = $basket->getBasketItems(); // все товары
+$basketItemsOrderable = $basket->getOrderableItems(); // только товары, доступные для заказа
+
+//Немного другой способ, позволяет получить корзину только с товарами, которые доступны для заказа
+$basketStorage = \Bitrix\Sale\Basket\Storage::getInstance(
+    \Bitrix\Sale\Fuser::getId(), 
+    \Bitrix\Main\Context::getCurrent()->getSite()
+);
+$basket = $basketStorage->getOrderableBasket();
+```
+
+</details>
+
+
+<details>
+<summary>Удаление товара с с идентификатором в переменной $productId из корзины </summary>
+
+```php
+// если в корзине присутствует один и тот же товар с разными свойствами, то все позиции корзины будут удалены
+// для успешного удаления, корзина должна быть получена через getBasket, а не через getOrderableBasket
+foreach ($basket as $item){
+    if($item->getProductId()!=$productId)
+        continue;
+    $item->delete();
+    $refreshStrategy = \Bitrix\Sale\Basket\RefreshFactory::create(\Bitrix\Sale\Basket\RefreshFactory::TYPE_FULL);
+    $basket->refresh($refreshStrategy);    
+    $basket->save();
+}
+```
+
+</details>
+
 ### ```Sale\BasketPropertiesCollection```
 
 У товара в корзине можно получить коллекцию свойств - объект ```Bitrix\Sale\BasketPropertiesCollection```. Метод ```getPropertyValues``` возвращает массив свойств.
 
+
 ```php
-/** Sale\BasketItem $item объект товара в корзине */
-$basketPropertyCollection = $item->getPropertyCollection(); 
+$basketPropertyCollection = $item->getPropertyCollection();  // Свойства товара в корзине, коллекция объектов Sale\BasketPropertyItem
 $basketPropertyCollection->getPropertyValues();
 ```
 
-> Добавить новое свойство или изменить существующие можно следующим образом:
+```php
+// Получение свойств позиции корзины
+foreach ($item->getPropertyCollection() as $property) // \Bitrix\Sale\BasketPropertyItem
+{
+    var_dump($property->getField('NAME'));   // string(14) "Product XML_ID"
+    var_dump($property->getField('CODE'));   // string(14) "PRODUCT.XML_ID"
+    var_dump($property->getField('VALUE'));  // string(36) "1b31a4b4-6917-43c8-8591-c3812e013fcc"
+    var_dump($property->getField('SORT'));   // string(3) "100" 
+    var_dump($property->getField('XML_ID')); // string(16) "bx_5ef392ec7e158"
+}
+```
+
+> Добавить новое свойство или изменить существующие можно следующим образом
 
 ```php
 $basketPropertyCollection->setProperty(array(
@@ -283,6 +394,85 @@ foreach ($basketPropertyCollection as $propertyItem) {
 }
 $basketPropertyCollection->save();
 ```
+
+
+<details>
+<summary> Функции для работы со свойствами корзины по символьному коду </summary>
+
+```php
+function getBasketPropertyValue(\Bitrix\Sale\BasketItem $item,$code)
+{
+	foreach ($item->getPropertyCollection() as $property)
+	{
+		if($property->getField('CODE')!=$code)
+			continue;
+		return $property->getField('VALUE');
+	}
+	return false;
+}
+
+function getBasketPropertyValues(\Bitrix\Sale\BasketItem $item)
+{
+	$values = array();
+	foreach ($item->getPropertyCollection() as $property)
+		$values[$property->getField('CODE')] = $property->getField('VALUE');
+	return $values;
+}
+
+function saveBasketProperty(\Bitrix\Sale\BasketItem $item,$code,$value=false,$name=false,$sort=false,$xmlId=false)
+{
+	foreach ($item->getPropertyCollection() as $property)
+	{
+		if($property->getField('CODE')!=$code)
+			continue;
+		if($value!==false)
+			$property->setField('VALUE', $value);
+		if($name!==false)
+			$property->setField('NAME', $name);			
+		if($sort!==false)
+			$property->setField('SORT', $sort);			
+		if($xmlId!==false)
+			$property->setField('XML_ID', $xmlId);			
+		return;
+	}
+	$property = $item->getPropertyCollection()->createItem();
+	$property->setField('CODE', strval($code));
+	$property->setField('VALUE', strval($value));
+	$property->setField('NAME', strval($name));
+	$property->setField('SORT', $sort!==false?$sort:'100');
+	if($xmlId!==false)
+		$property->setField('XML_ID', $xmlId);			
+}
+
+function deleteBasketProperty(\Bitrix\Sale\BasketItem $item,$code)
+{
+	foreach ($item->getPropertyCollection() as $property)
+	{
+		if($property->getField('CODE')!=$code)
+			continue;
+		$property->delete();
+		return;
+	}
+}
+
+// использование
+
+// получить значение по символьному коду
+var_dump(getBasketPropertyValue($item,'test'));
+
+// получить массив значений, где ключом является символьный код
+var_dump(getBasketPropertyValues($item));
+
+// сохранить значение (добавить или обновить)
+saveBasketProperty($item,'test','123');
+$basket->save(); // для корзины заказа должно быть $order->save();
+			
+// удалить значение
+deleteBasketProperty($item,'test');
+$basket->save(); // для корзины заказа должно быть $order->save();
+```
+
+</details>
 
 ### ORM Classes
 
