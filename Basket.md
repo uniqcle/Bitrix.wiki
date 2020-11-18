@@ -28,20 +28,65 @@ $basket = Sale\Order::load($orderId)->getBasket();  // $orderId номер за�
 // или
 $basket = Sale\Basket::loadItemsForOrder($order); // $order объект заказа
 
-// Корзина в виде, пригодной для использования в письме или для вывода количества товаров
-var_dump($basket->getListOfFormatText()); // возвращает корзину в читаемом виде:
-// array(2) { [11]=> string(101) "Тарелка [Цвет: Кофе с молоком] - 2 : 2 199 руб." [12]=> string(65) "Кружка - 1 : 1 899 руб." }
-var_dump($basket->getQuantityList()); // возвращает массив "количеств" товаров в корзине:
-// array(3) { [11]=> float(2) [12]=> float(1) }
-
-var_dump(array_sum($basket->getQuantityList())); // float(3) - количество товаров в корзине
-var_dump(count($basket->getQuantityList())); // int(2) - количество позиций в корзине
-
 $basket->getPrice();        // Цена всей корзины с учетом скидок
 $basket->getBasePrice();    // Цена всей корзины без учета скидок  
 $basket->getVatSum();       // Сумма  ндс
 $basket->getVatRate();      // Ставка ндс
+$basket->getListOfFormatText());       // возвращает корзину в читаемом виде, например в письме 
+$basket->getQuantityList();            // возвращает массив "количеств" товаров в корзине
+array_sum($basket->getQuantityList()); // float(3) - количество товаров в корзине
+count($basket->getQuantityList());    // int(2) - количество позиций в корзине
 ```
+
+<details>
+<summary> Получение информации о скидках в корзине </summary>
+
+```php
+// (в компоненте "bitrix:sale.basket.basket" эта информация уже доступна в переменной $arResult['APPLIED_DISCOUNT_LIST'])
+if (!$basket->getOrder())
+{
+	$userId = $USER->GetID() ?: CSaleUser::GetAnonymousUserID();
+	$order = \Bitrix\Sale\Order::create(\Bitrix\Main\Context::getCurrent()->getSite(), $userId);
+
+	$result = $order->appendBasket($basket);
+	if ($result->isSuccess())
+	{
+	}
+
+	$discounts = $order->getDiscount();
+	$showPrices = $discounts->getShowPrices();
+	if (!empty($showPrices['BASKET']))
+	{
+		foreach ($showPrices['BASKET'] as $basketCode => $data)
+		{
+			$basketItem = $basket->getItemByBasketCode($basketCode);
+			if ($basketItem instanceof \Bitrix\Sale\BasketItemBase)
+			{
+				$basketItem->setFieldNoDemand('BASE_PRICE', $data['SHOW_BASE_PRICE']);
+				$basketItem->setFieldNoDemand('PRICE', $data['SHOW_PRICE']);
+				$basketItem->setFieldNoDemand('DISCOUNT_PRICE', $data['SHOW_DISCOUNT']);
+			}
+		}
+	}
+}
+
+$order = $basket->getOrder();
+$calcResults = $order->getDiscount()->getApplyResult(true);
+
+$fullDiscountList = $calcResults['FULL_DISCOUNT_LIST'];
+
+$appliedDiscountList = array();
+
+foreach ($calcResults['DISCOUNT_LIST'] as $discountData)
+{
+	if (isset($calcResults['FULL_DISCOUNT_LIST'][$discountData['REAL_DISCOUNT_ID']]))
+	{
+		$appliedDiscountList[$discountData['REAL_DISCOUNT_ID']] = $calcResults['FULL_DISCOUNT_LIST'][$discountData['REAL_DISCOUNT_ID']];
+	}
+}
+```
+
+</details>
 
 <details>
 <summary>Удаление позиции корзины по идентификатору позиции корзины</summary>
@@ -123,9 +168,7 @@ if ($basketResult->isSuccess())
     $basket->refresh();
 
     $basket->save();
-}
-else
-{
+} else {
     $res['success'] = false;
     $res['error'] = $basketResult->getErrorMessages();
 }
