@@ -275,43 +275,72 @@ $orderId = $order->getId();
 <summary> Еще пример оформления заказа D7 </summary>
 
 ```php
+use Bitrix\Sale\Basket;
 
-\Bitrix\Main\Loader::includeModule('sale');
-use Bitrix\Sale\Order,
-    Bitrix\Sale\Basket,
-    Bitrix\Sale\Delivery,
-    Bitrix\Sale\PaySystem;
 
-// товары для добавления в корзину
-$arItems = array(
+// Создаем корзину со множеством товаров
+/*
+ $arItems = array(
     array(
         'PRODUCT_ID' => 8,
         'NAME' => 'Наименование товара',
+        'QUANTITY' => 1,
         'PRICE' => 25000,
         'CURRENCY' => 'RUB',
-        'QUANTITY' => 1
+        'CUSTOM_PRICE'=>'Y',
+        'PRODUCT_PROVIDER_CLASS' => '',
+    ),
+    array(
+        'PRODUCT_ID' => 7,
+        'NAME' => 'Наименование товара',
+        'QUANTITY' => 1,
+        'PRICE' => 25000,
+        'CURRENCY' => 'RUB',
+        'CUSTOM_PRICE'=>'Y',
+        'PRODUCT_PROVIDER_CLASS' => '',
     )
 );
 
-// создаём корзину, и добавляем в неё товары
 $basket = \Bitrix\Sale\Basket::create(SITE_ID);
 foreach ($arItems as $i => $arItem) {
     $basketItem = $basket->createItem("catalog", $arItem['PRODUCT_ID']);
     $basketItem->setFields($arItem);
 }
 
+$basket->save();
+*/
+
+
+// Создаем корзину со одним товаров
+$productId = 18;
+$basket = \Bitrix\Sale\Basket::create(SITE_ID);
+
+$item = $basket->createItem('catalog', $productId);
+$item->setFields(array(
+    'QUANTITY' => 1,
+    'CURRENCY' => 'RUB',
+    'LID' => SITE_ID,
+    'PRODUCT_PROVIDER_CLASS' => '\CCatalogProductProvider',
+));
+
+$basket->save();
+
+
+
 $userId = 1;        // Заказ под admin
 $personTypeId = 1; // Тип плательщика
+
 
 // создаем заказ, связываем корзину с заказом (перерасчет происходит автоматически)
 $order = \Bitrix\Sale\Order::create(SITE_ID, $userId);
 $order->setPersonTypeId($personTypeId);
 $order->setBasket($basket);
 
+
 // создаём отгрузку заказа
 $shipmentCollection = $order->getShipmentCollection();
 $shipment = $shipmentCollection->createItem(
-    \Bitrix\Sale\Delivery\Services\Manager::getObjectById(1)
+    \Bitrix\Sale\Delivery\Services\Manager::getObjectById(3) // 3 - ID службы доставки
 );
 $shipmentItemCollection = $shipment->getShipmentItemCollection();
 
@@ -320,10 +349,11 @@ foreach ($basket as $basketItem) {
     $item->setQuantity($basketItem->getQuantity());
 }
 
+
 // создаём оплату заказа
 $paymentCollection = $order->getPaymentCollection();
 $payment = $paymentCollection->createItem(
-    \Bitrix\Sale\PaySystem\Manager::getObjectById(1)
+    \Bitrix\Sale\PaySystem\Manager::getObjectById(2)
 );
 $payment->setField("SUM", $order->getPrice());
 $payment->setField("CURRENCY", $order->getCurrency());
