@@ -284,6 +284,48 @@ foreach ($basketPropertyCollection as $propertyItem) {
 $basketPropertyCollection->save();
 ```
 
+<details>
+<summary>Перед сохранением заказа, проверить значение свойств заказа и в зависимости от полученного значения откоректировать его</summary>
+
+```php
+// Подписываемся на событие в init.php, но лучше выделите под это специальный файл, который подключите в init.php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler("sale", "OnSaleOrderBeforeSaved", ["\\MyNameSpace\\OrderEventer", "onOrderSave"]);
+
+// ... и класс с обработчиком в отдельном файле, так же позаботьтесь о подключении его системой
+
+namespace MyNameSpace;
+
+class OrderEventer
+{
+    public function onOrderSave(Event $event) {
+        // получим объект заказа
+        $order = $event->getParameter("ENTITY");
+
+        $propertyCollection = $order->getPropertyCollection();
+
+        /** @var \Bitrix\Sale\PropertyValue $obProp */
+        foreach ($propertyCollection as $obProp) {
+            $arProp = $obProp->getProperty();
+            
+            // нас интересуют только свойства с кодами "EXPORT_DO", "EXPORT_DO_UR"
+            if(!in_array($arProp["CODE"], ["EXPORT_DO", "EXPORT_DO_UR"])) {
+                continue;
+            }
+            
+            // Изменим значение свойства на нужное
+            if($obProp->getValue() === 'NNN') {
+                $obProp->setValue('N');
+            } elseif($obProp->getValue() !== 'Y') {
+                $obProp->setValue('Y');
+            }
+        }
+
+    }
+}
+```
+
+</details>
+
 ### ORM Classes
 
 Обращаться напрямую к таблице корзины, без использования объектов можно с использованием ORM-класса ```Bitrix\Sale\Internals\BasketTable```. Например, перебрать товары в корзине текущего пользователя:
