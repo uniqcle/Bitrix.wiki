@@ -446,9 +446,25 @@ class KpbSaleHandlers
 
 ## Events 
 
-```OnSaleOrderBeforeSaved```, ```OnSaleOrderSaved```
+```OnSaleOrderBeforeSaved``` Происходит в самом начале процесса сохранения.
 
-https://mrcappuccino.ru/blog/post/work-with-order-bitrix-d7
+```OnSaleOrderSaved``` Происходит в конце сохранения, когда заказ и все связанные сущности уже сохранены.
+
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleOrderBeforeSaved',
+    array('CustomBasket', 'updateCustomBasket'));
+
+class CustomBasket{
+
+    public function updateCustomBasket(\Bitrix\Main\Event $event){
+        $fields = $event->getParameter("fields");
+
+        file_put_contents($_SERVER["DOCUMENT_ROOT"]."/logs/basket.log", var_export( $event, true)."\n\r", FILE_APPEND );
+    }
+}
+```
 
 ## ORM
 
