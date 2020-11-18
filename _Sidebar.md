@@ -25,6 +25,7 @@
 * [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable)
 * [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable)
 * [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
+* [Events Doc](https://dev.1c-bitrix.ru/api_help/catalog/events/index.php)
 
 </details>
 
