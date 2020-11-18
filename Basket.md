@@ -6,7 +6,7 @@
 * [ORM Classes](https://github.com/uniqcle/Bitrix/wiki/Basket#orm-classes)
 * [Events](https://github.com/uniqcle/Bitrix/wiki/Basket#events)
 * [Deprecated]()
-* [Additional]()
+* [Additional](https://github.com/uniqcle/Bitrix/wiki/Basket#additional)
 
 ### ```Sale\Basket```
 
