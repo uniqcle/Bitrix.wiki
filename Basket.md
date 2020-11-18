@@ -5,6 +5,8 @@
 * [Свойства товаров в корзине (```Sale\BasketPropertiesCollection```)](https://github.com/uniqcle/Bitrix/wiki/Basket#salebasketpropertiescollection)
 * [ORM Classes](https://github.com/uniqcle/Bitrix/wiki/Basket#orm-classes)
 * [Events](https://github.com/uniqcle/Bitrix/wiki/Basket#events)
+* [Deprecated]()
+* [Additional]()
 
 ### ```Sale\Basket```
 
@@ -470,3 +472,7 @@ foreach($arResult['ITEMS'] as &$arItem){
 ```
 
 </details>
+
+## Additional
+
+https://burlaka.studio/lab/order_basket_and_so_so/
