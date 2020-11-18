@@ -326,6 +326,53 @@ class OrderEventer
 
 </details>
 
+<details>
+<summary>При сохранении заказа, проверяет есть ли свойство PAY_LINK и в зависимости от этого добавляет свойство</summary>
+
+```php
+/* дополнение для /bitrix/php_interface/init.php */
+
+$eventManager = \Bitrix\Main\EventManager::getInstance();
+$eventManager->addEventHandler(
+    'sale',
+    'OnSaleOrderSaved',
+    'addOrderPropertyPayLink'
+);
+
+function addOrderPropertyPayLink(\Bitrix\Main\Event $event) {
+
+    /** @var \Bitrix\Sale\Order $order */
+    $order = $event->getParameter("ENTITY");
+
+    $payLinkCode = 'PAY_LINK';
+    $serverName = \Bitrix\Main\Context::getCurrent()->getServer()->getServerName();
+    $payLinkValue = 'https://' . $serverName . "/pay.php?ORDER_ID=" . $order->getId();
+
+    /** @var \Bitrix\Sale\PropertyValueCollection $propertyCollection */
+    $propertyCollection = $order->getPropertyCollection();
+
+    $property = null;
+    if($propertyCollection->getItemByOrderPropertyCode($payLinkCode) === null) {
+        $property = $propertyCollection->createItem(
+            [
+                'NAME' => 'Ссылка на оплату',
+                'CODE' => $payLinkCode,
+                'TYPE' => 'STRING',
+            ]
+        );
+    } else {
+        $property = $propertyCollection->getItemByOrderPropertyCode($payLinkCode);
+    }
+
+    if($property && $property->getValue() !== $payLinkValue) {
+        $property->setField('VALUE', $payLinkValue);
+        $order->save();
+    }
+}
+```
+
+</details>
+
 ### ORM Classes
 
 Обращаться напрямую к таблице корзины, без использования объектов можно с использованием ORM-класса ```Bitrix\Sale\Internals\BasketTable```. Например, перебрать товары в корзине текущего пользователя:
