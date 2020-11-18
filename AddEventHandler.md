@@ -145,6 +145,25 @@ function OnOrderUpdateHandler(\Bitrix\Main\Event $event){
 // код...
 }
 ```
+```php
+use Bitrix\Main\EventManager;
+use Bitrix\Sale;
+
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleOrderSaved ',
+    array('CustomBasket', 'updateCustomBasket'));
+
+class CustomBasket{
+
+    public function updateCustomBasket(\Bitrix\Main\Event $event){
+        $parameters = $event->getParameters();
+        $order = $parameters['ENTITY'];
+        //...
+        file_put_contents($_SERVER["DOCUMENT_ROOT"]."/logs/basket.log", var_export($event, true)."\n\r", FILE_APPEND );
+    }
+}
+```
 
 > Событие со своим классом-обработчиком
 
