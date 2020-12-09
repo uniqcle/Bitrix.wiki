@@ -235,3 +235,14 @@ return "agentCheckProps();";
 ```
 
 </details>
+
+```php
+// добавим произвольный агент не принадлежащий ни одному модулю
+CAgent::AddAgent("My_Agent_Function();");
+ 
+// файл /bitrix/php_interface/init.php
+function My_Agent_Function() {
+   // выполняем какие-либо действия      сюда скрипт импорта
+   return "My_Agent_Function();";
+}
+```
