@@ -15,6 +15,7 @@
 <summary> \Bitrix\Iblock\ </summary> 
 
 * [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
+* [IBlock Props](https://github.com/uniqcle/Bitrix/wiki/IBlock-Props)
 
 </details>
 
