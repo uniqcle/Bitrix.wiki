@@ -14,6 +14,8 @@ https://phpjs.ru/2018/09/20/%D0%B1%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%81-%D0%BD%D0
 
 https://webteam.by/articles/bitrix/slozhnaya-vyborka-na-orm/
 
+https://www.tichiy.ru/wiki/rabota-s-catalogelement-i-torgovymi-predlozheniyami-v-bitriks
+
 ## Deprecated
 
 ### ```CCatalogProduct::Add()```
