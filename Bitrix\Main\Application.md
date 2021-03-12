@@ -120,3 +120,10 @@ $redirect = $uri->getUri();                   //Результирующую с�
 // Аналог. TESTING - удаляет, SORT_BY - удаляет
 echo $APPLICATION->GetCurPageParam("TESTING=123", array("SORT_BY"));
 ```
+
+### Deprecated
+
+```php
+if (!empty($_REQUEST['name']) and !empty($_REQUEST['description'])) {
+...
+```
