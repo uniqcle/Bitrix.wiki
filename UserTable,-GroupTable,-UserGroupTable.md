@@ -270,6 +270,8 @@ https://blog.d-it.ru/dev/work-with-user-groups-on-d7-bitrix/
 
 [User Events](https://dev.1c-bitrix.ru/api_help/main/events/index.php)
 
+```Add()```, ```Update```, ```Delete```...
+
 <details> 
 <summary>  Deprecated Methods </summary> 
 
