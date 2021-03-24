@@ -6,6 +6,10 @@
 
 ## ```\Bitrix\Main\UserTable```
 
+```php
+CSite::InGroup( array(4,5) ) //Проверяем состоит ли пользователь в группах
+```
+
 ### ```getList()```
 
 > Вытаскиваем поля пользователя
@@ -18,6 +22,45 @@ $dbUser = \Bitrix\Main\UserTable::getList(array(
 if ($arUser = $dbUser->fetch()){
 	var_dump($arUser);
 }
+```
+
+> Получаем пользователя по ID
+
+```php
+$dbUser = \Bitrix\Main\UserTable::getList(array(
+	'select' => array('ID', 'NAME', 'PERSONAL_PHOTO', 'PERSONAL_WWW'),
+	'filter' => array('ID' => $USER->GetID())
+));
+if ($arUser = $dbUser->fetch()){
+	print_r($arUser);
+}
+```
+
+> Получаем ID пользователя по EMAIL
+
+```php
+use Bitrix\Main\UserTable;
+
+$user = UserTable::getList([
+    'select' => array('ID'),
+    'filter' => array('EMAIL' => 'user@mail')
+])->fetch();
+
+echo $user['ID'];
+
+//old
+$cUser = $USER::GetList(
+    $by="ID",
+    $order="desc",
+    array(
+        'EMAIL' => 'user@mail'
+    ),
+    array(
+        'SELECT' => array('ID')
+    )
+)->fetch();
+
+echo $cUser['ID'];
 ```
 
 > Выборка трех последних авторизовавшихся пользователей
