@@ -71,6 +71,54 @@ $discountData = $order->getDiscount()->getApplyResult();
 
 В массиве ```$discountData['DISCOUNT_LIST']``` содержится список скидок, в ```$discountData['COUPON_LIST']``` содержится список купонов. Т.к. скидки можно отключать в админке, следует проверять поле APPLY: если Y - скидка/купон применёны, если N - были отключены менеджером.
 
+<details> 
+<summary> Работа с заказом </summary>
+
+```php
+use Bitrix\Sale;
+
+$order = Sale\Order::load($orderId);
+
+//fields
+$order->getId();
+$order->getSiteId();
+$order->getDateInsert();
+$order->getPersonTypeId();
+$order->getUserId();
+
+$order->getPrice();
+$order->getDiscountPrice();
+$order->getDeliveryPrice();
+$order->getSumPaid();
+$order->getCurrency();
+
+$order->isPaid();
+$order->isAllowDelivery();
+$order->isShipped();
+$order->isCanceled();
+
+$allFields = $order->getAvailableFields();
+$order->getField("ORDER_WEIGHT");
+$order->getField('PRICE');
+
+//change
+$order->setField('USER_DESCRIPTION', 'Comment');
+$order->save();
+
+//payments and deliveries
+$paymentIds = $order->getPaymentSystemId();
+$deliveryIds = $order->getDeliverySystemId();
+
+//discounts
+$discountData = $order->getDiscount()->getApplyResult();
+
+//basket
+$order->setBasket($basket);
+$basket = $order->getBasket();
+```
+
+</details>
+
 ## ```Sale\Basket```
 
 > Привязать и получить корзину заказа
