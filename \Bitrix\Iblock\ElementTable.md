@@ -185,3 +185,6 @@ while ($arItem = $dbItem->fetch()) {
    }
     ?>
 ```
+
+### ```SetPropertyValues```, ```SetPropertyValuesEx```, ```SetPropertyValueCode```
+http://alexvaleev.ru/iblock-prop-update/
