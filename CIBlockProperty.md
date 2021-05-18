@@ -1,4 +1,7 @@
+### ```SetPropertyValues```, ```SetPropertyValuesEx```, ```SetPropertyValueCode```
 http://alexvaleev.ru/iblock-prop-update/
+
+### ```CIBlockProperty```
 
 ```php
 //Из свойства Производитель получаем массив значений
