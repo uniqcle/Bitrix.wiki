@@ -15,7 +15,7 @@
 <summary> \Bitrix\Iblock\ </summary> 
 
 * [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
-* [IBlock Props](https://github.com/uniqcle/Bitrix/wiki/IBlock-Props)
+* [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/IBlock-Props)
 * [Events Doc](https://dev.1c-bitrix.ru/api_help/iblock/events/index.php)
 
 </details>
