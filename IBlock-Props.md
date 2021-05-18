@@ -1,1 +1,0 @@
-http://alexvaleev.ru/iblock-prop-update/
