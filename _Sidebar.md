@@ -16,6 +16,7 @@
 
 * [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
 * [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty)
+* [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection)
 * [Events Doc](https://dev.1c-bitrix.ru/api_help/iblock/events/index.php)
 
 </details>
