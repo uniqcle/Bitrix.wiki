@@ -359,6 +359,93 @@ $service->initiatePay($onePayment, $context->getRequest());
 ```
 
 <details> 
+<summary> Пример оформления заказа с POST запросом </summary>
+
+```php
+if (isset($_POST['name']))
+{
+	require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+	CModule::IncludeModule("catalog");
+	CModule::IncludeModule("sale");
+
+	global $USER;
+	$message = $_REQUEST['message'];
+	$name = $_REQUEST['name'];
+	$email = $_REQUEST['email'];
+	$phone = $_REQUEST['phone'];
+	$address = $_REQUEST['address'];
+	$kind = $_REQUEST['kind'];
+	$productID = $_REQUEST['product'];
+	if ($productID=="" || !is_numeric($productID) || $productID<=0) die ("Что-то пошло не так. Возможно вы робот");
+	$siteId = Context::getCurrent()->getSite();
+	$currencyCode = CurrencyManager::getBaseCurrency();
+	if ($USER->isAuthorized())
+	{
+		$userId=$USER->GetId();
+	}
+	else
+	{
+		$userId=\CSaleUser::GetAnonymousUserID();
+		$USER->Authorize($userId);
+	}
+	$order = Order::create($siteId, $userId);
+	$order->setPersonTypeId(1);
+	$order->setField('CURRENCY', $currencyCode);
+	if ($message) {
+    	$order->setField('USER_DESCRIPTION', $message); // Устанавливаем поля комментария покупателя
+	}
+//привязываем товар к заказу
+	$basket = Basket::create($siteId);
+	$item = $basket->createItem('catalog', $productID);
+	$item->setFields(array(
+    	'QUANTITY' => 1,
+    	'CURRENCY' => $currencyCode,
+    	'LID' => $siteId,
+    	'PRODUCT_PROVIDER_CLASS' => '\CCatalogProductProvider',
+	));
+	$order->setBasket($basket);
+	// Создаём одну отгрузку и устанавливаем способ доставки - "Без доставки" (он служебный)
+	$shipmentCollection = $order->getShipmentCollection();
+	$shipment = $shipmentCollection->createItem();
+	$service = Delivery\Services\Manager::getById(Delivery\Services\EmptyDeliveryService::getEmptyDeliveryServiceId());
+	$shipment->setFields(array(
+    	'DELIVERY_ID' => $service['ID'],
+    	'DELIVERY_NAME' => $service['NAME'],
+	));
+	$shipmentItemCollection = $shipment->getShipmentItemCollection();
+	$shipmentItem = $shipmentItemCollection->createItem($item);
+	$shipmentItem->setQuantity($item->getQuantity());
+	// Создаём оплату
+	$paymentCollection = $order->getPaymentCollection();
+	$payment = $paymentCollection->createItem();
+	$paySystemService = PaySystem\Manager::getObjectById(21);
+	$payment->setFields(array(
+		'PAY_SYSTEM_ID' => $paySystemService->getField("PAY_SYSTEM_ID"),
+    	'PAY_SYSTEM_NAME' => $paySystemService->getField("NAME"),
+		'SUM'=>$order->getPrice(),
+		'PS_STATUS_MESSAGE'=>'Tinkoff Processed',
+	));
+	// Устанавливаем свойства
+	$propertyCollection = $order->getPropertyCollection();
+	$phoneProp = $propertyCollection->getPhone();
+	$phoneProp->setValue($phone);
+	$nameProp = $propertyCollection->getPayerName();
+	$nameProp->setValue($name);
+	$emailProp = $propertyCollection->getUserEmail();
+	$emailProp->setValue($email);
+	// Сохраняем
+	$order->doFinalAction(true);
+	$result = $order->save();
+	$orderid=$order->getId();	
+	//addmessage2log($orderid);
+	$paymentid=$payment->getId();
+	localredirect('/personal/order/payment_do/?ORDER_ID='.$orderid.'&PAYMENT_ID='.$paymentid);
+}
+```
+
+</details>
+
+<details> 
 <summary> Пример оформления заказа в D7 </summary>
 
 ```php
