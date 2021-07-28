@@ -8,6 +8,7 @@
 * [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO)
 * [```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
+* [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms)
 
 </details>
 
