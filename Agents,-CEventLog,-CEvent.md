@@ -250,17 +250,17 @@ function My_Agent_Function() {
 ## CEvent
 
 ```php
-AddEventHandler("main", "OnAfterUserRegister", "OnUserEmailLoginRegisterHandler");
-
-function OnUserEmailLoginRegisterHandler(&$arFields)
-{
-    if ($_SESSION['MOSCOW_SESSION']==true){ // проверяем город
-        $toSend = Array();
-        $toSend["EMAIL"] = $arFields["EMAIL"];
-        $toSend["LOGIN"] = $arFields["LOGIN"];
-        $toSend["NAME"] = $arFields["NAME"];
-        $toSend["LAST_NAME"] = $arFields["LAST_NAME"];
-        CEvent::Send("NEW_USER_M", "s1", $toSend, "N", 108); //NEW_USER_M - тип почтового события, 108 - id шаблона
-    }
-}
+$result = \Bitrix\Main\Mail\Event::send(array(
+	"EVENT_NAME" => "USER_INFO",
+	"LID" => "s1",
+	"C_FIELDS" => array(
+		"EMAIL" => "uniqcle@yandex.ru",
+		"USER_ID" => 1,
+		"TEXT" => "lorem 3 ",
+		"COUPON_NUMBER" => '234234324234234'
+	),
+	"Y", //можно не указывать
+	2 //можно не указывать
+));
 ```
+```https://tichiy.ru/wiki/otpravka-pisem-v-bitriks-na-d7-starom-yadre-i-cherez-phpmailer/```
