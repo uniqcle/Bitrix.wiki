@@ -246,3 +246,21 @@ function My_Agent_Function() {
    return "My_Agent_Function();";
 }
 ```
+
+## CEvent
+
+```php
+AddEventHandler("main", "OnAfterUserRegister", "OnUserEmailLoginRegisterHandler");
+
+function OnUserEmailLoginRegisterHandler(&$arFields)
+{
+    if ($_SESSION['MOSCOW_SESSION']==true){ // проверяем город
+        $toSend = Array();
+        $toSend["EMAIL"] = $arFields["EMAIL"];
+        $toSend["LOGIN"] = $arFields["LOGIN"];
+        $toSend["NAME"] = $arFields["NAME"];
+        $toSend["LAST_NAME"] = $arFields["LAST_NAME"];
+        CEvent::Send("NEW_USER_M", "s1", $toSend, "N", 108); //NEW_USER_M - тип почтового события, 108 - id шаблона
+    }
+}
+```
