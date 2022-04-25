@@ -5,6 +5,8 @@
 * [```options.php```](https://github.com/uniqcle/Bitrix/wiki/Module#optionsphp)
 * [Rights](https://github.com/uniqcle/Bitrix/wiki/Module#rights)
 
+https://github.com/uniqcle/Bitrix/wiki/installing-modules
+
 ## File Structure
 ```
 local 
