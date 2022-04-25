@@ -140,3 +140,46 @@ Utils::doany();
 
 </details>
 
+> ```lib/utils.php```
+
+```php
+namespace Uniqcle\Import;
+
+class UtilsTest{
+	public $param;
+
+	public function test(){
+		echo '1235';
+	}
+}
+```
+
+> ```include.php```
+
+```php
+<?php
+CModule::AddAutoloadClasses(
+	"uniqcle.import",
+	array(
+		"Uniqcle\\Import\\UtilsTest" => "lib/utils.php",
+	)
+);
+```
+
+> Вызов
+
+```php
+// 1 вариант
+if(CModule::IncludeModule("uniqcle.import")){
+	\Uniqcle\Import\UtilsTest::test();
+}
+
+//2 вариант
+use \Bitrix\Main\Loader;
+use \Uniqcle\Import\UtilsTest;
+
+Loader::includeModule("uniqcle.import");
+
+UtilsTest::test();
+```
+
