@@ -44,15 +44,9 @@
 
 </details>
 
-
 <details> 
-<summary> Developing </summary> 
+<summary> Components </summary> 
 
-* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
-* [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
-* [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
-* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
-* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
 * [D7 Component Structure](https://github.com/uniqcle/Bitrix/wiki/Component-D7-Structure)
 * [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
@@ -61,6 +55,23 @@
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
+
+</details>
+
+<details> 
+<summary> Modules </summary> 
+
+* [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
+
+</details>
+
+<details> 
+<summary> Developing </summary> 
+
+* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+* [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
+* [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
+* [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
 * [AJAX](https://github.com/uniqcle/Bitrix/wiki/AJAX)
 * [Access/Security](https://github.com/uniqcle/Bitrix/wiki/Access-Security)
 * [Gadgets](https://github.com/uniqcle/Bitrix/wiki/Gadgets)
