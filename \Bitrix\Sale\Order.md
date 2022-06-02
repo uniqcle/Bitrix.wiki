@@ -147,14 +147,14 @@ $ar = $propertyCollection->getGroupProperties($groupId); // массив сво�
 У многих свойств заказа есть определенное встроенное назначение (атрибуты ```IS_EMAIL```, ```IS_PAYER```, ```IS_LOCATION```, ```IS_LOCATION4TAX```, ```IS_PROFILE_NAME```, ```IS_ZIP```, ```IS_PHONE```, ```IS_ADDRESS```).  
 
 ```php
-$emailPropValue = $propertyCollection->getUserEmail();
-$namePropValue  = $propertyCollection->getPayerName();
-$locPropValue   = $propertyCollection->getDeliveryLocation();
-$taxLocPropValue = $propertyCollection->getTaxLocation();
-$profNamePropVal = $propertyCollection->getProfileName();
-$zipPropValue   = $propertyCollection->getDeliveryLocationZip();
-$phonePropValue = $propertyCollection->getPhone();
-$addrPropValue  = $propertyCollection->getAddress();
+$emailPropValue = $propertyCollection->getUserEmail()->getValue();
+$namePropValue  = $propertyCollection->getPayerName()->getValue();
+$locPropValue   = $propertyCollection->getDeliveryLocation()->getValue();
+//$taxLocPropValue = $propertyCollection->getTaxLocation()->getValue();
+$profNamePropVal = $propertyCollection->getProfileName()->getValue();
+//$zipPropValue   = $propertyCollection->getDeliveryLocationZip()->getValue();
+$phonePropValue = $propertyCollection->getPhone()->getValue();
+$addrPropValue  = $propertyCollection->getAddress()->getValue();
 ```
 
 > Получить значение свойства по ID
