@@ -23,7 +23,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> \Bitrix\Catalog\ </summary>
 
 * [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable)
@@ -34,7 +34,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> \Bitrix\Sale\ </summary> 
 
 * [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket)
@@ -44,7 +44,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> Components </summary> 
 
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
@@ -58,14 +58,14 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> Modules </summary> 
 
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 
 </details>
 
-<details> 
+<details open> 
 <summary> Developing </summary> 
 
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
