@@ -13,7 +13,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> \Bitrix\Iblock\ </summary> 
 
 * [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
