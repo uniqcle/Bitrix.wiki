@@ -1,4 +1,4 @@
-<details> 
+<details open> 
 <summary> \Bitrix\Main </summary> 
 
 * [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro)
