@@ -10,6 +10,7 @@
 * [```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable)
 * [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
 * [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms)
+* [D7 snippets](https://github.com/net22sky/bitrix_d7_snippets?tab=readme-ov-file#abcd)
 
 </details>
 
