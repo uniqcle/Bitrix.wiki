@@ -81,5 +81,6 @@
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [Migrations](https://github.com/uniqcle/Bitrix/wiki/Migrations)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
+* [articles](https://github.com/gdecider/gdecider.github.io/tree/master/pages/articles)
 
 </details>
