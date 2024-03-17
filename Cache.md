@@ -1348,3 +1348,4 @@ define("BX_MEMCACHE_HOST", "unix:///tmp/memcached.sock");
 define("BX_MEMCACHE_PORT", "0");
 ```
 [Youtube link](https://www.youtube.com/watch?v=plkhF_VXGYk&feature=emb_title)
+```https://hmarketing.ru/blog/bitrix/vsye-o-keshirovanii/```
