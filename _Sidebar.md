@@ -1,5 +1,13 @@
 ## Bitrix
 
+<details>
+<summary> Intro </summary> 
+
+* [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro),
+* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
+
+</details>
+
 <details> 
 <summary> \Bitrix\ </summary> 
 
@@ -16,6 +24,13 @@
 > Catalog\ </summary> [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable), [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable), [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable), [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable), [Events Doc](https://dev.1c-bitrix.ru/api_help/catalog/events/index.php)
 
 > Sale\  [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket), [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder), [Events Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/events/index.php), [Methods Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/technique/index.php)
+
+</details>
+
+<details>
+<summary> ORM </summary> 
+
+[ORM](https://github.com/uniqcle/Bitrix/wiki/ORM), 
 
 </details>
 
@@ -43,7 +58,6 @@
 <details> 
 <summary> Developing </summary> 
 
-* [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
 * [Agents/CEventLog/CEvent](https://github.com/uniqcle/Bitrix/wiki/Agents,-CEventLog,-CEvent)
 * [Buffering, Deferred Functions](https://github.com/uniqcle/Bitrix/wiki/Buffering.-Deferred-Functions)
 * [Cache](https://github.com/uniqcle/Bitrix/wiki/Cache)
@@ -55,7 +69,7 @@
 * [Import XML](https://github.com/uniqcle/Bitrix/wiki/Import-XML)
 * [Migrations](https://github.com/uniqcle/Bitrix/wiki/Migrations)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
-* [articles](https://github.com/gdecider/gdecider.github.io/tree/master/pages/articles)
+
 
 </details>
 
