@@ -3,16 +3,7 @@
 <details> 
 <summary> \Bitrix\Main </summary> 
 
-* [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro)
-* [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication)
-* [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler)
-* [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM)
-* [```HighloadBlockTable```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable)
-* [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO)
-* [```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable)
-* [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile)
-* [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms)
-* [D7 snippets](https://github.com/net22sky/bitrix_d7_snippets?tab=readme-ov-file#abcd)
+* ```\Bitrix\Main``` [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro), [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), [ORM](https://github.com/uniqcle/Bitrix/wiki/ORM), [```HighloadBlockTable```], (https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable), [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO], ```[User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable), [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), [D7 snippets](https://github.com/net22sky/bitrix_d7_snippets?tab=readme-ov-file#abcd)
 
 </details>
 
