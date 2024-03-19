@@ -2,8 +2,7 @@
 
 ## БУС
 
-[wiki bitrix]([wiki-bitrix](https://github.com/studiofact/wiki-bitrix))
-[Базовые элементы в Битриксе](https://bitrixcasts.ru/courses/basic-elements-in-bitrix)
+[wiki bitrix](https://github.com/studiofact/wiki-bitrix?tab=readme-ov-file)
 
 
 
