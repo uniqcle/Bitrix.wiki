@@ -3,6 +3,7 @@
 ## БУС
 
 [wiki bitrix](https://github.com/studiofact/wiki-bitrix?tab=readme-ov-file)
+[Битрикс24: настройки, api, примеры](https://nikaverro.ru/blog/bitrix/?category=156)
 
 
 
