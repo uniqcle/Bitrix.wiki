@@ -1,4 +1,6 @@
-<details open> 
+## Bitrix
+
+<details> 
 <summary> \Bitrix\Main </summary> 
 
 * [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro)
@@ -14,7 +16,7 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> \Bitrix\Iblock\ </summary> 
 
 * [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable)
@@ -24,7 +26,7 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> \Bitrix\Catalog\ </summary>
 
 * [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable)
@@ -35,7 +37,7 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> \Bitrix\Sale\ </summary> 
 
 * [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket)
@@ -45,7 +47,7 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> Components </summary> 
 
 * [Template/Assets](https://github.com/uniqcle/Bitrix/wiki/Template)
@@ -59,14 +61,14 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> Modules </summary> 
 
 * [Module](https://github.com/uniqcle/Bitrix/wiki/Module)
 
 </details>
 
-<details open> 
+<details> 
 <summary> Developing </summary> 
 
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
@@ -82,5 +84,16 @@
 * [Migrations](https://github.com/uniqcle/Bitrix/wiki/Migrations)
 * [Debug](https://github.com/uniqcle/Bitrix/wiki/Debug)
 * [articles](https://github.com/gdecider/gdecider.github.io/tree/master/pages/articles)
+
+</details>
+
+## Bitrix24
+
+<details> 
+<summary> Courses </summary> 
+
+* [Bitrix Framework](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43)
+* [Документация по D7](https://dev.1c-bitrix.ru/api_d7/bitrix/main/entity/index.php)
+* [BitrixVM](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37)
 
 </details>
