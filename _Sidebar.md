@@ -19,11 +19,11 @@
 [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), 
 [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), 
 
-> Iblock\  [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty), [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection), [Events Doc](https://dev.1c-bitrix.ru/api_help/iblock/events/index.php)
+> Iblock\  [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty), [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection)
 
-> Catalog\ </summary> [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable), [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable), [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable), [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable), [Events Doc](https://dev.1c-bitrix.ru/api_help/catalog/events/index.php)
+> Catalog\ </summary> [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable), [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable), [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable), [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
 
-> Sale\  [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket), [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder), [Events Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/events/index.php), [Methods Doc](https://dev.1c-bitrix.ru/api_d7/bitrix/sale/technique/index.php)
+> Sale\  [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket), [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
 
 </details>
 
