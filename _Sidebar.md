@@ -96,5 +96,6 @@
 * [D7 API](https://dev.1c-bitrix.ru/api_d7/bitrix/main/entity/index.php)
 * [Old API](https://dev.1c-bitrix.ru/api_help/iblock/index.php)
 * [BitrixVM](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37)
+* [Администратор Битрикс24](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=48)
 
 </details>
