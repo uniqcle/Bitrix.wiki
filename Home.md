@@ -2,7 +2,7 @@
 
 ## БУС
 
-[Видео-курсы для разработчиков](https://dev.1c-bitrix.ru/learning/dev.php)
+[wiki bitrix]([wiki-bitrix](https://github.com/studiofact/wiki-bitrix))
 [Базовые элементы в Битриксе](https://bitrixcasts.ru/courses/basic-elements-in-bitrix)
 
 
