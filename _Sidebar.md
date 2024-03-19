@@ -3,7 +3,6 @@
 <details>
 <summary> Intro </summary> 
 
-* [Intro](https://github.com/uniqcle/Bitrix/wiki/Intro),
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
 
 </details>
