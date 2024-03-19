@@ -93,7 +93,8 @@
 <summary> Courses </summary> 
 
 * [Bitrix Framework](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43)
-* [Документация по D7](https://dev.1c-bitrix.ru/api_d7/bitrix/main/entity/index.php)
+* [D7 API](https://dev.1c-bitrix.ru/api_d7/bitrix/main/entity/index.php)
+* [Old API](https://dev.1c-bitrix.ru/api_help/iblock/index.php)
 * [BitrixVM](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37)
 
 </details>
