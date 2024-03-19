@@ -3,7 +3,8 @@
 ## 1C Bitrix
 
 * [wiki bitrix](https://github.com/studiofact/wiki-bitrix?tab=readme-ov-file)
-
+* [D7 snippets](https://github.com/net22sky/bitrix_d7_snippets?tab=readme-ov-file#abcd)
+* [articles](https://github.com/gdecider/gdecider.github.io/tree/master/pages/articles)
 
 
 ## Битрикс24
