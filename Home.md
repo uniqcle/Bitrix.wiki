@@ -9,7 +9,6 @@
 
 ## Битрикс24
 
-### Видеокурсы
 
 
 
@@ -20,6 +19,3 @@
 
 [Установка коробочной версии Битрикс24](https://delomatika.ru/blog/ustanovka-korobochnoi-versii-bitriks24/)
 
-### Платные курсы
-
-[Разработчик Битрикс24](https://otus.ru/lessons/bitrixdev/)
