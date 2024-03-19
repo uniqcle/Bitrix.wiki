@@ -3,10 +3,12 @@
 * [lang](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#lang)
 * [```component.php```](https://github.com/uniqcle/Bitrix/wiki/Complex-Component#componentphp)
 
-<details> 
-<summary> GROUPS </summary> 
-
-</details>
+```
+- Все в одном месте
+- Связь между простыми компонентами
+- Единые параметры
+- ЧПУ и другое
+```
 
 ## Structure Complex Component
 ```local-components-uniqcle```
