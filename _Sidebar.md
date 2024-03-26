@@ -43,6 +43,7 @@
 * [D7 Components Templates](https://github.com/uniqcle/Bitrix/wiki/D7-Components-Templates)
 * [Complex Component](https://github.com/uniqcle/Bitrix/wiki/Complex-Component)
 * [Expanding Components](https://github.com/uniqcle/Bitrix/wiki/Expending-Standart-Components)
+* [Inheritance Component](https://github.com/uniqcle/Bitrix/wiki/Inheritance-Component)
 * [Menu Component](https://github.com/uniqcle/Bitrix/wiki/Menu-Component)
 * [Catalog](https://github.com/uniqcle/Bitrix/wiki/Catalog)
 * [Checkout](https://github.com/uniqcle/Bitrix/wiki/checkout)
