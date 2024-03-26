@@ -7,6 +7,13 @@
 
 </details>
 
+<details>
+<summary> Admin Panel </summary> 
+
+* [add buttons](https://github.com/uniqcle/Bitrix/wiki/add-buttons)
+
+</details>
+
 <details> 
 <summary> \Bitrix\ </summary> 
 
