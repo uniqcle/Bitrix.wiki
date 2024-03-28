@@ -1,0 +1,20 @@
+```
+yum install установка пакетов
+top - диспетчер задач 
+du - посмотреть сколько места занимает та или иная папка
+```
+
+```
+systemctl restart httpd - перезагрузить apache
+service mysql restart - перезагрузить mysql
+systemctl restart nginx - перезапуск nginx
+service network restart
+```
+
+```
+grep -iRI "поисковая фраза" /home/bitrix/www/ - поиск строки в файлах
+
+> Archive
+tar -cvf archive.tar.gz /path/to/files - запаковать файл в архив
+tar -xvf archive.tar.gz - распаковать файл из архива
+```
