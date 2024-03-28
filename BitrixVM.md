@@ -41,8 +41,10 @@ wget http://repo.bitrix.info/yum/bitrix-env-crm.sh && chmod +x bitrix-env-crm.sh
 9. Configure Push/RTC service for the pool  (Настроить сервис Push/RTC)
 10. Background pool tasks  (Фоновые задачи)
 11. Configure Transformer service  (Настроить сервис «Конвертер файлов»)
+```
 
 ### Файловая структура
+
 
 * ```root``` - домашняя директория root
 * ```/home/bitrix/www``` - тут лежат все файлы вашего проекта
