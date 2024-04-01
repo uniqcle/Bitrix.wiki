@@ -7,8 +7,13 @@ du - посмотреть сколько места занимает та или
 ```
 systemctl restart httpd - перезагрузить apache
 service mysql restart - перезагрузить mysql
-systemctl restart nginx - перезапуск nginx
 service network restart
+```
+
+```
+nginx -t
+systemctl restart nginx
+systemctl status nginx
 ```
 
 ```
