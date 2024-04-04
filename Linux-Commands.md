@@ -12,8 +12,10 @@ service network restart
 
 ```
 nginx -t
-systemctl restart nginx
 systemctl status nginx
+systemctl restart nginx
+systemctl start nginx    // запуск
+systemctl enable nginx
 ```
 
 ```
