@@ -63,3 +63,82 @@ wget http://repo.bitrix.info/yum/bitrix-env-crm.sh && chmod +x bitrix-env-crm.sh
 ```resize2fs``` - утилита для изменения размеров файловой системы разделов
 
 Подробно в документации: ```https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37&CHAPTER_ID=08883``` 
+
+### Делегирование домена 
+
+В A-записи домена достаточно прописать IP адрес сервера, на котором развернут экземпляр Битрикс24
+
+### Скрипт для запуска установки bitrixsetup.php
+
+```
+Шаги во время установки:
+Лицензионное соглашение
+Создание администратора
+Настройка продукта «1С-Битрикс24»
+Настройка экстранета
+```
+
+### Установка сертификата
+
+```
+Генерация сертификата Let’s encrypt:
+8. Manage pool web servers 
+3. Configure certificates
+1. Configure "Let's encrypt" certificate
+
+Заполняем site name, dns name, email
+Enter site name (default):
+Enter DNS name(s): otus.uniqcle.ru
+Enter email for "Let's encrypt" notifications: uniqcle@yandex.ru
+```
+
+Отключаем https перенаправление (через BitrixVM). Либо через панель управления масштабир.
+```
+6.  Configure pool sites
+5.  Change a site's https settings
+```
+
+> Обновление платформы
+
+```Marketplace -> Соглашение -> Обновить SiteUpdate```
+
+### Настройка PUSH/PULL
+
+```
+9.  Configure Push/RTC service for the pool
+1. Install/Update NodeJS RTC service
+Настройка модулей Push and Pull (по-умолч.)
+```
+
+### Настройка почты
+
+```
+6.  Configure pool sites
+4.  Change a site's email settings
+```
+```
+Enter site name (default) or 0 to exit: Enter
+Enter From email address (ex. bob@example.org):uniqcle@yandex.ru
+Enter server address or DNS (127.0.0.1): mail.uniqcle.ru
+Enter server port (25):
+Do you want to use SMTP authentication on mail.uniqcle.ru:25? (N|y)y
+Enter login (uniqcle@yandex.ru):
+Available methods are plain,scram-sha-1,cram-md5,gssapi,external,digest-md5,login,ntlm
+Enter SMTP authentication method (default: auto): login
+Do you want to enable TLS for mail.uniqcle.ru:25 (n|Y):n
+```
+
+### Настройка систем мониторинга (просто включить)
+
+```
+5.  Configure pool monitoring
+1. Configure monitoring services
+
+Do you want to change the standard login and password for the monitoring system (Y|n)? Y
+Please enter the nagios login (default: nagiosadmin):
+Please enter the munin login (default: admin):
+
+Monitoring server: 85.209.9.179
+Nagios url:        http://85.209.9.179/nagios
+Munin  url:        http://85.209.9.179/munin
+```
