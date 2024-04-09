@@ -142,3 +142,39 @@ Monitoring server: 85.209.9.179
 Nagios url:        http://85.209.9.179/nagios
 Munin  url:        http://85.209.9.179/munin
 ```
+
+### Установка XDebug на Bitrix VM
+
+8. Manage pool web servers
+2. Manage PHP extensions
+6. Enable xdebug extension 
+reboot server > systemctl restart httpd
+
+> in PhpStorm
+
+```
+Settings -> PHP -> CLI Enterpretier -> + SSH
+```
+
+> ```/etc/php.d/z_bx_conf.ini```
+
+```
+xdebug.log = /var/log/xdebug.log
+xdebug.start_with_request = yes
+xdebug.discover_client_host = true
+xdebug.client_port = 9003
+xdebug.idekey = PHPSTORM
+xdebug.mode = debug
+xdebug.collect_params = 3
+xdebug.log_level = 0
+xdebug.client_host = 195.49.168.246   # Проверить IP компа https://www.myip.com/
+```
+
+```systemctl restart httpd```
+
+```
+Run
+Start Listening for Php Debug Connections
+```
+
+Все! Устанавливаем breakpoints и работаем. 
