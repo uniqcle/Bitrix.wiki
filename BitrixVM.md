@@ -178,3 +178,9 @@ Start Listening for Php Debug Connections
 ```
 
 Все! Устанавливаем breakpoints и работаем. 
+
+### Composer
+
+```yum install composer```
+
+to be continued...
