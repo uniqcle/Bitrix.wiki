@@ -51,3 +51,20 @@ foreach ($tracker->getQueries() as $query) {
 	Debug::dumpToFile($query->getTime(), "sql_dump", '/local/log/sql_dump.log'); // время выполнения запроса
 }
 ```
+
+### debug functions
+
+```php
+// Вывод для админа
+global $USER;
+if ($USER->IsAdmin()){
+    debug($arResult['ITEMS']);
+}  
+ 
+file_put_contents($_SERVER["DOCUMENT_ROOT"]."/UserFields.log", var_export($arEl, true)."\n\r", FILE_APPEND | LOCK_EX);
+file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusEXTERNAL.log", var_export($UserXml, true)."\n\r", FILE_APPEND | LOCK_EX);
+
+$begin = microtime(true);
+// какой-то код, который по вашему времени может выполняться долго
+echo microtime(true) - $begin;
+```
