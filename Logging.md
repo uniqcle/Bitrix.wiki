@@ -49,7 +49,7 @@ local/logs/log.log
 ### Секция ```exception_handling``` в ```.settings.php```
 
 ```php
-    'exception_handling' =>
+  'exception_handling' =>
   array (
     'value' =>
     array (
@@ -62,7 +62,7 @@ local/logs/log.log
       'log' => array (
           'settings' =>
           array (
-            'file' => '/logs/'.date("Y-m-d").'.log',
+            'file' => 'local/logs/'.date("Y-m-d").'.log',
             'log_size' => 1000000,
         ),
       ),
