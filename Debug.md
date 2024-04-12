@@ -66,115 +66,13 @@
 * [https://github.com/sidigi/bitrix-info/wiki](https://github.com/sidigi/bitrix-info/wiki)
 * [https://github.com/awesomebitrix/awesome-bitrix](https://github.com/awesomebitrix/awesome-bitrix)
 
-## Useful Functions
-
-* [CMain Functions](https://dev.1c-bitrix.ru/api_help/main/functions/index.php)
-
-<details> 
-<summary> Работа с объектами  </summary> 
-
-```php
-//Преобразует объект в массив
-function xml2array($xmlObject, $out = []){
-    foreach( (array)$xmlObject as $index => $node){
-        $out[$index] = (is_object($node)) ? xml2array($node) : $node;
-    }
-    return $out;
-}
-```
-
-</details>
-
-<details> 
-<summary> Date/Time  </summary> 
-
-```php
-//Время в формате сайта
-ConvertTimeStamp(false,"FULL");
-
-// Преобразует в опредленный формат
-...
-while ($arItem = $rs->Fetch()) {
-            $arItem['MYTIME'] = FormatDateFromDB($arItem["DATE_ACTIVE_FROM"], 'DD.MM.y');
-            $this->arResult['ITEMS'][] = $arItem;
-}
-```
+ 
 
 * [Работа с датой и временем D7](https://mrcappuccino.ru/blog/post/d7-work-with-datetime)
 * [Функции для работы с датами, временем и календарем](https://dev.1c-bitrix.ru/api_help/main/functions/date/index.php)
 * [Класс для работы с датами](https://dev.1c-bitrix.ru/api_d7/bitrix/main/type/date/index.php)
 * [Класс для работы с датами и временем](https://dev.1c-bitrix.ru/api_d7/bitrix/main/type/datetime/index.php)
 
-</details>
-
-<details> 
-<summary> Debug Settings </summary> 
-
-```.settings.php```
-
-```php
-  'exception_handling' => array (
-    'value' => array (
-      'debug' => false,
-      'handled_errors_types' => E_ALL & ~E_NOTICE & ~E_STRICT & ~E_USER_NOTICE,
-      'exception_errors_types' => E_ALL & ~E_NOTICE & ~E_WARNING & ~E_STRICT & ~E_USER_WARNING & ~E_USER_NOTICE & ~E_COMPILE_WARNING & ~E_DEPRECATED,
-      'ignore_silence' => false,
-      'assertion_throws_exception' => true,
-      'assertion_error_type' => 256,
-      'log' => array (
-        'settings' => array (
-          'file' => 'bitrix/modules/error.log',
-          'log_size' => 1000000,
-        ),
-      ),
-    ),
-    'readonly' => false,
-  ),
-```
-
-Подробнее ```https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2795```
-
-</details>
-
-<details> 
-<summary> Debug Functions </summary> 
-
-```php
-// Запись отладочной информации в файл
-Bitrix\Main\Diag\Debug::writeToFile(array('ID' => $id, 'fields'=>$fields ),"","/bitrix/tmp/logname.log");
-Bitrix\Main\Diag\Debug::dumpToFile(array('ID' => $id, 'fields'=>$fields ),"","/bitrix/tmp/logname.log");
-
-// Время исполнения скрипта
-// В начале исследуемого участка кода, добавляем: 
-Bitrix\Main\Diag\Debug::startTimeLabel('test');
-// в конец: 
-Bitrix\Main\Diag\Debug::endTimeLabel('test'); 
-// И для вывода используем: 
-Bitrix\Main\Diag\Debug::getTimeLabels(); 
-
-// Получение текущей метки времени
-Bitrix\Main\Diag\Helper::getCurrentMicrotime(); 
-
-// Получение стека вызова функций
-Bitrix\Main\Diag\Helper::getBackTrace($limit = 0, $options = null);
-
-// Вывод для админа
-global $USER;
-if ($USER->IsAdmin()){
-    debug($arResult['ITEMS']);
-}  
- 
-
-file_put_contents($_SERVER["DOCUMENT_ROOT"]."/UserFields.log", var_export($arEl, true)."\n\r", FILE_APPEND | LOCK_EX);
-file_put_contents($_SERVER["DOCUMENT_ROOT"]."/StatusEXTERNAL.log", var_export($UserXml, true)."\n\r", FILE_APPEND | LOCK_EX);
-
-$begin = microtime(true);
-// какой-то код, который по вашему времени может выполняться долго
-echo microtime(true) - $begin;
-
-```
-
-</details>
 
 ## ```\Exception```
 
