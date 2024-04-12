@@ -5,7 +5,7 @@
 
 * [BitrixVM](https://github.com/uniqcle/Bitrix/wiki/BitrixVM), [Linux Commands](https://github.com/uniqcle/Bitrix/wiki/Linux-Commands)
 * [Settings](https://github.com/uniqcle/Bitrix/wiki/Settings)
-* [Logging](https://github.com/uniqcle/Bitrix/wiki/Logging)
+* [Logging](https://github.com/uniqcle/Bitrix/wiki/Logging), [Debugging](https://github.com/uniqcle/Bitrix/wiki/Debugging)
 
 </details>
 
