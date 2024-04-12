@@ -49,18 +49,21 @@ local/logs/log.log
 ### Секция ```exception_handling``` в ```.settings.php```
 
 ```php
-  'exception_handling' => array (
-    'value' => array (
-      'debug' => false,
+    'exception_handling' =>
+  array (
+    'value' =>
+    array (
+      'debug' => true,
       'handled_errors_types' => E_ALL & ~E_NOTICE & ~E_STRICT & ~E_USER_NOTICE,
       'exception_errors_types' => E_ALL & ~E_NOTICE & ~E_WARNING & ~E_STRICT & ~E_USER_WARNING & ~E_USER_NOTICE & ~E_COMPILE_WARNING & ~E_DEPRECATED,
       'ignore_silence' => false,
       'assertion_throws_exception' => true,
       'assertion_error_type' => 256,
       'log' => array (
-        'settings' => array (
-          'file' => 'bitrix/modules/error.log',
-          'log_size' => 1000000,
+          'settings' =>
+          array (
+            'file' => '/logs/'.date("Y-m-d").'.log',
+            'log_size' => 1000000,
         ),
       ),
     ),
