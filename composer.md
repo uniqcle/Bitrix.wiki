@@ -155,7 +155,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 ...
 ```
 
-> в ```php.ini```
+> автоподключение в ```php.ini```
 
 если composer установлен локально в папку ```local```
 
