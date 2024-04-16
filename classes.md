@@ -76,7 +76,9 @@ echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
 
 </details>
 
-### Autoload  
+### Автозагрузка классов
+
+Через Bitrix autoload 
 
 > ```init.php```
 
@@ -104,7 +106,53 @@ use \Skillbox\User
 ...
 ```
 
- 
+Через стандартный php автозагрузчик
+
+```php
+//php.ini
+# автолоадер проекта
+if(file_exists( $_SERVER['DOCUMENT_ROOT'] . '/local/app/autoload.php' )){
+	require_once( $_SERVER['DOCUMENT_ROOT'] . '/local/app/autoload.php' );
+}
+```
+
+> ```local/app/autoload.php```
+
+```php
+spl_autoload_register(function ($className) {
+	$classPath = str_replace('\\', '/', $className);
+	$file = __DIR__ . "/$classPath.php";
+	if (file_exists($file)) {
+		include_once $file;
+	}
+});
+```
+
+> ```local/app/Models/Car.php```
+
+```php
+// Car.php
+namespace Models;
+
+class Car{
+	public function drive(){
+		$a = 'класс Car, метод drive';
+		return $a;
+	}
+}
+```
+
+Использование 
+
+```php
+use \Models\Car;
+
+$car = new Car();
+
+$showCar = $car->drive();
+
+var_dump($showCar);
+``` 
 
 
 
