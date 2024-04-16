@@ -154,6 +154,23 @@ var_dump($showCar);
 
 ### Через подключенные свои модули
 
+Обязательно, чтобы была папочка ```lib``` Он автоматически все классы подтянет из нее. ```local/modules/red.emptyd7/lib/Models```  
+
+> ```ExampleTable.php```
+
+```php
+namespace Reds\Emptyd7\Models;
+
+class ExampleTable{
+
+    public function show()
+    {
+        $a = 'класс ExampleTable метод show';
+        return $a;
+    }
+}
+```
+
 ```php
 use Reds\Emptyd7\ExampleTable;
 CModule::IncludeModule('reds.emptyd7');
