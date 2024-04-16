@@ -50,3 +50,86 @@ class StrahEvents
 
 </details>
 
+<details>
+<summary> Через подключенные CSS и JS </summary> 
+
+```css
+/*#crm_scope_detail_c_deal__tab_quote{*/
+/*    display: none !important;*/
+/*}*/
+
+/*Долг по компаниии: 1000 руб*/
+:root {
+    --black_red: rgba(254, 44, 49, 0.72);
+}
+
+.companyAlert {
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left:10px;
+    background-color: var(--black_red);
+    color: white;
+}
+```
+
+```js
+// Долг по компаниии: 1000 руб
+//
+BX.ready(function () {
+
+    let url = window.location.href.split('/');
+    let companyID = url[6];
+
+    let urlCompany = "/crm\/company\/details\/" + companyID + "\/";
+
+    // Если мы находимся в компании
+    if ( urlCompany === window.location.pathname ) {
+
+        let detailTabs = document.getElementById("company_" + companyID +"_details_tabs");
+
+        if ( detailTabs ) {
+
+            let fd = new FormData();
+            fd.append('COMPANY', companyID);
+
+            showAlertDiv( detailTabs );
+
+            // $.ajax({
+            //     url: 'get.php',
+            //     type: 'post',
+            //     data: fd,
+            //     contentType: false,
+            //     processData: false,
+            //     success: function(response){
+            //
+            //         let showAlert = JSON.parse(response);
+            //
+            //         if ( showAlert === true ) {
+            //
+            //             showAlertDiv( detailTabs );
+            //
+            //         }
+            //
+            //     },
+            // });
+
+        }
+    }
+
+});
+
+function showAlertDiv( detailTabs ) {
+
+    var divAlert = document.createElement("div");
+    var text = document.createTextNode("Долг по компаниии: 1000 руб");
+    divAlert.appendChild(text);
+    divAlert.className = "companyAlert";
+
+    detailTabs.prepend(divAlert);
+
+}
+```
+
+</details>
+
