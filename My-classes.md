@@ -172,7 +172,7 @@ class ExampleTable{
 ```
 
 ```php
-use Reds\Emptyd7\ExampleTable;
+use Reds\Emptyd7\Models\ExampleTable;
 CModule::IncludeModule('reds.emptyd7');
 
 $car = new ExampleTable();
