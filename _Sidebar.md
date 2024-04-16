@@ -4,7 +4,7 @@
 <summary> Intro </summary> 
 
 * [demo](https://github.com/uniqcle/Bitrix/wiki/Demo), [BitrixVM](https://github.com/uniqcle/Bitrix/wiki/BitrixVM), [Linux Commands](https://github.com/uniqcle/Bitrix/wiki/Linux-Commands)
-* [```namespace```,```autoload```)](https://github.com/uniqcle/Bitrix/wiki/Settings), [composer](https://github.com/uniqcle/Bitrix/wiki/composer)
+* [```namespace``` , ```autoload```](https://github.com/uniqcle/Bitrix/wiki/namespace,-autoload), [composer](https://github.com/uniqcle/Bitrix/wiki/composer)
 * [Debugging](https://github.com/uniqcle/Bitrix/wiki/Debugging), [Logging](https://github.com/uniqcle/Bitrix/wiki/Logging)
 
 </details>
