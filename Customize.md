@@ -151,3 +151,5 @@ function showAlertDiv( detailTabs ) {
 2.Создаем
 
 ```/home/bitrix/www/local/templates/.default/components/bitrix/catalog.productcard.details/.default/tabs/images.php```
+
+</details>
