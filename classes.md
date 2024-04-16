@@ -1,5 +1,4 @@
-<details> 
-<summary> namespace </summary> 
+### namespace 
 
 > Определение пространства имен 
 
@@ -16,7 +15,8 @@ class main {
 \Academy\OOP\main::GetPath(); 
 ```
 
-> Использование синонимов.  
+<details>
+<summary> Использование синонимов. </summary>
 
 ```php
 //Вместо
