@@ -78,7 +78,7 @@ echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
 
 ### Автозагрузка классов
 
-Через Bitrix autoload 
+### Через Bitrix ```Loader::registerAutoLoadClasses```
 
 > ```init.php```
 
@@ -106,7 +106,7 @@ use \Skillbox\User
 ...
 ```
 
-Через стандартный php автозагрузчик
+### Через стандартный php автозагрузчик
 
 ```php
 //php.ini
@@ -148,13 +148,20 @@ class Car{
 use \Models\Car;
 
 $car = new Car();
-
 $showCar = $car->drive();
-
 var_dump($showCar);
 ``` 
 
+### Через подключенные свои модули
 
+```php
+use Reds\Emptyd7\ExampleTable;
+CModule::IncludeModule('reds.emptyd7');
+
+$car = new ExampleTable();
+$showcar = $car -> show();
+var_dump($showcar);
+```
 
 <details> 
 <summary> Useful D7 Classes </summary>
