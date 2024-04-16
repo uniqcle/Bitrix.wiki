@@ -137,3 +137,17 @@ function showAlertDiv( detailTabs ) {
 
 </details>
 
+<details>
+<summary> Через модификацию шаблона системных компонентов </summary> 
+
+Копируем компонент в ```local/templates/.default/components/bitrix/catalog.productcard.details/```
+
+Модификация только в данном случае только шаблона компонента. 
+
+1.Редактируем
+
+```/home/bitrix/www/local/templates/.default/components/bitrix/catalog.productcard.details/.default/template.php```
+
+2.Создаем
+
+```/home/bitrix/www/local/templates/.default/components/bitrix/catalog.productcard.details/.default/tabs/images.php```
