@@ -1,4 +1,4 @@
-## Installing Locally
+### Installing Locally
 
 4 команды, которые необходимо выполнить по отдельности. Находимся в рабочем каталоге
 ```php
@@ -15,7 +15,7 @@ php composer-setup.php
 php -r "unlink('composer-setup.php');"
 ```
 
-## Installing Globally
+### Installing Globally
 
 ```php
 # Переходим в папку
@@ -119,7 +119,7 @@ $test->test();
 </details>
 
 
-## Установка пакетов  
+### Установка пакетов  
 
 ```http://image.intervention.io/```
 
@@ -136,7 +136,7 @@ service php7.2-fpm reload                     # Перезапускаем сл�
 ```
 Папку ```Vendors``` лучше исключить из Git'a. Добавить в .gitignore
 
-## Установка через Dockerfile
+### Установка через Dockerfile
 ```php
 ...
 #устанавливаем php расширения
@@ -153,6 +153,17 @@ RUN apt-get install -y \
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 ...
+```
+
+> в ```php.ini```
+
+если composer установлен локально в папку ```local```
+
+```php
+# автолоадер композера
+if(file_exists( $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php' )){
+	require_once( $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php' );
+}
 ```
 
 * [Подробная инструкция устновки Composer](http://deepark.ru/post_16_Composer.html)
