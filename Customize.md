@@ -153,3 +153,97 @@ function showAlertDiv( detailTabs ) {
 ```/home/bitrix/www/local/templates/.default/components/bitrix/catalog.productcard.details/.default/tabs/images.php```
 
 </details>
+
+<details>
+<summary> Модификация через result_modifier.php </summary> 
+
+1.Создаем файл ```result_modifier``` в нужном системном компоненте и добавляем вкладку 
+
+```/bitrix/components/bitrix/crm.company.details/templates/.default/result_modifier.php```
+
+
+```php
+if ( is_array ( $arResult["TABS"] ) ) {
+
+    $tab['id'] = 'company_history';
+    $tab['name'] = "История компании";
+    $tab['loader']['serviceUrl'] = "/local/components/itjet/history/lazyload.ajax.php?&sites1&sessid=".$_SESSION["fixed_session_id"];
+    $tab['loader']['componentData']['template'] = "";
+    $tab['loader']['componentData']['params'] = [
+        "OWNER_ID"=> $arResult["ENTITY_ID"]
+    ];
+
+    $arr1 = array_slice($arResult["TABS"],0,1, true);
+    array_push($arr1, $tab );
+    $arr2 = array_slice($arResult["TABS"], 1, count($arResult["TABS"]) - 1, true) ;
+
+    $arResult["TABS"] = array_merge( $arr1, $arr2 );
+
+}
+```
+
+2. Создаем компонент
+
+```/home/bitrix/www/local/components/itjet```
+
+```local\components\itjet\history\lazy_load.ajax.php```
+
+```php
+<?php
+
+define('NO_KEEP_STATISTIC', 'Y');
+define('NO_AGENT_STATISTIC', 'Y');
+define('NO_AGENT_CHECK', true);
+define('PUBLIC_AJAX_MODE', true);
+define('DisableEventsCheck', true);
+
+$siteID = isset($_REQUEST['site']) ? substr(preg_replace('/[^a-z0-9_]/i', '', $_REQUEST['site']), 0, 2) : '';
+if ($siteID !== '') define('SITE_ID', $siteID);
+
+require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+
+if (!check_bitrix_sessid()) die();
+
+$componentData = isset($_REQUEST['PARAMS']) && is_array($_REQUEST['PARAMS']) ? $_REQUEST['PARAMS'] : array();
+$componentParams = isset($componentData['params']) && is_array($componentData['params']) ?
+    $componentData['params'] : array();
+
+$componentParams['MODE'] = "LIST";
+
+global $APPLICATION;
+Header('Content-Type: text/html; charset=' . LANG_CHARSET);
+$APPLICATION->ShowAjaxHead();
+
+$APPLICATION->IncludeComponent('itjet:history',
+    'history',
+    $componentParams,
+    false,
+    array('HIDE_ICONS' => 'Y')
+);
+
+completeLazyLoad();
+
+function completeLazyLoad($message = '')
+{
+    require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/epilog_after.php');
+    die($message);
+}
+```
+
+```local\components\itjet\history\component.php```
+
+```php
+$this->IncludeComponentTemplate();
+```
+
+```local\components\itjet\history\templates\history\```
+
+```php
+<h1>История компании</h1>
+<h2>История компании</h2>
+<h3>История компании</h3>
+```
+```
+
+</details>
