@@ -60,7 +60,23 @@ Loader::includeSharewareModule("intervolga.tips");
 </details>
 
 <details> 
-<summary> Autoload </summary>
+<summary> Loc::getMessage </summary>
+
+```php
+// Old school
+IncludeTemplateLangFile(__FILE__);
+echo GetMessage("INTERVOLGA_TIPS.TITLE");
+
+// D7
+use Bitrix\Main\Localization\Loc;
+
+Loc::loadMessages(__FILE__);
+echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
+```
+
+</details>
+
+### Autoload  
 
 > ```init.php```
 
@@ -88,24 +104,9 @@ use \Skillbox\User
 ...
 ```
 
-</details>
+ 
 
-<details> 
-<summary> Loc::getMessage </summary>
 
-```php
-// Old school
-IncludeTemplateLangFile(__FILE__);
-echo GetMessage("INTERVOLGA_TIPS.TITLE");
-
-// D7
-use Bitrix\Main\Localization\Loc;
-
-Loc::loadMessages(__FILE__);
-echo Loc::getMessage("INTERVOLGA_TIPS.TITLE");
-```
-
-</details>
 
 <details> 
 <summary> Useful D7 Classes </summary>
