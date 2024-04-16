@@ -128,11 +128,6 @@ php composer.phar require intervention/image  # Composer установки па
 apt-get install php-imagick                   # Устанавливаем, если нет пакета imagick
 php7.2-mbstring                               # Дополнительно еще можно поставить
 service php7.2-fpm reload                     # Перезапускаем службу php-fpm
-
-/*
- удалось решить проблему Can't write image data to path. На стороне виртуальной машины я добавил пользователя www-user в группу vagrant: sudo usermod -aG vagrant www-user Затем выключил / включил виртуальную машину и заработало.
-*/ 
-
 ```
 Папку ```Vendors``` лучше исключить из Git'a. Добавить в .gitignore
 
