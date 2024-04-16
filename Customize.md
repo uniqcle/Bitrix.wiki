@@ -53,6 +53,10 @@ class StrahEvents
 <details>
 <summary> Через подключенные CSS и JS </summary> 
 
+>  ```local/additional/main.css```
+
+>  ```local/additional/main.js```
+
 ```css
 /*#crm_scope_detail_c_deal__tab_quote{*/
 /*    display: none !important;*/
