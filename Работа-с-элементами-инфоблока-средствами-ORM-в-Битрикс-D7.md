@@ -117,4 +117,125 @@ $product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10
 var_dump($product->getManufacturer()->getValue());
 ```
 
+В результате получим строку:
 
+```php
+string(29) "Россия "Модница""
+```
+
+Чтобы получить дополнительную информацию для некоторых типов свойств через ORM, нужно указать дополнительный ключ при выборке свойства:
+
+* FILE — свойство типа файл
+* ITEM — свойство типа список,
+* ELEMENT — свойство типа привязка к элементу инфоблока
+* SECTION — свойство типа привязка к разделу инфоблока
+
+Давайте рассмотрим это детальнее. У нашего элемента есть следующие свойства требуемых типов:
+
+* MORE_PHOTO — Картинки галереи (тип файл)
+* NEWPRODUCT — Новинка (тип список)
+* RECOMMEND — С этим товаром рекомендуем (тип привязка к элементу)
+* NEWS_SECTION — Показывать в рекламном блоке в новостях (тип привязка к разделу), это я создал для теста, в «коробке» такого нет 
+Давайте получим их в ORM:
+
+```php
+//Получим данные товара
+$product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [
+    'select' => [
+        'ID',
+        'NAME',
+        'PREVIEW_TEXT',
+        'DETAIL_PICTURE',
+        'MORE_PHOTO.FILE', //Обратите внимание на доп.ключи
+        'NEWPRODUCT.ITEM',
+        'RECOMMEND.ELEMENT',
+        'NEWS_SECTION.SECTION'
+    ],
+])->fetchObject();
+```
+
+### Свойство типа файл в ORM
+
+Рассмотрим следующий код:
+
+```php
+//Выведем доп.фотографии товара
+foreach ($product->getMorePhoto()->getAll() as $photo){
+    echo '<img src="/upload/' . $photo->getFile()->getSubdir() . '/' . $photo->getFile()->getFileName() . '" alt="'. $product->getName() .'" />';
+}
+```
+
+Обратите внимание во первых на метод ```getAll()```, т.к. свойство ```MORE_PHOTO``` — множественное, по сути оно представляет из себя коллекцию значений. Чтобы получить всю коллекцию и применяют метод ```getAll()```. Далее при обходе элемента коллекции свойства типа файл мы получаем в распоряжение метод ```getFile()``` , который в свою очередь открывает нам доступ к методам ```getSubdir()``` и ```getFileName()``` для получения дополнительной информации о файле.
+
+### Свойство типа список в ORM
+
+```php
+//Свойство типа список
+var_dump($product->getNewproduct()->getItem()->getId());
+//int(1)
+var_dump($product->getNewproduct()->getItem()->getXmlId());
+//string(1) "Y"
+var_dump($product->getNewproduct()->getItem()->getValue());
+//string(4) "да"
+```
+
+Как видите для свойств типа список (при использовании специального ключа ```.ITEM```) добавляется метод ```getItem()``` который позволяет получить ID значения списка методом ```getId()```, внешний код значения ```getXmlId()``` и само значение методом ```getValue()```.
+
+### Свойство типа привязка к элементам инфоблока в ORM
+
+```php
+//Получим привязанные элементы
+foreach ($product->getRecommend()->getAll() as $recommendedProduct){
+    echo 'Рекомендуемый товар ID -' . $recommendedProduct->getElement()->getId() . ' наименование - ' . $recommendedProduct->getElement()->getName() . '<br/>';
+}
+```
+
+Т.е. рекомендуемые товары так же являются множественным свойством получаем коллекцию значений через ```getAll()```. Далее мы видим, что элементу коллекции доступен метод ```getElement()``` через который мы можем узнать некоторую информацию об элементе, например ```ID getId()``` и наименование ```getName()```.
+
+### Свойство типа привязка к разделу инфоблока в ORM
+
+```php
+//Получим id привязанного раздела
+var_dump($product->getNewsSection()->getSection()->getId());
+//Получим наименование привязанного раздела
+var_dump($product->getNewsSection()->getSection()->getName());
+```
+
+Как и в случае с предыдущим типом свойств нам доступен метод ```getSection()``` через который мы можем узнать некоторую дополнительную информацию о связанном с элементом разделе другого инфоблока.
+
+### Аналог ```CIBlockElement::GetList()``` в ORM
+
+В качестве аналога к всем полюбившимся методу ```CIBlockElement::GetList()``` используется ```getList()``` из D7 который применялся к HL-блокам ранее. Приведу пример:
+
+```php
+$products = \Bitrix\Iblock\Elements\ElementProductsTable::getList([
+    'select' => ['ID', 'NAME', 'PREVIEW_TEXT', 'DETAIL_PICTURE', 'MANUFACTURER_' => 'MANUFACTURER', 'MATERIAL_'=>'MATERIAL'],
+    'filter' => ['=ACTIVE' => 'Y'],
+])->fetchAll();
+foreach ($products as $product) {
+    //...что-то делаем с данными продуктов...
+}
+```
+
+### Кеширование результата выборки данных
+
+В Битрикс ORM несколько упростили процедуру кеширования результатов выборки из инфоблока. Для этого вам достаточно добавить в массив параметра метода ```getList()``` поле ```cache``` и указать параметры кеширования:
+
+```php
+$product = \Bitrix\Iblock\Elements\ElementCatalogTable::getList([
+    'select' => [
+        'ID', 
+        'NAME', 
+        'PREVIEW_TEXT', 
+        'DETAIL_PICTURE'
+    ],
+    'filter' => [
+        'ID' => 10,
+    ],
+    'cache' => [
+        'ttl' => 3600
+    ],
+])->fetchObject();
+```
+
+[источник](https://it-svalka.ru/blog/bitrix/rabota-s-elementami-infobloka-sredstvami-orm-v-bitriks-d7/)
