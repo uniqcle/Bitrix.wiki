@@ -802,3 +802,8 @@ $props = Bitrix\Sale\Internals\OrderPropsValueTable::getList([
     ]
 ])->fetchAll();
 ```
+
+
+https://it-svalka.ru/blog/bitrix/rabota-s-zakazom-1s-bitriks-d7/
+
+https://it-svalka.ru/blog/bitrix/sozdanie-zakaza-v-1s-bitriks-d7/
