@@ -770,3 +770,7 @@ foreach($arResult['ITEMS'] as &$arItem){
 ## Additional
 
 https://burlaka.studio/lab/order_basket_and_so_so/
+
+https://it-svalka.ru/blog/bitrix/rabota-s-korzinoy-1s-bitriks-d7/
+
+
