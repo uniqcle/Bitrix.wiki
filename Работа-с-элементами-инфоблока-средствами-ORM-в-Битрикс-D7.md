@@ -42,3 +42,79 @@ $product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10
 )
 ```
 
+Обратите внимание, что ключи пользовательских свойств инфоблока, ```MANUFACTURER``` и ```MATERIAL``` указываются как есть, без префикса ```PROPERTY_```. Чтобы избежать таких длинных ключей как ```IBLOCK_ELEMENTS_ELEMENT_PRODUCTS_MANUFACTURER_IBLOCK_ELEMENT_ID``` в результирующем массиве, можно использовать псевдонимы, вот так:
+
+```php
+$product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10 - ID товара, «Платье, Красная фея»
+    'select' => ['ID', 'NAME', 'PREVIEW_TEXT', 'DETAIL_PICTURE', 'MANUFACTURER_' => 'MANUFACTURER', 'MATERIAL_'=>'MATERIAL'],
+])->fetch();
+```
+
+В таком случае, данные приходят в более удобном виде:
+
+```php
+Содержимое переменной: Array
+(
+    [ID] => 10
+    [NAME] => Платье Красная Фея
+    [PREVIEW_TEXT] => 
+    [DETAIL_PICTURE] => 68
+    [MANUFACTURER_ID] => 2148
+    [MANUFACTURER_IBLOCK_ELEMENT_ID] => 10
+    [MANUFACTURER_IBLOCK_PROPERTY_ID] => 10
+    [MANUFACTURER_VALUE] => Россия "Модница"
+    [MATERIAL_ID] => 2156
+    [MATERIAL_IBLOCK_ELEMENT_ID] => 10
+    [MATERIAL_IBLOCK_PROPERTY_ID] => 11
+    [MATERIAL_VALUE] => трикотаж
+)
+```
+
+### Элемент инфоблока как объект
+
+С данными элемента инфоблока можно работать не только как с массивом, но и как с объектом. Для этого используйте метод ```fetchObject()``` вместо ```fetch()``` после вызова ```getByPrimary()```.
+
+```php
+$product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10 - ID товара, «Платье, Красная фея»
+    'select' => ['ID', 'NAME', 'PREVIEW_TEXT', 'DETAIL_PICTURE', 'MANUFACTURER_' => 'MANUFACTURER', 'MATERIAL_'=>'MATERIAL'],
+])->fetchObject();
+```
+
+В данном случае, в ```$product``` будет получен объект класса ```Bitrix\Iblock\Elements\EO_ElementProducts``` с множеством методов для работы с ним. Например:
+
+```php
+//Получить id товара
+echo $product->getId(); //10
+
+//Получить наименование товара
+echo $product->getName(); //"Платье Красная Фея"
+
+//Получить id детального изображения
+echo $product->getDetailPicture(); //68
+```
+
+Как видите для получения значений элемента инфоблока используются так называемые геттеры (методы ```getXXXX``` где ```XXX``` — название поля в «верблюжьей нотации» или CamelCase). Существует так же общий метод ```get()``` который принимает наименование поля, значение которого вам нужно получить. Например:
+
+```php
+//Получим id элемента
+echo $product->Get('ID'); // 10
+
+//Получим наименование элемента
+echo $product->Get('NAME'); // "Платье Красная фея"
+```
+
+### Свойства элемента
+
+Свойства элементов (когда мы работаем с ними в виде объекта) так же получаются при помощи геттеров (методов ```getXXXX``` где ```XXXX``` — код свойства записанный как CamelCase). У каждого свойства есть поле значения ```VALUE``` и описания ```DESCRIPTION``` и соответcnвующие методы для доступа к ним ```getValue()``` и ```getDescription()```.  Рассмотрим пример:
+
+```php
+//Получим данные товара
+$product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10 - ID товара, «Платье, Красная фея»
+    'select' => ['ID', 'NAME', 'PREVIEW_TEXT', 'DETAIL_PICTURE', 'MANUFACTURER', 'MATERIAL'], //MANUFACTURER и MATERIAL свойства типа «Строка»
+])->fetchObject();
+
+//Получим значение свойства MANUFACTURER
+var_dump($product->getManufacturer()->getValue());
+```
+
+
