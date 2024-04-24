@@ -1,5 +1,9 @@
 Таблицы (списки) со свойствами (полями) должны создаваться в публичной части B24. Таблицы должны быть разнесены в отдельной таблице для данного информационного блока (админ. панель). 
 
+### 1. Прописываем модели
+
+а также ID инфоблоков в этих моделях. 
+
 <details> 
 <summary> Модели в app </summary> 
 
@@ -362,3 +366,38 @@ spl_autoload_register(function ($className) {
 ```
 
 </details>
+
+### 2. Вызов в необходимых местах
+
+С помощью ```getList``` 
+
+```php
+use Models\Lists\CarsPropertyValuesTable as CarsTable;
+
+// вывод данных по списку записей из инфоблока Автомобили
+$cars = CarsTable::getList([
+	'select'=>[
+		'ID'=>'IBLOCK_ELEMENT_ID',
+		'NAME'=>'ELEMENT.NAME',
+		'MANUFACTURER'=>'MANUFACTURER_ID'
+	]
+])->fetchAll();
+debug($cars);
+
+
+// добавление данных записей в инфоблок Автомобили
+$dbResult = CarsTable::add([
+	'NAME'=>'Toyota Corolla',
+	'MANUFACTURER_ID'=>44,
+	'CITY_ID'=>40,
+	'MODEL'=>'Corolla',
+	'ENGINE_VOLUME'=>'4',
+	'PRODUCTION_DATE'=>date('d.m.Y H:i:s'),
+]);
+var_dump($dbResult);
+```
+
+С помощью ```query```
+
+```php
+```
