@@ -6,8 +6,6 @@
 > ```local/app/Models/AbstractIblockPropertyValuesTable.php```
 
 ```php
-
-<?php
 namespace Models;
 
 use Bitrix\Iblock\ElementTable;
@@ -295,13 +293,9 @@ abstract class AbstractIblockPropertyValuesTable extends DataManager
 }
 ```
 
-> ```
-
 > ```local/app/Models/Lists/CarsPropertyValuesTable.php```
 
 ```php
-<?php
-
 namespace Models\Lists;
 
 use Bitrix\Main\Entity\ReferenceField;
@@ -330,8 +324,6 @@ class CarsPropertyValuesTable extends AbstractIblockPropertyValuesTable
 > ```local/app/Models/Lists/CarManufacturerPropertyValuesTable.php```
 
 ```php
-<?php
-
 namespace Models\Lists;
 
 use Models\AbstractIblockPropertyValuesTable;
@@ -342,12 +334,9 @@ class CarManufacturerPropertyValuesTable extends AbstractIblockPropertyValuesTab
 }
 ```
 
-
 > ```local/app/Models/Lists/CarCityPropertyValuesTable.php```
 
 ```php
-<?php
-
 namespace Models\Lists;
 
 use Models\AbstractIblockPropertyValuesTable;
@@ -362,7 +351,6 @@ class CarCityPropertyValuesTable extends AbstractIblockPropertyValuesTable
 > ```local/app/Models/autoload.php```
 
 ```php
-<?php
 spl_autoload_register(function ($className) {
 	$classPath = str_replace('\\', '/', $className);
 	$file = __DIR__ . "/$classPath.php";
@@ -372,6 +360,5 @@ spl_autoload_register(function ($className) {
 	}
 });
 ```
-
 
 </details>
