@@ -404,14 +404,14 @@ $cars = CarsTable::query()
 	->setSelect([
 		'*',
 		'NAME' => 'ELEMENT.NAME',
-		'MARKA_NAME' => 'MARKA.ELEMENT.NAME',
-		'CITY_NAME' => 'CITY.ELEMENT.NAME'
+		'MARKA_NAME' => 'CUSTOM_PROP_MARKA.ELEMENT.NAME',
+		'CITY_NAME' => 'CUSTOM_PROP_CITY.ELEMENT.NAME'
 	])
 	->setOrder(['NAME' => 'desc'])
 	->registerRuntimeField(
 		null,
 		new \Bitrix\Main\Entity\ReferenceField(
-			'MARKA',
+			'CUSTOM_PROP_MARKA',
 			\Models\Lists\CarManufacturerPropertyValuesTable::getEntity(),
 			['=this.MANUFACTURER_ID' => 'ref.IBLOCK_ELEMENT_ID']
 		)
@@ -419,7 +419,7 @@ $cars = CarsTable::query()
 	->registerRuntimeField(
 		null,
 		new \Bitrix\Main\Entity\ReferenceField(
-			'CITY',
+			'CUSTOM_PROP_CITY',
 			\Models\Lists\CarCityPropertyValuesTable::getEntity(),
 			['=this.CITY_ID' => 'ref.IBLOCK_ELEMENT_ID']
 		)
