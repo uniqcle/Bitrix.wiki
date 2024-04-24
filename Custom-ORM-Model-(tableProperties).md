@@ -400,4 +400,62 @@ var_dump($dbResult);
 С помощью ```query```
 
 ```php
+$cars = CarsTable::query()
+	->setSelect([
+		'*',
+		'NAME' => 'ELEMENT.NAME',
+		'MARKA_NAME' => 'MARKA.ELEMENT.NAME',
+		'CITY_NAME' => 'CITY.ELEMENT.NAME'
+	])
+	->setOrder(['NAME' => 'desc'])
+	->registerRuntimeField(
+		null,
+		new \Bitrix\Main\Entity\ReferenceField(
+			'MARKA',
+			\Models\Lists\CarManufacturerPropertyValuesTable::getEntity(),
+			['=this.MANUFACTURER_ID' => 'ref.IBLOCK_ELEMENT_ID']
+		)
+	)
+	->registerRuntimeField(
+		null,
+		new \Bitrix\Main\Entity\ReferenceField(
+			'CITY',
+			\Models\Lists\CarCityPropertyValuesTable::getEntity(),
+			['=this.CITY_ID' => 'ref.IBLOCK_ELEMENT_ID']
+		)
+	)
+	->fetchAll();
+
+debug($cars);
+```
+Полученный результат
+
+```
+Array
+(
+    [0] => Array
+        (
+            [IBLOCK_ELEMENT_ID] => 49
+            [MANUFACTURER_ID] => 43
+            [MODEL] => Нива
+            [ENGINE_VOLUME] => 1.5
+            [PRODUCTION_DATE] => 2024-04-08
+            [CITY_ID] => 39
+            [NAME] => Лада Нива
+            [MARKA_NAME] => Лада
+            [CITY_NAME] => Барнаул
+        )
+
+    [1] => Array
+        (
+            [IBLOCK_ELEMENT_ID] => 48
+            [MANUFACTURER_ID] => 44
+            [MODEL] => Corolla
+            [ENGINE_VOLUME] => 4
+            [PRODUCTION_DATE] => 2024-04-24
+            [CITY_ID] => 40
+            [NAME] => Toyota Corolla
+            [MARKA_NAME] => Toyota
+            [CITY_NAME] => Геленджик
+        )
 ```
