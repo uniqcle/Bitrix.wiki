@@ -1,6 +1,20 @@
-
-
 ### ```query```
+
+```php
+$doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::query()
+    ->setSelect([
+            '*',
+            'NAME',
+    ])
+	->setFilter(['ID' => $value])
+    ->setOrder(['NAME' => 'desc'])
+    ->fetchObject();
+
+debug($doctorsObject->getName());
+```
+
+
+### ```query``` для Custom Table
 
 ```php
 use \Models\Lists\DoctorsPropertyValuesTable as DoctorsTable;
