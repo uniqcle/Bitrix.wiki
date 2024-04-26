@@ -328,4 +328,9 @@ $product = \Bitrix\Iblock\Elements\ElementCatalogTable::getList([
 ])->fetchObject();
 ```
 
-[источник](https://it-svalka.ru/blog/bitrix/rabota-s-elementami-infobloka-sredstvami-orm-v-bitriks-d7/)
+```https://it-svalka.ru/blog/bitrix/rabota-s-elementami-infobloka-sredstvami-orm-v-bitriks-d7/```
+
+```https://sreggh.ru/article/metody-orm-bitrix```
+
+```https://hmarketing.ru/blog/bitrix/postroitel-zaprosov-orm/```
+
