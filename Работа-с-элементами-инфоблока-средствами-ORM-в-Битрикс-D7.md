@@ -70,6 +70,42 @@ $product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10
 )
 ```
 
+
+```php
+use Bitrix\Main\Application;
+
+$value = Application::getInstance()->getContext()->getRequest()->getQuery("item");
+debug($value);
+
+//getList (array)
+$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
+       'filter' => ['ID' => $value]
+])->fetch(); //или fetchAll()
+//debug($doctorsArray);
+
+//getByPrimary (array)
+$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
+])->fetch(); //или fetchAll()
+//debug($doctorsArray);
+
+//getByPrimary (object)
+$doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+    'select' => ['ID', 'NAME', 'SPECIALIST', 'PROCEDURE_ID.ELEMENT'],
+])->fetchObject(); //или fetchAll()
+
+debug($doctorsObject->getId());
+debug($doctorsObject->getName());
+debug($doctorsObject->getSpecialist()->getValue()); //строка
+
+//Привязка к элементу
+foreach($doctorsObject->getProcedureId()->getAll() as $procedure){
+	debug($procedure->getElement()->getId());
+	debug($procedure->getElement()->getName());
+}
+```
+
 ### Элемент инфоблока как объект
 
 С данными элемента инфоблока можно работать не только как с массивом, но и как с объектом. Для этого используйте метод ```fetchObject()``` вместо ```fetch()``` после вызова ```getByPrimary()```.
@@ -268,41 +304,6 @@ while($row = $resultIBD7 -> fetch()){
 ```
 
 </details> 
-
-```php
-use Bitrix\Main\Application;
-
-$value = Application::getInstance()->getContext()->getRequest()->getQuery("item");
-debug($value);
-
-//getList (array)
-$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
-      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
-       'filter' => ['ID' => $value]
-])->fetch(); //или fetchAll()
-//debug($doctorsArray);
-
-//getByPrimary (array)
-$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
-      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
-])->fetch(); //или fetchAll()
-//debug($doctorsArray);
-
-//getByPrimary (object)
-$doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
-    'select' => ['ID', 'NAME', 'SPECIALIST', 'PROCEDURE_ID.ELEMENT'],
-])->fetchObject(); //или fetchAll()
-
-debug($doctorsObject->getId());
-debug($doctorsObject->getName());
-debug($doctorsObject->getSpecialist()->getValue()); //строка
-
-//Привязка к элементу
-foreach($doctorsObject->getProcedureId()->getAll() as $procedure){
-	debug($procedure->getElement()->getId());
-	debug($procedure->getElement()->getName());
-}
-```
 
 ### Кеширование результата выборки данных
 
