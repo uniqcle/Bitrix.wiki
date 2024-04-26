@@ -1,25 +1,4 @@
-### ```getList```
 
-> ```getList``` через ```Символьный код API```
-
-```php
-//getList (array)
-$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [  
-      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
-       'filter' => ['ID' => $value]
-])->fetch(); //или fetchAll()
-
-debug($doctorsArray);
-```
-
-```php
-//getByPrimary (array)
-$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [  
-      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'], //MANUFACTURER и MATERIAL свойства типа «Строка»
-])->fetch(); //или fetchAll()
-
-debug($doctorsArray);
-```
 
 ### ```query```
 
