@@ -70,6 +70,8 @@ $product = \Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary(10, [ //10
 )
 ```
 
+> ```getList``` через ```Символьный код API```. Получаем массив, объект, через которого получаем свойства. 
+
 
 ```php
 use Bitrix\Main\Application;
