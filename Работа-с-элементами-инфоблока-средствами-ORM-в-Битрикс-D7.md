@@ -269,6 +269,41 @@ while($row = $resultIBD7 -> fetch()){
 
 </details> 
 
+```php
+use Bitrix\Main\Application;
+
+$value = Application::getInstance()->getContext()->getRequest()->getQuery("item");
+debug($value);
+
+//getList (array)
+$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
+       'filter' => ['ID' => $value]
+])->fetch(); //или fetchAll()
+//debug($doctorsArray);
+
+//getByPrimary (array)
+$doctorsArray = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+      'select' => ['ID', 'NAME', 'SPECIALIST_' => 'SPECIALIST'],
+])->fetch(); //или fetchAll()
+//debug($doctorsArray);
+
+//getByPrimary (object)
+$doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::getByPrimary($value, [
+    'select' => ['ID', 'NAME', 'SPECIALIST', 'PROCEDURE_ID.ELEMENT'],
+])->fetchObject(); //или fetchAll()
+
+debug($doctorsObject->getId());
+debug($doctorsObject->getName());
+debug($doctorsObject->getSpecialist()->getValue()); //строка
+
+//Привязка к элементу
+foreach($doctorsObject->getProcedureId()->getAll() as $procedure){
+	debug($procedure->getElement()->getId());
+	debug($procedure->getElement()->getName());
+}
+```
+
 ### Кеширование результата выборки данных
 
 В Битрикс ORM несколько упростили процедуру кеширования результатов выборки из инфоблока. Для этого вам достаточно добавить в массив параметра метода ```getList()``` поле ```cache``` и указать параметры кеширования:
