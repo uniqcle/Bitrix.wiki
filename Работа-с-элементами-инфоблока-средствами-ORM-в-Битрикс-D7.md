@@ -292,7 +292,8 @@ $resultUsers = \Bitrix\Main\GroupTable::getList(array(
 while($row = $resultUsers-> fetch()){
 	debug($row);
 }
-
+```
+```php
 //Элемент инфоблока по фильтру
 \Bitrix\Main\Loader::includeModule("iblock");
 
