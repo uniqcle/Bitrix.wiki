@@ -331,6 +331,21 @@ while ($arItem = $dbItems->fetch()){
 ### Через запрос ```query```
 
 ```php
+$doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::query()
+    ->setSelect([
+            '*',
+            'NAME',
+    ])
+	->setFilter(['ID' => $value])
+    ->setOrder(['NAME' => 'desc'])
+    ->fetchObject();
+
+debug($doctorsObject->getName());
+```
+
+Выборка со связыванием таблиц. 
+
+```php
 use \Bitrix\Main\ObjectPropertyException,
 	\Bitrix\Main\ArgumentException,
 	\Bitrix\Main\SystemException;
