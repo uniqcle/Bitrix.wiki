@@ -330,6 +330,8 @@ while ($arItem = $dbItems->fetch()){
 
 ### Через запрос ```query```
 
+Обращение к таблице через ```символьный код API``
+
 ```php
 $doctorsObject = \Bitrix\Iblock\Elements\ElementApidoctorsTable::query()
     ->setSelect([
