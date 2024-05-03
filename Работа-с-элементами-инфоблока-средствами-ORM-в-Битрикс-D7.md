@@ -243,7 +243,9 @@ var_dump($product->getNewsSection()->getSection()->getName());
 
 Как и в случае с предыдущим типом свойств нам доступен метод ```getSection()``` через который мы можем узнать некоторую дополнительную информацию о связанном с элементом разделе другого инфоблока.
 
-### Аналог ```CIBlockElement::GetList()``` в ORM
+### Через ```ElementProductsTable::getList```
+
+Аналог ```CIBlockElement::GetList()``` в ORM
 
 В качестве аналога к всем полюбившимся методу ```CIBlockElement::GetList()``` используется ```getList()``` из D7 который применялся к HL-блокам ранее. Приведу пример:
 
@@ -325,6 +327,50 @@ while ($arItem = $dbItems->fetch()){
 ```
 
 </details> 
+
+### Через запрос ```query```
+
+```php
+use \Bitrix\Main\ObjectPropertyException,
+	\Bitrix\Main\ArgumentException,
+	\Bitrix\Main\SystemException;
+use Models\Lists\CarsPropertyValuesTable as CarsTable;
+
+try{
+
+	$cars = CarsTable::query()
+		->setSelect([
+			'*',
+			'NAME' => 'ELEMENT.NAME',
+			'MARKA_NAME' => 'CUSTOM_PROP_MARKA.ELEMENT.NAME',
+			'CITY_NAME' => 'CUSTOM_PROP_CITY.ELEMENT.NAME'
+		])
+		->setFilter(['IBLOCK_ELEMENT_ID' => 47])
+		->setOrder(['NAME' => 'desc'])
+		->registerRuntimeField(
+			null,
+			new \Bitrix\Main\Entity\ReferenceField(
+				'CUSTOM_PROP_MARKA',
+				\Models\Lists\CarManufacturerPropertyValuesTable::getEntity(),
+				['=this.MANUFACTURER_ID' => 'ref.IBLOCK_ELEMENT_ID']
+			)
+		)
+		->registerRuntimeField(
+			null,
+			new \Bitrix\Main\Entity\ReferenceField(
+				'CUSTOM_PROP_CITY',
+				\Models\Lists\CarCityPropertyValuesTable::getEntity(),
+				['=this.CITY_ID' => 'ref.IBLOCK_ELEMENT_ID']
+			)
+		)
+		->fetch(); //fetchAll()
+
+} catch ( ObjectPropertyException | ArgumentException | SystemException $e){
+	$errorMsg = $e -> getMessage();
+	debug($errorMsg);
+}
+debug($cars);
+```
 
 ### Кеширование результата выборки данных
 
