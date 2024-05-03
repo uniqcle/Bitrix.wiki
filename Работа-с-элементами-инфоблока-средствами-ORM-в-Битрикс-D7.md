@@ -296,12 +296,28 @@ while($row = $resultUsers-> fetch()){
 //Элемент инфоблока по фильтру
 \Bitrix\Main\Loader::includeModule("iblock");
 
-$resultIBD7 = \Bitrix\Iblock\ElementTable::getList(array(
-	'select' => array('NAME'),
-	'filter' => array('ID' => '241')
+// select
+$arSelect = array("ID", "NAME", "PREVIEW_TEXT", "ACTIVE_FROM","PREVIEW_PICTURE");
+
+// filter
+$arFilter = array(
+	"IBLOCK_ID" => 22, // Автомобили
+	"ACTIVE" => "Y",
+);
+
+// запрос к API D7 для получения списка элементов инфоблока
+$dbItems = \Bitrix\Iblock\ElementTable::getList(array(
+	'select' => $arSelect,
+	'filter' =>  $arFilter,
+	'order' => array("ACTIVE_FROM" => 'DESC'),
+	//'offset' => $offset,
+	'limit' => 10,
+	'count_total' => true,
 ));
-while($row = $resultIBD7 -> fetch()){
-	debug($row);
+
+// ELEMENTS LIST
+while ($arItem = $dbItems->fetch()){
+	debug($arItem);
 }
 ```
 
