@@ -21,9 +21,8 @@
 <summary> \Bitrix\ </summary> 
 
 > ```Main\```
- 
-[```Loader```](https://github.com/uniqcle/Bitrix/wiki/Intro),  [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), 
-[AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), 
+> [```Loader```](https://github.com/uniqcle/Bitrix/wiki/Intro),  [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), 
+> [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), 
 
 [```HighloadBlockTable```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable), 
 
