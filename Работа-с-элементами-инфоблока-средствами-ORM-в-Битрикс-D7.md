@@ -12,7 +12,7 @@
 echo \Bitrix\Iblock\Iblock::wakeUp(IBLOCK_CATALOG_ID)->getEntityDataClass(); //Где IBLOCK_CATALOG_ID - содержит ID инфоблока «Одежда»
 ```
 
-### через ```Символьный код API``` ```\Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary()```
+### Через ```ElementProductsTable::getByPrimary()``` и ```Символьный код API```
 
 Аналог ```CIBlockElement::GetById()``` в ORM
 
