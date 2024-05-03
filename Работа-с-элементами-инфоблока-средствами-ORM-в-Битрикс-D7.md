@@ -12,7 +12,9 @@
 echo \Bitrix\Iblock\Iblock::wakeUp(IBLOCK_CATALOG_ID)->getEntityDataClass(); //Где IBLOCK_CATALOG_ID - содержит ID инфоблока «Одежда»
 ```
 
-### Аналог CIBlockElement::GetById() в ORM
+### через ```Символьный код API``` ```\Bitrix\Iblock\Elements\ElementProductsTable::getByPrimary()```
+
+Аналог ```CIBlockElement::GetById()``` в ORM
 
 Для получения данных по элементу инфоблока, по ID этого элемента, используется метод ```getByPrimary()``` вашего «виртуального класса»:
 
