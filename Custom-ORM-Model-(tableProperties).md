@@ -400,32 +400,44 @@ var_dump($dbResult);
 С помощью ```query```
 
 ```php
-$cars = CarsTable::query()
-	->setSelect([
-		'*',
-		'NAME' => 'ELEMENT.NAME',
-		'MARKA_NAME' => 'CUSTOM_PROP_MARKA.ELEMENT.NAME',
-		'CITY_NAME' => 'CUSTOM_PROP_CITY.ELEMENT.NAME'
-	])
-	->setOrder(['NAME' => 'desc'])
-	->registerRuntimeField(
-		null,
-		new \Bitrix\Main\Entity\ReferenceField(
-			'CUSTOM_PROP_MARKA',
-			\Models\Lists\CarManufacturerPropertyValuesTable::getEntity(),
-			['=this.MANUFACTURER_ID' => 'ref.IBLOCK_ELEMENT_ID']
-		)
-	)
-	->registerRuntimeField(
-		null,
-		new \Bitrix\Main\Entity\ReferenceField(
-			'CUSTOM_PROP_CITY',
-			\Models\Lists\CarCityPropertyValuesTable::getEntity(),
-			['=this.CITY_ID' => 'ref.IBLOCK_ELEMENT_ID']
-		)
-	)
-	->fetchAll();
+use \Bitrix\Main\ObjectPropertyException,
+	\Bitrix\Main\ArgumentException,
+	\Bitrix\Main\SystemException;
+use Models\Lists\CarsPropertyValuesTable as CarsTable;
 
+try{
+
+	$cars = CarsTable::query()
+		->setSelect([
+			'*',
+			'NAME' => 'ELEMENT.NAME',
+			'MARKA_NAME' => 'CUSTOM_PROP_MARKA.ELEMENT.NAME',
+			'CITY_NAME' => 'CUSTOM_PROP_CITY.ELEMENT.NAME'
+		])
+		->setFilter(['IBLOCK_ELEMENT_ID' => 47])
+		->setOrder(['NAME' => 'desc'])
+		->registerRuntimeField(
+			null,
+			new \Bitrix\Main\Entity\ReferenceField(
+				'CUSTOM_PROP_MARKA',
+				\Models\Lists\CarManufacturerPropertyValuesTable::getEntity(),
+				['=this.MANUFACTURER_ID' => 'ref.IBLOCK_ELEMENT_ID']
+			)
+		)
+		->registerRuntimeField(
+			null,
+			new \Bitrix\Main\Entity\ReferenceField(
+				'CUSTOM_PROP_CITY',
+				\Models\Lists\CarCityPropertyValuesTable::getEntity(),
+				['=this.CITY_ID' => 'ref.IBLOCK_ELEMENT_ID']
+			)
+		)
+		->fetch(); //fetchAll()
+
+} catch ( ObjectPropertyException | ArgumentException | SystemException $e){
+	$errorMsg = $e -> getMessage();
+	debug($errorMsg);
+}
 debug($cars);
 ```
 Полученный результат
