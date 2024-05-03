@@ -20,19 +20,24 @@
 <details> 
 <summary> \Bitrix\ </summary> 
 
+> ```Main```
 - [```Loader```](https://github.com/uniqcle/Bitrix/wiki/Intro),  [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), 
 - [```AddEventHandler```](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), 
 - [```HighloadBlock```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable), 
 - [```User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable), 
 - [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO), [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), 
 
+> ```Iblock```
 - [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty)
 - [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection)
 
-> Catalog\ 
-</summary> [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable), [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable), [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable), [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
+> ```Catalog\``` 
+- [```ProductTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CProductTable), [```PriceTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CCatalog%5CPriceTable), 
+- [```StoreTable```](https://github.com/uniqcle/Bitrix/wiki/StoreTable), [```StoreProductTable```](https://github.com/uniqcle/Bitrix/wiki/StoreProductTable)
 
-> Sale\  [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket), [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
+> ```Sale\```
+-  [```Basket```](https://github.com/uniqcle/Bitrix/wiki/Basket)
+- [```Order```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CSale%5COrder)
 
 </details>
 
