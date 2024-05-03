@@ -20,13 +20,11 @@
 <details> 
 <summary> \Bitrix\ </summary> 
 
-> [```Loader```](https://github.com/uniqcle/Bitrix/wiki/Intro),  [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), 
-> [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), 
-> [```HighloadBlock```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable), 
-> [```User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable), 
-> [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO), 
-> [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), 
-> [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), 
+- [```Loader```](https://github.com/uniqcle/Bitrix/wiki/Intro),  [```Application```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CMain%5CApplication), 
+- [AddEventHandler](https://github.com/uniqcle/Bitrix/wiki/AddEventHandler), 
+- [```HighloadBlock```](https://github.com/uniqcle/Bitrix/wiki/Bitrix%5CHighloadblock%5CHighloadBlockTable), 
+- [```User,Group,UserGroup]Table```](https://github.com/uniqcle/Bitrix/wiki/UserTable,-GroupTable,-UserGroupTable), 
+- [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO), [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), 
 
 > Iblock\  [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty), [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection)
 
