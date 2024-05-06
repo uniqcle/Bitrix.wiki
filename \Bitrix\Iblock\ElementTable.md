@@ -61,7 +61,11 @@ cryptoEnabled($field, $table = null) // метод возвращает true е�
 ### D7. Получение элементов и их свойств.
 
 ```php
-$arSelect = array("ID",'IBLOCK_ID',  "NAME", "PREVIEW_TEXT", "ACTIVE_FROM","PROPERTY_*");
+// D7. Получение элементов и их свойств.
+$arSelect = array("ID",'IBLOCK_ID',
+                  "NAME",
+
+);
 $arFilter = array(
 	"IBLOCK_ID" => 22, // Автомобили
 	"ACTIVE" => "Y",
@@ -71,7 +75,7 @@ $arFilter = array(
 $dbItems = \Bitrix\Iblock\ElementTable::getList(array(
 	'select' => $arSelect,
 	'filter' =>  $arFilter,
-	'order' => array("ACTIVE_FROM" => 'DESC'),
+	'order' => array("NAME" => 'DESC'),
 	//'offset' => $offset,
 	'limit' => 10,
 	'count_total' => true,
@@ -80,14 +84,34 @@ $dbItems = \Bitrix\Iblock\ElementTable::getList(array(
 // получение списка элементов
 while ($arItem = $dbItems->fetch()){
 
-	// получение свойств
+	// получение всех свойств
 	$dbProperty = \CIBlockElement::getProperty(
 		$arItem['IBLOCK_ID'],
 		$arItem['ID']
 	);
-	while($arProperty = $dbProperty->Fetch()){
+	while($arProperty = $dbProperty->fetch()){
 		$arItem['PROPERTIES'][] = $arProperty;
 	}
+	debug($arItem);
+
+	// получение некоторых свойств свойств
+	$dbProperty = \CIBlockElement::getProperty(
+		$arItem['IBLOCK_ID'],
+		$arItem['ID']
+	);
+	while($arProperty = $dbProperty->fetch()){
+		$arItem["PROPERTIES"][$arProperty['CODE']] = $arProperty;
+	}
+
+	// если общая таблица элементов
+	$propRes = \Bitrix\Iblock\ElementPropertyTable::getList(array(
+		"select" => array("ID", "*"),
+		"filter" => array("IBLOCK_ELEMENT_ID" => $arItem["ID"],),
+		"order"  => array("ID" => "ASC")
+	));
+	while($prop = $propRes->Fetch()){
+		//$arItem["PROPERTIES"][$prop["IBLOCK_PROPERTY_ID"]] = $prop;
+	};
 	debug($arItem);
 }
 ```
