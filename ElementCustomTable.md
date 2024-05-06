@@ -153,3 +153,5 @@ try{
 	debug($errorMsg);
 }
 ```
+
+```https://nikaverro.ru/blog/bitrix/infoblok-api-d7/```
