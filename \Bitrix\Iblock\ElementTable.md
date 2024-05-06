@@ -6,8 +6,6 @@
 
 ### ```getList```
 
-> Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
-
 ```php
 \Bitrix\Main\Loader::includeModule('iblock');
 
