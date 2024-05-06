@@ -4,28 +4,13 @@
 
 ```https://dev.1c-bitrix.ru/api_d7/bitrix/iblock/elementtable/index.php```
 
-> В какие таблицы инфоблоков можно делать запросы
-
-```php
-\Bitrix\Iblock\TypeTable::getList(); // типы инфоблоков
-\Bitrix\Iblock\IblockTable::getList(); // инфоблоки
-\Bitrix\Iblock\PropertyTable::getList(); // свойства инфоблоков
-\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
-\Bitrix\Iblock\SectionTable::getList(); // Разделы инфоблоков
-\Bitrix\Iblock\ElementTable::getList(); // Элементы инфоблоков 
-\Bitrix\Iblock\InheritedPropertyTable::getList(); // Наследуемые свойства (seo шаблоны)
-// и другие не особо используемые, таблицы свойств элементов нету
-```
-
-
-```\Bitrix\Main\Loader::includeModule('iblock');```
-
-
 ### ```getList```
 
 > Iblock Table ```\Bitrix\Iblock\ElementTable::GetList(array());```
 
 ```php
+\Bitrix\Main\Loader::includeModule('iblock');
+
 $dbItems = \Bitrix\Iblock\ElementTable::getList(array(
 	'order' => array('SORT' => 'ASC'), // сортировка
 	'select' => array('ID', 'NAME', 'IBLOCK_ID', 'SORT', 'TAGS'), // выбираемые поля, без свойств. Свойства можно получать на старом ядре \CIBlockElement::getProperty
@@ -41,11 +26,7 @@ $dbItems = \Bitrix\Iblock\ElementTable::getList(array(
 		'cache_joins' => true
 	),
 ));
-```
 
-> Что можно сделать с $dbItems?
-
-```php
 $dbItems->fetch(); // или $dbItems->fetchRaw() получение одной записи, можно перебрать в цикле while ($arItem = $dbItems->fetch())
 $dbItems->fetchAll(); // получение всех записей
 $dbItems->getCount(); // кол-во найденных записей без учета limit, доступно если при запросе было указано count_total = 1
@@ -80,19 +61,39 @@ cryptoEnabled($field, $table = null) // метод возвращает true е�
 </details>
 
 
-<details> 
-<summary> Выборка инфоблоков </summary> 
-
 ```php
-$result = \Bitrix\Iblock\ElementTable::GetList(array(
-    'select' => array('NAME'),
-    'filter' => array('IBLOCK_ID' => 1)
+// D7. Получение элементов и их свойств.
+$arSelect = array("ID",'IBLOCK_ID',  "NAME", "PREVIEW_TEXT", "ACTIVE_FROM","PROPERTY_*");
+$arFilter = array(
+	"IBLOCK_ID" => 22, // Автомобили
+	"ACTIVE" => "Y",
+);
+
+// запрос к API D7 для получения списка элементов инфоблока
+$dbItems = \Bitrix\Iblock\ElementTable::getList(array(
+	'select' => $arSelect,
+	'filter' =>  $arFilter,
+	'order' => array("ACTIVE_FROM" => 'DESC'),
+	//'offset' => $offset,
+	'limit' => 10,
+	'count_total' => true,
 ));
-while($row = $result->fetch() ){
-    pre($row);
+
+// получение списка элементов
+while ($arItem = $dbItems->fetch()){
+
+	// получение свойств
+	$dbProperty = \CIBlockElement::getProperty(
+		$arItem['IBLOCK_ID'],
+		$arItem['ID']
+	);
+	while($arProperty = $dbProperty->Fetch()){
+		$arItem['PROPERTIES'][] = $arProperty;
+	}
+	debug($arItem);
 }
 ```
-</details> 
+ 
 
 <details> 
 <summary> Инфоблок и его свойства </summary> 
@@ -151,6 +152,19 @@ while ($arItem = $dbItem->fetch()) {
 
 </details>
 
+> В какие таблицы инфоблоков можно делать запросы
+
+```php
+\Bitrix\Iblock\TypeTable::getList(); // типы инфоблоков
+\Bitrix\Iblock\IblockTable::getList(); // инфоблоки
+\Bitrix\Iblock\PropertyTable::getList(); // свойства инфоблоков
+\Bitrix\Iblock\PropertyEnumerationTable::getList(); // значения свойств, например списков
+\Bitrix\Iblock\SectionTable::getList(); // Разделы инфоблоков
+\Bitrix\Iblock\ElementTable::getList(); // Элементы инфоблоков 
+\Bitrix\Iblock\InheritedPropertyTable::getList(); // Наследуемые свойства (seo шаблоны)
+// и другие не особо используемые, таблицы свойств элементов нету
+```
+
 ### ```CIBlockElement```
 класс для работы с элементами информационных блоков.
 ```php
@@ -185,6 +199,7 @@ while ($arItem = $dbItem->fetch()) {
    }
     ?>
 ```
+
 
 ### ```SetPropertyValues```, ```SetPropertyValuesEx```, ```SetPropertyValueCode```
 http://alexvaleev.ru/iblock-prop-update/
