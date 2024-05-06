@@ -1,5 +1,6 @@
 ### Получение элементов и свойств в виде массива
 
+```php
 use \Bitrix\Main\ObjectPropertyException,
 	\Bitrix\Main\ArgumentException,
 	\Bitrix\Main\SystemException;
