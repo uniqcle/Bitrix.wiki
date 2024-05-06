@@ -28,7 +28,7 @@
 - [```IO```](https://github.com/uniqcle/Bitrix/wiki/IO), [CFile](https://github.com/uniqcle/Bitrix/wiki/CFile), [Forms](https://github.com/uniqcle/Bitrix/wiki/Forms), 
 
 > ```Iblock```
-- [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [ElementCustomTable](https://github.com/uniqcle/Bitrix/wiki/ElementCustomTable)
+- [```ElementTable```](https://github.com/uniqcle/Bitrix/wiki/%5CBitrix%5CIblock%5CElementTable), [```ElementCustomTable```](https://github.com/uniqcle/Bitrix/wiki/ElementCustomTable)
 - [```CIBlockProperty```](https://github.com/uniqcle/Bitrix/wiki/CIBlockProperty)
 - [```CIBlockSection```](https://github.com/uniqcle/Bitrix/wiki/CIBlockSection)
 
