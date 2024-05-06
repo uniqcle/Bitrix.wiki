@@ -75,4 +75,81 @@ try{
 //)
 ```
 
-### 
+### D7. Получение элементов  и их свойств в виде объектов
+
+```php
+use \Bitrix\Main\ObjectPropertyException,
+	\Bitrix\Main\ArgumentException,
+	\Bitrix\Main\SystemException;
+
+try{
+	$arSelect = array("ID", 'IBLOCK_ID',
+	                  "NAME",
+	                  'MODEL',          // свойство строка в одно слово
+	                  'ENGINE_VOLUME', // свойство строка в 2 слова
+	                  'LUGGAGE.ITEM',  // список
+	                  'DRIVERS.ITEM',  // список множествен.
+	                  'PASSANGERS.ELEMENT',  // привязан. элементы
+	                  'MANUFACTURER_ID.ELEMENT', // привязка элемента не множествен.
+	                  'CITY_ID.ELEMENT'
+	);
+
+	// 1 вар.
+	$iblockId = 22;
+	$iblock = \Bitrix\Iblock\Iblock::wakeUp($iblockId);
+	$cars = $iblock->getEntityDataClass()::getList(array(
+		'select' => $arSelect,
+		'filter' =>  ["ACTIVE" => "Y"],
+		'order' => array("ACTIVE_FROM" => 'DESC'),
+		//'offset' => $offset,
+		'limit' => 10,
+		'count_total' => true,
+	))->fetchCollection();
+
+	//2 вар.
+	$cars = \Bitrix\Iblock\Elements\ElementAutoTable::getList(array(
+		'select' => $arSelect,
+		'filter' =>  ["ACTIVE" => "Y"],
+		'order' => array("ACTIVE_FROM" => 'DESC'),
+		//'offset' => $offset,
+		'limit' => 10,
+		'count_total' => true,
+	))->fetchCollection();
+
+	foreach($cars as $car){
+		debug($car->getId());
+		debug($car->getName());
+
+		// Простые свойства
+		debug($car->getModel()->getValue()); //строка
+		debug($car->getEngineVolume()->getValue());  //строка
+
+		// не множественный список
+		debug($car->getLuggage()->getItem()->getId());
+		debug($car->getLuggage()->getItem()->getValue());
+
+		// множественный список
+		foreach($car->getDrivers()->getAll() as $driver):
+		 	debug($driver->getItem()->getId());
+			debug($driver->getItem()->getXmlId());
+			debug($driver->getItem()->getValue());
+		endforeach;
+
+		//не множественное cвязанные элементы
+		$markaObj = $car->getManufacturerId()->getElement();
+		debug($markaObj->getId());
+		debug($markaObj->getName());
+
+		// множественные cвязанные элементы
+		foreach($car->getPassangers()->getAll() as $passanger):
+		 	debug($passanger->getElement()->getId());
+			debug($passanger->getElement()->getName());
+		endforeach;
+
+	}
+
+} catch ( ObjectPropertyException | ArgumentException | SystemException $e){
+	$errorMsg = $e -> getMessage();
+	debug($errorMsg);
+}
+```
