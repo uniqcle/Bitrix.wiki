@@ -58,9 +58,9 @@ cryptoEnabled($field, $table = null) // метод возвращает true е�
 
 </details>
 
+### D7. Получение элементов и их свойств.
 
 ```php
-// D7. Получение элементов и их свойств.
 $arSelect = array("ID",'IBLOCK_ID',  "NAME", "PREVIEW_TEXT", "ACTIVE_FROM","PROPERTY_*");
 $arFilter = array(
 	"IBLOCK_ID" => 22, // Автомобили
