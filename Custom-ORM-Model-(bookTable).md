@@ -5,8 +5,6 @@
   * [Short Record](https://github.com/uniqcle/Bitrix/wiki/ORM#short-record)
   * [Query](https://github.com/uniqcle/Bitrix/wiki/ORM#query)
 * [Validators](https://github.com/uniqcle/Bitrix/wiki/ORM#validators)
-* [```addEventHandler()```](https://github.com/uniqcle/Bitrix/wiki/ORM#addeventhandler)
-* References
 
 ## Entity Intro
 
