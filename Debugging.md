@@ -130,3 +130,7 @@ Start Listening for Php Debug Connections
 ```
 
 Все! Устанавливаем breakpoints и работаем. 
+
+```
+https://aclips.ru/xdebug-bitrix24/
+```
