@@ -161,5 +161,65 @@ if(file_exists( $_SERVER['DOCUMENT_ROOT'] . '/local/vendor/autoload.php' )){
 }
 ```
 
+
+Устанавливаем расширение php 
+
+
+Необходимы установленные и включенные расширения ```xmlreader.ini``` и ```xmlwriter.ini```
+
+```
+/etc/php.d/xmlreader.ini 
+/etc/php.d/xmlwriter.ini
+```
+
+Устанавливаем composer -V
+
+Далее инициализируем проект ```composer init``` в папке ```local/php_interface```
+
+Далее заходим в папку ```local/php_interface``` и устанавливаем пакет 
+
+```
+composer require phpoffice/phpspreadsheet
+```
+
+
+Подключаем autoload в init.php
+
+```php
+# автолоадер композера
+if(file_exists( __DIR__ . '/vendor/autoload.php' )){
+	require_once( __DIR__ . '/vendor/autoload.php'  );
+}
+```
+
+далее работа с самим расширением
+
+```php
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+$spreadSheet = new Spreadsheet();
+$writer = new Xlsx($spreadSheet);
+$activeSheet = $spreadSheet->getActiveSheet();
+
+$column = 'A';
+foreach ($arResult['COLUMNS'] as $value) {
+	$activeSheet->setCellValue($column.'1', $value['name']);
+	$column++;
+}
+
+$row = 2;
+foreach ($arResult['LISTS'] as $value) {
+	$column = 'A';
+	foreach ($value['data'] as $itemText) {
+		$activeSheet->setCellValue($column.$row, $itemText);
+		$column++;
+	}
+	$row++;
+}
+```
+
+
+
+
 * [Подробная инструкция устновки Composer](http://deepark.ru/post_16_Composer.html)
 * [Руководство по использованию Composer для начинающих](https://itchief.ru/php/composer-for-beginners)
