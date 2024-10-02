@@ -103,6 +103,48 @@ if ($arUser = $dbUser->fetch()){
 }
 ```
 
+Аналогично вытаскиваем поля 
+
+```php
+// Получение всех полей
+// Результаты могут включать "UF_" поля, но по умолчанию они не возвращаются, их надо специально указывать
+$user = \Bitrix\Main\UserTable::getList(array(
+	'filter' => array('=ID' => 1,  ),
+	'limit'=>1,
+	'select'=>array('ID', 'EMAIL', 'NAME', 'UF_DEBT'),
+))->fetch();
+debug($user);
+```
+
+Методы add и delete есть у всех классов кроме UserTable. Здесь используем методы класса CUser:
+
+```
+CUser::add(
+   'ID_Пользователя',
+   массив Полей
+);
+
+CUser::update(
+   'ID_Пользователя',
+   массив Полей
+);
+
+CUser::Delete(
+   'ID_Пользователя'
+);
+``` 
+
+```php
+//Обновление полей
+$user = new CUser;
+$fields = Array(
+	"UF_DEBT" => "111",
+);
+$user->Update(1, $fields);
+```
+
+
+
 ## ```\Bitrix\Main\UserFieldTable```
 
 > Пользовательские поля
